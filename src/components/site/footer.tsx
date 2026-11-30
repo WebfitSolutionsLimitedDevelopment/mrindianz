@@ -52,6 +52,12 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col gap-2 py-6 text-xs text-mist sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {event.organiser}. All rights reserved.</p>
+          <p>
+            Powered by{" "}
+            <a href="https://www.webfitt.co.nz/" target="_blank" rel="noopener" className="text-gold underline-offset-4 hover:text-gold-bright hover:underline">
+              Webfit Solutions Limited<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
           <p>We aim to meet WCAG 2.2 AA. <Link href="/contact" className="underline hover:text-gold">Report an accessibility issue</Link>.</p>
         </div>
       </div>
