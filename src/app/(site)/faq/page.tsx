@@ -4,6 +4,7 @@ import { FaqList } from "@/components/site/faq-list";
 import { JsonLd } from "@/components/site/json-ld";
 import { PageHero } from "@/components/site/page-hero";
 import { getFaqs } from "@/lib/content/repo";
+import { STOCK } from "@/lib/content/stock";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default async function FaqPage() {
       {approved.length > 0 && (
         <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: approved.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }} />
       )}
-      <PageHero eyebrow="FAQ" title={<>Frequently asked <em className="text-foil">questions</em>.</>} intro="Answers marked as draft are pending organiser approval and may change." />
+      <PageHero image={STOCK.hero} eyebrow="FAQ" title={<>Frequently asked <em className="text-foil">questions</em>.</>} intro="Answers marked as draft are pending organiser approval and may change." />
       <Section tone="ivory">
         <div className="grid gap-12 lg:grid-cols-[14rem_1fr]">
           <nav aria-label="FAQ categories" className="lg:sticky lg:top-28 lg:self-start">

@@ -12,8 +12,15 @@ export function StageBackdrop({ image, video, className, intensity = "full" }: {
         <video className="absolute inset-0 h-full w-full object-cover opacity-70" src={video} autoPlay muted loop playsInline poster={image ?? undefined} />
       ) : image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" fetchPriority="high" />
+        <img src={image} alt="" className={cn("absolute inset-0 h-full w-full object-cover", intensity === "full" ? "opacity-80" : "opacity-55")} fetchPriority={intensity === "full" ? "high" : "auto"} loading={intensity === "full" ? "eager" : "lazy"} />
       ) : null}
+      {(image || video) && (
+        <>
+          {/* colour grade: plum stage wash + gold floor */}
+          <div className="absolute inset-0 bg-[linear-gradient(160deg,rgba(76,29,120,.35)_0%,transparent_45%,rgba(227,173,60,.18)_100%)] mix-blend-soft-light" />
+          <div className="absolute -top-24 left-[18%] h-[130%] w-[22rem] origin-top animate-beam bg-[linear-gradient(180deg,rgba(245,196,90,.22),rgba(245,196,90,0)_75%)] blur-2xl [clip-path:polygon(42%_0,58%_0,100%_100%,0_100%)]" />
+        </>
+      )}
 
       {!image && !video && (
         <>
@@ -32,7 +39,7 @@ export function StageBackdrop({ image, video, className, intensity = "full" }: {
         </>
       )}
       {/* cinematic grade + vignette */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,9,8,.55)_0%,rgba(10,9,8,.15)_35%,rgba(10,9,8,.55)_75%,#0a0908_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,9,8,.6)_0%,rgba(10,9,8,.2)_35%,rgba(10,9,8,.55)_75%,#0a0908_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,transparent_55%,rgba(0,0,0,.65)_100%)]" />
       <div className="grain absolute inset-0" />
     </div>
@@ -68,11 +75,13 @@ export function StagePanel({ image, alt = "", kicker, title, className }: { imag
 }
 
 /** Oversized outlined words drifting across a gold-lit band — a typographic "photo" moment. */
-export function StatementBand({ words }: { words: string[] }) {
+export function StatementBand({ words, image }: { words: string[]; image?: string }) {
   const row = [...words, ...words];
   return (
-    <div aria-hidden className="relative overflow-hidden border-y border-gold/20 bg-ink py-10 sm:py-14">
-      <div className="absolute inset-0 bg-[radial-gradient(50%_120%_at_50%_50%,rgba(227,173,60,.16),transparent_70%)]" />
+    <div aria-hidden className="relative overflow-hidden border-y border-gold/30 bg-ink py-12 sm:py-16">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {image && <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-45" />}
+      <div className="absolute inset-0 bg-[radial-gradient(60%_140%_at_50%_50%,rgba(10,9,8,.2),rgba(10,9,8,.85)_80%)]" />
       <div className="relative flex w-max animate-marquee gap-12 whitespace-nowrap font-display text-[4.5rem] italic leading-none sm:text-[8rem] lg:text-[10rem]">
         {row.map((w, i) => (
           <span key={i} className="flex items-center gap-12">

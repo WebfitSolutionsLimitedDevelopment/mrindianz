@@ -157,7 +157,8 @@ body:has(.theme-noir) { background: #0b0a08; }
     background-color: #0b0a08;
     background-image:
       radial-gradient(70% 55% at 0% 0%, rgba(227,173,60,.10), transparent 60%),
-      radial-gradient(60% 50% at 100% 100%, rgba(227,173,60,.08), transparent 60%);
+      radial-gradient(60% 50% at 100% 100%, rgba(227,173,60,.08), transparent 60%),
+      radial-gradient(45% 40% at 100% 0%, rgba(110,46,160,.10), transparent 70%);
   }
   /* Silk: diagonal gold weave, for alternate bands */
   .theme-noir .texture-silk {

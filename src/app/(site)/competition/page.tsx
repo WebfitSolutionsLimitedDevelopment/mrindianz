@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { PageHero } from "@/components/site/page-hero";
 import { getSections, getSettings } from "@/lib/content/repo";
 import { getRegistrationState } from "@/lib/registration";
+import { STOCK } from "@/lib/content/stock";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default async function CompetitionPage() {
 
   return (
     <>
-      <PageHero eyebrow="The competition" title={<>Rounds, eligibility <em className="text-foil">&amp; judging</em>.</>}
+      <PageHero image={STOCK.runway} eyebrow="The competition" title={<>Rounds, eligibility <em className="text-foil">&amp; judging</em>.</>}
         intro={`Grand Finale: ${settings.event.finaleDisplay} at ${settings.event.venueName}, Auckland.`}>
         <nav aria-label="On this page" className="flex flex-wrap gap-2">
           {NAV.map(([h, l]) => (

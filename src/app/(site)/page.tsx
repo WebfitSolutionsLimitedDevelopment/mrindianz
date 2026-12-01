@@ -17,11 +17,13 @@ import { getRegistrationState } from "@/lib/registration";
 import { formatNzDate } from "@/lib/format";
 import { absoluteUrl } from "@/lib/site";
 import { FEE_DISCLOSURE } from "@/lib/content/defaults";
+import { STOCK } from "@/lib/content/stock";
 
 export const revalidate = 60;
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const PILLAR_ICONS = [Sparkles, Shirt, Mic2];
+const PILLAR_IMAGES = [STOCK.culture, STOCK.fashion, STOCK.audience];
 
 export default async function HomePage() {
   const [settings, sections, comp, faqs, contestants, partners, campaign, reg] = await Promise.all([
@@ -56,7 +58,7 @@ export default async function HomePage() {
 
       {/* ───────────── HERO ───────────── */}
       <section aria-labelledby="hero-title" className="on-dark relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink text-ivory">
-        <StageBackdrop image={media.heroImage} video={media.heroVideo} />
+        <StageBackdrop image={media.heroImage ?? (media.heroVideo ? null : STOCK.hero)} video={media.heroVideo} />
         <KoruMark className="absolute left-1/2 top-[54%] w-[min(92vw,62rem)] -translate-x-1/2 -translate-y-1/2 opacity-[0.05]" />
         <div className="container-x relative pb-24 pt-32 text-center sm:pt-36">
           <p className="eyebrow eyebrow-dark animate-rise">Culture&nbsp;·&nbsp;Style&nbsp;·&nbsp;Charisma</p>
@@ -133,7 +135,7 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      <StatementBand words={["Culture", "Style", "Charisma", "Pride"]} />
+      <StatementBand words={["Culture", "Style", "Charisma", "Pride"]} image={STOCK.embroidery} />
 
       {/* ───────────── PILLARS ───────────── */}
       <Section tone="cream" labelledBy="pillars-title">
@@ -142,11 +144,17 @@ export default async function HomePage() {
           {pillars.map((p, i) => {
             const Icon = PILLAR_ICONS[i] ?? Sparkles;
             return (
-              <li key={p.title} className="card group relative overflow-hidden p-9 transition duration-500 hover:-translate-y-1.5 sm:p-10">
-                <span className="absolute right-6 top-3 font-display text-8xl italic text-outline-gold opacity-60 transition group-hover:opacity-100" aria-hidden>0{i + 1}</span>
+              <li key={p.title} className="card group relative overflow-hidden transition duration-500 hover:-translate-y-1.5">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img src={PILLAR_IMAGES[i] ?? STOCK.beams} alt="" loading="lazy" className="h-full w-full object-cover transition duration-1000 group-hover:scale-110" />
+                  <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,9,8,.05)_30%,#15110c_100%)]" />
+                  <span className="absolute right-5 top-2 font-display text-8xl italic text-white/80 drop-shadow-[0_2px_12px_rgba(0,0,0,.6)]" aria-hidden>0{i + 1}</span>
+                </div>
+                <div className="relative -mt-10 px-9 pb-10 sm:px-10">
                 <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-gold-bright to-gold-deep text-ink shadow-[0_0_30px_-4px_rgba(245,196,90,.6)]"><Icon aria-hidden className="h-6 w-6" strokeWidth={1.6} /></span>
                 <h3 className="mt-7 text-3xl text-espresso">{p.title}</h3>
                 <p className="mt-3 leading-relaxed text-stone">{p.body}</p>
+                </div>
                 <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-gold-deep to-gold-bright transition-transform duration-500 group-hover:scale-x-100" aria-hidden />
               </li>
             );
@@ -155,7 +163,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ───────────── ROUNDS (programme) ───────────── */}
-      <Section tone="dark" labelledBy="rounds-title" className="overflow-hidden" backdrop={<StageBackdrop intensity="soft" className="opacity-70" />}>
+      <Section tone="dark" labelledBy="rounds-title" className="overflow-hidden" backdrop={<StageBackdrop image={STOCK.runway} intensity="soft" className="opacity-80" />}>
         <div className="relative grid gap-14 lg:grid-cols-[1fr_1.5fr]">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <SectionHeading dark eyebrow="Competition format" id="rounds-title" title={<>The programme of the <em className="text-foil">night</em>.</>} intro="Three rounds, one optional talent award, and a Grand Finale at The Cloud." />
@@ -187,7 +195,7 @@ export default async function HomePage() {
           <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
             <div>
               <SectionHeading eyebrow="Why enter" id="why-title" title={<>Your story deserves a <em className="text-foil">stage</em>.</>} />
-              <div data-reveal><StagePanel className="aspect-[4/3] sm:aspect-[16/10]" kicker="The Cloud · Queens Wharf" title="One night. One stage. Your moment." /></div>
+              <div data-reveal><StagePanel image={STOCK.spotlight} className="aspect-[4/3] sm:aspect-[16/10]" kicker="The Cloud · Queens Wharf" title="One night. One stage. Your moment." /></div>
             </div>
             <div data-reveal>
               <Prose text={sections.why_enter.content.body} className="text-stone" />
@@ -254,7 +262,7 @@ export default async function HomePage() {
       )}
 
       {/* ───────────── KEY DATES ───────────── */}
-      <Section tone="dark" labelledBy="dates-title">
+      <Section tone="dark" labelledBy="dates-title" backdrop={<StageBackdrop image={STOCK.beams} intensity="soft" className="opacity-60" />}>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <SectionHeading dark eyebrow="Key dates" id="dates-title" title={<>The road to <em className="text-foil">3 April</em>.</>} />
@@ -301,7 +309,7 @@ export default async function HomePage() {
       {/* ───────────── PEOPLE'S CHOICE ───────────── */}
       {sections.peoples_choice && (
         <section aria-labelledby="pc-title" className="on-dark relative isolate overflow-hidden bg-ink py-24 text-ivory sm:py-32">
-          <StageBackdrop />
+          <StageBackdrop image={STOCK.haze} />
           <div className="container-x relative grid items-center gap-10 lg:grid-cols-2">
             <SectionHeading dark eyebrow="People's Choice Award" id="pc-title" title={<>Your vote. <em className="text-foil">Their moment.</em></>} className="mb-0" />
             <div>
@@ -344,7 +352,7 @@ export default async function HomePage() {
 
       {/* ───────────── FINAL CTA ───────────── */}
       <section aria-labelledby="cta-title" className="on-dark relative isolate overflow-hidden bg-ink py-28 text-center text-ivory sm:py-40">
-        <StageBackdrop image={media.ctaImage} />
+        <StageBackdrop image={media.ctaImage ?? STOCK.crown} />
         <div className="container-x relative">
           <p className="eyebrow eyebrow-dark">{event.finaleDisplay} · {event.venueShort}</p>
           <h2 id="cta-title" className="mx-auto mt-6 max-w-4xl text-[2.6rem] leading-[1.05] text-white sm:text-7xl">Your stage <em className="text-foil">awaits</em>.</h2>

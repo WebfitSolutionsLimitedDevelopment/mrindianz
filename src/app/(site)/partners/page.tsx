@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHero } from "@/components/site/page-hero";
 import { getPartners } from "@/lib/content/repo";
+import { STOCK } from "@/lib/content/stock";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default async function PartnersPage() {
   const partners = await getPartners();
   return (
     <>
-      <PageHero eyebrow="Partners" title={<>Partner with <em className="text-foil">Mr. IndiaNZ</em>.</>}
+      <PageHero image={STOCK.embroidery} eyebrow="Partners" title={<>Partner with <em className="text-foil">Mr. IndiaNZ</em>.</>}
         intro="A premium platform connecting your brand with Kiwi-Indian audiences — on stage at The Cloud and across our community. Only confirmed partners are shown on this page.">
         <ButtonLink href="/contact?subject=Partnership%20enquiry">Partnership enquiries</ButtonLink>
       </PageHero>

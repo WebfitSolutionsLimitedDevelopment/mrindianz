@@ -4,6 +4,7 @@ import { Prose, Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHero } from "@/components/site/page-hero";
 import { KoruMark, StagePanel, StatementBand } from "@/components/site/stage";
+import { STOCK } from "@/lib/content/stock";
 import { getSections, getSettings } from "@/lib/content/repo";
 
 export const revalidate = 60;
@@ -45,7 +46,7 @@ export default async function AboutPage() {
         </Section>
       )}
 
-      <StatementBand words={["Heritage", "Confidence", "Character", "Aotearoa"]} />
+      <StatementBand words={["Heritage", "Confidence", "Character", "Aotearoa"]} image={STOCK.embroidery} />
 
       {s.legacy && (
         <Section tone="cream" labelledBy="about-legacy">
@@ -57,8 +58,8 @@ export default async function AboutPage() {
             </div>
             {photos.length < 2 && (
               <div data-reveal className="grid grid-cols-2 gap-4">
-                <StagePanel className="aspect-[3/4]" kicker="Our heritage" title="Miss IndiaNZ · Miss India South Pacific" />
-                <StagePanel className="mt-12 aspect-[3/4]" kicker="The new stage" title="Mr. IndiaNZ 2027" />
+                <StagePanel image={STOCK.culture} className="aspect-[3/4]" kicker="Our heritage" title="Miss IndiaNZ · Miss India South Pacific" />
+                <StagePanel image={STOCK.spotlight} className="mt-12 aspect-[3/4]" kicker="The new stage" title="Mr. IndiaNZ 2027" />
               </div>
             )}
             {photos.length >= 2 && (

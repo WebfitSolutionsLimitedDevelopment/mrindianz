@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHero } from "@/components/site/page-hero";
 import { getSettings } from "@/lib/content/repo";
+import { STOCK } from "@/lib/content/stock";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default async function TicketsPage() {
   const { event, tickets } = await getSettings();
   return (
     <>
-      <PageHero eyebrow="Grand Finale" title={<>An evening at <em className="text-foil">The Cloud</em>.</>} intro="Join us on Queens Wharf for the crowning of the first Mr. IndiaNZ." />
+      <PageHero image={STOCK.audience} eyebrow="Grand Finale" title={<>An evening at <em className="text-foil">The Cloud</em>.</>} intro="Join us on Queens Wharf for the crowning of the first Mr. IndiaNZ." />
       <Section tone="ivory">
         <div className="mb-12 grid gap-5 sm:grid-cols-3">
           {[[CalendarDays, "Date", event.finaleDisplay], [MapPin, "Venue", `${event.venueName}, ${event.venueAddress}`], [Ticket, "Tickets", tickets.url ? "On sale now" : "Coming soon"]].map(([Icon, k, v]) => {

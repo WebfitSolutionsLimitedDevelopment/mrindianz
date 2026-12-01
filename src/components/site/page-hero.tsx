@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import { KoruMark, StageBackdrop } from "./stage";
+import { STOCK } from "@/lib/content/stock";
 
 /** Dark cinematic banner used at the top of every inner page. */
-export function PageHero({ eyebrow, title, intro, children }: { eyebrow?: string; title: ReactNode; intro?: ReactNode; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, intro, children, image = STOCK.skyline }: { eyebrow?: string; title: ReactNode; intro?: ReactNode; children?: ReactNode; image?: string | null }) {
   return (
     <section className="on-dark relative isolate overflow-hidden bg-ink pb-20 pt-36 text-ivory sm:pb-28 sm:pt-48">
-      <StageBackdrop />
+      <StageBackdrop image={image} />
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,9,8,.92)_0%,rgba(10,9,8,.55)_55%,rgba(10,9,8,.2)_100%)]" />
       <KoruMark className="absolute -right-24 top-1/2 w-[34rem] -translate-y-1/2 opacity-[0.07] sm:-right-10 sm:w-[44rem]" />
       <div className="container-x relative">
         {eyebrow && (

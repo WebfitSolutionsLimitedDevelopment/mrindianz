@@ -8,6 +8,7 @@ import { getSettings } from "@/lib/content/repo";
 import { getRegistrationState } from "@/lib/registration";
 import { FEE_DISCLOSURE, PHOTO_GUIDANCE, STORY_GUIDANCE } from "@/lib/content/defaults";
 import { formatNzDateTime } from "@/lib/format";
+import { STOCK } from "@/lib/content/stock";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export default async function ApplyPage() {
 
   return (
     <>
-      <PageHero eyebrow="Free application" title={<>Apply for <em className="text-foil">Mr. IndiaNZ 2027</em>.</>}
+      <PageHero image={STOCK.spotlight} eyebrow="Free application" title={<>Apply for <em className="text-foil">Mr. IndiaNZ 2027</em>.</>}
         intro="Applying is free. No prior modelling or pageant experience is required. The form has four short steps.">
         {reg.state === "open" && (
           <p className="text-sm text-mist">Applications close {formatNzDateTime(reg.closesAt)} (NZ time){!registration.datesApproved && " — proposed date, subject to confirmation"}.</p>

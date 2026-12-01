@@ -13,6 +13,7 @@ import { getPublishedContestants } from "@/lib/contestants/repo";
 import { VOTING_STATE_LABELS } from "@/lib/voting/state";
 import { formatCents, formatNzDateTime } from "@/lib/format";
 import { getSettings } from "@/lib/content/repo";
+import { STOCK } from "@/lib/content/stock";
 
 export const revalidate = 15;
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default async function PeoplesChoicePage() {
   if (!data) {
     return (
       <>
-        <PageHero eyebrow="People's Choice Award" title={<>Your vote. <em className="text-foil">Their moment.</em></>}
+        <PageHero image={STOCK.haze} eyebrow="People's Choice Award" title={<>Your vote. <em className="text-foil">Their moment.</em></>}
           intro="Supporters will be able to back their favourite finalist once finalists are announced. The People's Choice Award is separate from the main Mr. IndiaNZ title." />
         <Section tone="cream">
           <EmptyState title="Voting opens after finalists are announced" action={<ButtonLink href="/voting-rules" variant="outline">Read the draft voting rules</ButtonLink>}>
@@ -45,7 +46,7 @@ export default async function PeoplesChoicePage() {
 
   return (
     <>
-      <PageHero eyebrow="People's Choice Award" title={campaign.is_demo ? <>People&apos;s Choice <em className="text-foil">(demo)</em></> : <>Your vote. <em className="text-foil">Their moment.</em></>}
+      <PageHero image={STOCK.haze} eyebrow="People's Choice Award" title={campaign.is_demo ? <>People&apos;s Choice <em className="text-foil">(demo)</em></> : <>Your vote. <em className="text-foil">Their moment.</em></>}
         intro="Support your favourite finalist. Every vote is counted only after payment is verified. The People's Choice Award is separate from the main Mr. IndiaNZ title.">
         <div className="flex flex-wrap items-center gap-3">
           <Badge tone={open ? "successDark" : "gold"}>{VOTING_STATE_LABELS[state]}</Badge>
