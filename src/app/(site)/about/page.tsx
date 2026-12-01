@@ -1,10 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { Prose, Section, SectionHeading } from "@/components/ui/section";
-import { PendingApproval } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHero } from "@/components/site/page-hero";
-import { KoruMark } from "@/components/site/stage";
+import { KoruMark, StagePanel, StatementBand } from "@/components/site/stage";
 import { getSections, getSettings } from "@/lib/content/repo";
 
 export const revalidate = 60;
@@ -19,14 +18,14 @@ export default async function AboutPage() {
   const photos = settings.media.legacy;
   return (
     <>
-      <PageHero eyebrow="About Mr. IndiaNZ" title={<>Confidence, character and <em className="text-gold-gradient">culture</em>.</>} intro={settings.event.shortDescription} />
+      <PageHero eyebrow="About Mr. IndiaNZ" title={<>Confidence, character and <em className="text-foil">culture</em>.</>} intro={settings.event.shortDescription} />
 
       {s.purpose && (
         <Section tone="ivory" labelledBy="about-purpose">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
             <div>
               <SectionHeading eyebrow="Our purpose" id="about-purpose" title={s.purpose.content.title} className="mb-4" />
-              {s.purpose.approvalStatus === "pending_approval" && <PendingApproval />}
+              
             </div>
             <Prose text={s.purpose.content.body} className="text-stone first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-7xl first-letter:leading-[0.8] first-letter:text-gold-deep" />
           </div>
@@ -41,10 +40,12 @@ export default async function AboutPage() {
             <h2 id="about-identity" className="mt-5 text-4xl text-white sm:text-6xl">{s.identity.content.title}</h2>
             <div className="rule-gold mx-auto mt-7" />
             <Prose text={s.identity.content.body} className="mt-8 text-lg text-mist" />
-            {s.identity.approvalStatus === "pending_approval" && <div className="mt-6"><PendingApproval dark /></div>}
+            
           </div>
         </Section>
       )}
+
+      <StatementBand words={["Heritage", "Confidence", "Character", "Aotearoa"]} />
 
       {s.legacy && (
         <Section tone="cream" labelledBy="about-legacy">
@@ -52,8 +53,14 @@ export default async function AboutPage() {
             <div>
               <SectionHeading eyebrow="Legacy" id="about-legacy" title={s.legacy.content.title} className="mb-6" />
               <Prose text={s.legacy.content.body} className="text-stone" />
-              {s.legacy.approvalStatus === "pending_approval" && <div className="mt-5"><PendingApproval /></div>}
+              
             </div>
+            {photos.length < 2 && (
+              <div data-reveal className="grid grid-cols-2 gap-4">
+                <StagePanel className="aspect-[3/4]" kicker="Our heritage" title="Miss IndiaNZ · Miss India South Pacific" />
+                <StagePanel className="mt-12 aspect-[3/4]" kicker="The new stage" title="Mr. IndiaNZ 2027" />
+              </div>
+            )}
             {photos.length >= 2 && (
               <div className="grid grid-cols-2 gap-4">
                 {photos.slice(1, 3).map((m, i) => (

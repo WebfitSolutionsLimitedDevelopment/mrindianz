@@ -14,7 +14,7 @@ export default async function ApplySuccessPage({ searchParams }: { searchParams:
   const reference = typeof ref === "string" && /^MINZ27-[A-F0-9]{8}$/.test(ref) ? ref : null;
   return (
     <>
-    <PageHero eyebrow="Thank you" title={<>Application <em className="text-gold-gradient">received</em>.</>} />
+    <PageHero eyebrow="Thank you" title={<>Application <em className="text-foil">received</em>.</>} />
     <Section tone="cream">
       <div className="card mx-auto max-w-3xl p-8 sm:p-12">
         <div role="status">

@@ -1,18 +1,25 @@
 import type { ReactNode } from "react";
-import { StageBackdrop } from "./stage";
+import { KoruMark, StageBackdrop } from "./stage";
 
 /** Dark cinematic banner used at the top of every inner page. */
 export function PageHero({ eyebrow, title, intro, children }: { eyebrow?: string; title: ReactNode; intro?: ReactNode; children?: ReactNode }) {
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-ink pb-16 pt-36 text-ivory sm:pb-24 sm:pt-44">
-      <StageBackdrop intensity="soft" />
+    <section className="on-dark relative isolate overflow-hidden bg-ink pb-20 pt-36 text-ivory sm:pb-28 sm:pt-48">
+      <StageBackdrop />
+      <KoruMark className="absolute -right-24 top-1/2 w-[34rem] -translate-y-1/2 opacity-[0.07] sm:-right-10 sm:w-[44rem]" />
       <div className="container-x relative">
-        {eyebrow && <p className="eyebrow eyebrow-dark mb-5 animate-rise">{eyebrow}</p>}
-        <h1 className="max-w-4xl animate-rise text-[2.6rem] leading-[1.05] text-white [animation-delay:80ms] sm:text-6xl lg:text-7xl">{title}</h1>
-        <div className="rule-gold mt-7" />
-        {intro && <div className="mt-7 max-w-2xl animate-rise text-base leading-relaxed text-mist [animation-delay:160ms] sm:text-lg">{intro}</div>}
-        {children && <div className="mt-8">{children}</div>}
+        {eyebrow && (
+          <p className="eyebrow eyebrow-dark mb-6 flex animate-rise items-center gap-4">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-gold" aria-hidden />
+            {eyebrow}
+          </p>
+        )}
+        <h1 className="max-w-4xl animate-rise text-[2.9rem] leading-[1.02] text-white [animation-delay:80ms] sm:text-7xl lg:text-[5.5rem]">{title}</h1>
+        <div className="rule-gold mt-8 animate-rise [animation-delay:120ms]" />
+        {intro && <div className="mt-8 max-w-2xl animate-rise text-base leading-relaxed text-white/80 [animation-delay:160ms] sm:text-lg">{intro}</div>}
+        {children && <div className="mt-9 animate-rise [animation-delay:220ms]">{children}</div>}
       </div>
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
     </section>
   );
 }

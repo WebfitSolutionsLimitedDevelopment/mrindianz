@@ -4,12 +4,11 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Crown, Mic2, Shirt, Sparkles } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Prose, Section, SectionHeading } from "@/components/ui/section";
-import { PendingApproval } from "@/components/ui/badge";
 import { Countdown } from "@/components/site/countdown";
 import { FaqList } from "@/components/site/faq-list";
 import { ContestantCard } from "@/components/site/contestant-card";
 import { JsonLd } from "@/components/site/json-ld";
-import { KoruMark, StageBackdrop } from "@/components/site/stage";
+import { KoruMark, StageBackdrop, StagePanel, StatementBand } from "@/components/site/stage";
 import { getFaqs, getPartners, getSections, getSettings } from "@/lib/content/repo";
 import { getPublishedContestants } from "@/lib/contestants/repo";
 import { getActiveCampaign } from "@/lib/voting/repo";
@@ -66,7 +65,6 @@ export default async function HomePage() {
           </h1>
           <p className="mt-3 animate-rise font-display text-3xl italic text-gold-bright [animation-delay:160ms] sm:text-5xl">{year}</p>
           <p className="mx-auto mt-8 max-w-2xl animate-rise font-display text-xl leading-snug text-white/90 [animation-delay:220ms] sm:text-2xl">{event.tagline}</p>
-          {!event.taglineApproved && <div className="mt-4 animate-rise [animation-delay:240ms]"><PendingApproval dark label="Proposed tagline" /></div>}
           <div className="mx-auto mt-10 flex max-w-xl animate-rise flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/85 [animation-delay:300ms] sm:text-xs">
             <span className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-gold/70 sm:block" />
             <span>{event.finaleDisplay.replace(/^Saturday /, "Sat ")}</span>
@@ -106,14 +104,14 @@ export default async function HomePage() {
       <Section tone="ivory" id="about" labelledBy="about-title">
         <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <SectionHeading eyebrow="The inaugural competition" id="about-title" title={<>A new national stage for <em className="text-gold-ink">Kiwi-Indian</em> men.</>} className="mb-8" />
+            <SectionHeading eyebrow="The inaugural competition" id="about-title" title={<>A new national stage for <em className="text-foil">Kiwi-Indian</em> men.</>} className="mb-8" />
             {sections.about && <Prose text={sections.about.content.body} className="text-stone first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-7xl first-letter:leading-[0.8] first-letter:text-gold-deep" />}
             <div className="mt-9 flex flex-wrap gap-4">
               <ButtonLink href="/about" variant="outline">Our story</ButtonLink>
               {applyOpen && <ButtonLink href="/apply">Apply now</ButtonLink>}
             </div>
           </div>
-          <aside aria-label="Quick facts" className="on-dark relative overflow-hidden rounded-[1.75rem] bg-ink p-8 text-ivory shadow-[0_30px_60px_-30px_rgba(10,9,8,.7)] sm:p-10">
+          <aside data-reveal aria-label="Quick facts" className="on-dark relative overflow-hidden rounded-[1.75rem] border border-gold/30 bg-ink p-8 text-ivory shadow-[0_30px_60px_-30px_rgba(10,9,8,.7)] sm:p-10">
             <KoruMark className="absolute -right-16 -top-8 w-72 opacity-[0.12]" />
             <Crown aria-hidden className="relative h-8 w-8 text-gold" strokeWidth={1.4} />
             <p className="eyebrow eyebrow-dark relative mt-6">Quick facts</p>
@@ -135,16 +133,18 @@ export default async function HomePage() {
         </div>
       </Section>
 
+      <StatementBand words={["Culture", "Style", "Charisma", "Pride"]} />
+
       {/* ───────────── PILLARS ───────────── */}
       <Section tone="cream" labelledBy="pillars-title">
         <SectionHeading align="center" eyebrow="What we celebrate" id="pillars-title" title="Three pillars" intro="Indian cultural expression, contemporary fashion, personality, talent and stage presentation." />
-        <ol className="grid gap-6 md:grid-cols-3">
+        <ol data-reveal-stagger className="grid gap-6 md:grid-cols-3">
           {pillars.map((p, i) => {
             const Icon = PILLAR_ICONS[i] ?? Sparkles;
             return (
-              <li key={p.title} className="card group relative overflow-hidden p-9 transition duration-500 hover:-translate-y-1.5">
-                <span className="absolute right-6 top-4 font-display text-7xl text-gold/15 transition group-hover:text-gold/30" aria-hidden>0{i + 1}</span>
-                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ink text-gold"><Icon aria-hidden className="h-6 w-6" strokeWidth={1.5} /></span>
+              <li key={p.title} className="card group relative overflow-hidden p-9 transition duration-500 hover:-translate-y-1.5 sm:p-10">
+                <span className="absolute right-6 top-3 font-display text-8xl italic text-outline-gold opacity-60 transition group-hover:opacity-100" aria-hidden>0{i + 1}</span>
+                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-gold-bright to-gold-deep text-ink shadow-[0_0_30px_-4px_rgba(245,196,90,.6)]"><Icon aria-hidden className="h-6 w-6" strokeWidth={1.6} /></span>
                 <h3 className="mt-7 text-3xl text-espresso">{p.title}</h3>
                 <p className="mt-3 leading-relaxed text-stone">{p.body}</p>
                 <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-gold-deep to-gold-bright transition-transform duration-500 group-hover:scale-x-100" aria-hidden />
@@ -158,10 +158,10 @@ export default async function HomePage() {
       <Section tone="dark" labelledBy="rounds-title" className="overflow-hidden" backdrop={<StageBackdrop intensity="soft" className="opacity-70" />}>
         <div className="relative grid gap-14 lg:grid-cols-[1fr_1.5fr]">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <SectionHeading dark eyebrow="Competition format" id="rounds-title" title={<>The programme of the <em className="text-gold-gradient">night</em>.</>} intro="Three rounds, one optional talent award, and a Grand Finale at The Cloud." />
+            <SectionHeading dark eyebrow="Competition format" id="rounds-title" title={<>The programme of the <em className="text-foil">night</em>.</>} intro="Three rounds, one optional talent award, and a Grand Finale at The Cloud." />
             <ButtonLink href="/competition" variant="secondary">Rounds, eligibility &amp; judging</ButtonLink>
           </div>
-          <ol className="divide-y divide-white/10 border-y border-white/10">
+          <ol data-reveal-stagger className="divide-y divide-white/10 border-y border-white/10">
             {rounds.map((r, i) => {
               const [label, name] = r.title.includes(":") ? r.title.split(/:\s*/) : [`Round ${i + 1}`, r.title];
               const separate = /talent/i.test(r.title);
@@ -185,8 +185,11 @@ export default async function HomePage() {
       {sections.why_enter && (
         <Section tone="ivory" labelledBy="why-title">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
-            <SectionHeading eyebrow="Why enter" id="why-title" title={<>Your story deserves a <em className="text-gold-ink">stage</em>.</>} />
             <div>
+              <SectionHeading eyebrow="Why enter" id="why-title" title={<>Your story deserves a <em className="text-foil">stage</em>.</>} />
+              <div data-reveal><StagePanel className="aspect-[4/3] sm:aspect-[16/10]" kicker="The Cloud · Queens Wharf" title="One night. One stage. Your moment." /></div>
+            </div>
+            <div data-reveal>
               <Prose text={sections.why_enter.content.body} className="text-stone" />
               <div className="mt-8 rounded-2xl border border-gold/30 bg-gold/5 p-6 text-sm leading-relaxed text-espresso">
                 <p className="eyebrow mb-2">Transparent fees</p>
@@ -200,6 +203,22 @@ export default async function HomePage() {
       {/* ───────────── LEGACY (organiser's photography) ───────────── */}
       <Section tone="cream" labelledBy="legacy-title">
           <SectionHeading eyebrow="From the team behind Miss India South Pacific" id="legacy-title" title="A stage built by people who know pageantry." intro={sections.organiser?.content.body} className={media.legacy.length ? undefined : "mb-0"} />
+          {media.legacy.length === 0 && (
+            <ul data-reveal-stagger className="mt-14 grid gap-5 md:grid-cols-3">
+              {[
+                { k: "Our heritage", t: "Miss IndiaNZ", feature: false },
+                { k: "Our heritage", t: "Miss India South Pacific", feature: false },
+                { k: "The new stage · 2027", t: "Mr. IndiaNZ", feature: true },
+              ].map((x) => (
+                <li key={x.t} className={x.feature ? "card relative overflow-hidden p-9 !border-gold/60 shadow-[0_0_60px_-20px_rgba(245,196,90,.5)]" : "card relative overflow-hidden p-9"}>
+                  <KoruMark className="absolute -right-10 -top-10 w-40 opacity-[0.08]" />
+                  <Crown aria-hidden className={x.feature ? "h-8 w-8 text-gold-bright" : "h-7 w-7 text-gold/60"} strokeWidth={1.3} />
+                  <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">{x.k}</p>
+                  <p className={x.feature ? "mt-2 font-display text-3xl text-foil" : "mt-2 font-display text-3xl text-espresso"}>{x.t}</p>
+                </li>
+              ))}
+            </ul>
+          )}
           {media.legacy.length > 0 && <>
           <div className="grid auto-rows-[11rem] grid-cols-2 gap-4 sm:auto-rows-[14rem] md:grid-cols-4">
             {media.legacy.slice(0, 5).map((m, i) => (
@@ -216,11 +235,11 @@ export default async function HomePage() {
       {journey.length > 0 && (
         <Section tone="ivory" labelledBy="journey-title">
           <SectionHeading align="center" eyebrow="Application journey" id="journey-title" title="From application to the crown." />
-          <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ol data-reveal-stagger className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {journey.map((s, i) => (
               <li key={s.title} className="card relative p-8">
                 <div className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold-deep/40 font-display text-lg text-gold-ink">{i + 1}</span>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-b from-gold-bright to-gold-deep font-display text-xl text-ink shadow-[0_0_24px_-6px_rgba(245,196,90,.7)]">{i + 1}</span>
                   <span className="h-px flex-1 bg-gradient-to-r from-gold/50 to-transparent" aria-hidden />
                 </div>
                 <h3 className="mt-6 text-2xl text-espresso">{s.title}</h3>
@@ -238,10 +257,10 @@ export default async function HomePage() {
       <Section tone="dark" labelledBy="dates-title">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.6fr]">
           <div>
-            <SectionHeading dark eyebrow="Key dates" id="dates-title" title={<>The road to <em className="text-gold-gradient">3 April</em>.</>} />
+            <SectionHeading dark eyebrow="Key dates" id="dates-title" title={<>The road to <em className="text-foil">3 April</em>.</>} />
             {event.countdownEnabled && <Countdown date={event.finaleDate} label="the Grand Finale" />}
           </div>
-          <ol className="space-y-3">
+          <ol data-reveal-stagger className="space-y-3">
             {settings.milestones.map((m) => (
               <li key={m.date + m.label} className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-gold/40 hover:bg-white/[0.05]">
                 <div className="w-24 shrink-0 text-center">
@@ -265,13 +284,13 @@ export default async function HomePage() {
             intro={contestants.length ? undefined : "Official finalists are announced after auditions. Their portraits and stories will appear here."} />
           {contestants.length > 0 && <Link href="/contestants" className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-gold-ink hover:text-espresso">All contestants <ArrowUpRight className="h-4 w-4" aria-hidden /></Link>}
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-reveal-stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {contestants.length > 0
             ? contestants.slice(0, 4).map((c) => <ContestantCard key={c.id} c={c} votingOpen={votingState === "open"} />)
             : Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="relative flex aspect-[3/4] flex-col items-center justify-center overflow-hidden rounded-2xl bg-ink text-center">
+                <div key={i} className="on-dark group relative flex aspect-[3/4] flex-col items-center justify-center overflow-hidden rounded-[1.5rem] border border-gold/25 bg-ink text-center transition duration-500 hover:-translate-y-1.5 hover:border-gold/60">
                   <StageBackdrop intensity="soft" />
-                  <KoruMark className="relative w-24 opacity-80" />
+                  <KoruMark className="relative w-24 opacity-80 transition duration-700 group-hover:scale-110 group-hover:opacity-100" />
                   <p className="relative mt-6 font-display text-2xl text-white">Finalist {String(i + 1).padStart(2, "0")}</p>
                   <p className="relative mt-1 text-[10px] uppercase tracking-[0.24em] text-gold">To be announced</p>
                 </div>
@@ -284,7 +303,7 @@ export default async function HomePage() {
         <section aria-labelledby="pc-title" className="on-dark relative isolate overflow-hidden bg-ink py-24 text-ivory sm:py-32">
           <StageBackdrop />
           <div className="container-x relative grid items-center gap-10 lg:grid-cols-2">
-            <SectionHeading dark eyebrow="People's Choice Award" id="pc-title" title={<>Your vote. <em className="text-gold-gradient">Their moment.</em></>} className="mb-0" />
+            <SectionHeading dark eyebrow="People's Choice Award" id="pc-title" title={<>Your vote. <em className="text-foil">Their moment.</em></>} className="mb-0" />
             <div>
               <Prose text={sections.peoples_choice.content.body} className="text-mist" />
               <div className="mt-8"><ButtonLink href="/peoples-choice" variant={votingState === "open" ? "primary" : "secondary"}>{votingState === "open" ? "Vote & Support" : "About People's Choice"}</ButtonLink></div>
@@ -299,7 +318,7 @@ export default async function HomePage() {
           <SectionHeading eyebrow="Partners" id="partners-title" title={partners.length ? "With thanks to our partners." : "Partner with Mr. IndiaNZ."} className="mb-0"
             intro={partners.length ? undefined : "Align your brand with the inaugural Kiwi-Indian men's pageant — on stage at The Cloud and across our community."} />
           {partners.length > 0 ? (
-            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <ul data-reveal-stagger className="grid grid-cols-2 gap-4 sm:grid-cols-3">
               {partners.slice(0, 9).map((p) => (
                 <li key={p.id} className="card flex h-28 items-center justify-center p-5 text-center">
                   {p.logoUrl ? <img src={p.logoUrl} alt={p.name} className="max-h-14 w-auto object-contain" loading="lazy" /> : <span className="font-display text-lg text-espresso">{p.name}</span>}
@@ -328,7 +347,7 @@ export default async function HomePage() {
         <StageBackdrop image={media.ctaImage} />
         <div className="container-x relative">
           <p className="eyebrow eyebrow-dark">{event.finaleDisplay} · {event.venueShort}</p>
-          <h2 id="cta-title" className="mx-auto mt-6 max-w-4xl text-[2.6rem] leading-[1.05] text-white sm:text-7xl">Your stage <em className="text-gold-gradient">awaits</em>.</h2>
+          <h2 id="cta-title" className="mx-auto mt-6 max-w-4xl text-[2.6rem] leading-[1.05] text-white sm:text-7xl">Your stage <em className="text-foil">awaits</em>.</h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-white/80">Applying is free. No modelling or pageant experience required — just your story, your style and your pride.</p>
           <div className="mt-11 flex flex-col justify-center gap-4 sm:flex-row">
             {applyOpen ? <ButtonLink href="/apply" size="lg">Apply Now</ButtonLink> : <ButtonLink href="/contact?subject=Register%20my%20interest" size="lg">Register your interest</ButtonLink>}

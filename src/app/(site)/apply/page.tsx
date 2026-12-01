@@ -22,7 +22,7 @@ export default async function ApplyPage() {
 
   return (
     <>
-      <PageHero eyebrow="Free application" title={<>Apply for <em className="text-gold-gradient">Mr. IndiaNZ 2027</em>.</>}
+      <PageHero eyebrow="Free application" title={<>Apply for <em className="text-foil">Mr. IndiaNZ 2027</em>.</>}
         intro="Applying is free. No prior modelling or pageant experience is required. The form has four short steps.">
         {reg.state === "open" && (
           <p className="text-sm text-mist">Applications close {formatNzDateTime(reg.closesAt)} (NZ time){!registration.datesApproved && " — proposed date, subject to confirmation"}.</p>

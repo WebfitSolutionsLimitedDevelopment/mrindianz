@@ -39,6 +39,52 @@ export function StageBackdrop({ image, video, className, intensity = "full" }: {
   );
 }
 
+/**
+ * A designed visual that holds the place of a photograph until the organiser supplies one.
+ * Spotlit black-and-gold panel with the koru; when `image` is set it becomes a graded photo frame.
+ */
+export function StagePanel({ image, alt = "", kicker, title, className }: { image?: string | null; alt?: string; kicker?: string; title?: string; className?: string }) {
+  return (
+    <figure className={cn("on-dark group relative isolate overflow-hidden rounded-[1.75rem] border border-gold/25 bg-ink shadow-[0_40px_80px_-40px_rgba(0,0,0,.95)]", className)}>
+      {image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={image} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-1000 group-hover:scale-105" />
+      ) : (
+        <>
+          <StageBackdrop intensity="soft" />
+          <KoruMark className="absolute left-1/2 top-[42%] w-[62%] -translate-x-1/2 -translate-y-1/2 opacity-90 drop-shadow-[0_0_40px_rgba(245,196,90,.35)] transition duration-1000 group-hover:scale-105" />
+        </>
+      )}
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(10,9,8,.92)_100%)]" />
+      <div aria-hidden className="absolute inset-3 rounded-[1.35rem] border border-gold/15" />
+      {(kicker || title) && (
+        <figcaption className="absolute inset-x-0 bottom-0 p-7 sm:p-9">
+          {kicker && <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-gold">{kicker}</p>}
+          {title && <p className="mt-2 font-display text-2xl leading-tight text-white sm:text-3xl">{title}</p>}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+/** Oversized outlined words drifting across a gold-lit band — a typographic "photo" moment. */
+export function StatementBand({ words }: { words: string[] }) {
+  const row = [...words, ...words];
+  return (
+    <div aria-hidden className="relative overflow-hidden border-y border-gold/20 bg-ink py-10 sm:py-14">
+      <div className="absolute inset-0 bg-[radial-gradient(50%_120%_at_50%_50%,rgba(227,173,60,.16),transparent_70%)]" />
+      <div className="relative flex w-max animate-marquee gap-12 whitespace-nowrap font-display text-[4.5rem] italic leading-none sm:text-[8rem] lg:text-[10rem]">
+        {row.map((w, i) => (
+          <span key={i} className="flex items-center gap-12">
+            <span className={i % 2 ? "text-foil" : "text-outline-gold"}>{w}</span>
+            <span className="text-3xl not-italic text-gold/50 sm:text-5xl">✦</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** The koru from the approved logo, used as a decorative watermark. */
 export function KoruMark({ className }: { className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element

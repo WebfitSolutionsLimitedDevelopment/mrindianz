@@ -17,7 +17,7 @@ export default async function ContestantsPage() {
   const votingOpen = campaign ? effectiveVotingState(campaign) === "open" : false;
   return (
     <>
-      <PageHero eyebrow="Mr. IndiaNZ 2027" title={<>The <em className="text-gold-gradient">contestants</em>.</>}
+      <PageHero eyebrow="Mr. IndiaNZ 2027" title={<>The <em className="text-foil">contestants</em>.</>}
         intro={contestants.length ? "Meet the men representing Kiwi-Indian style, culture and charisma." : undefined} />
       <Section tone="cream">
         {contestants.length === 0 ? (

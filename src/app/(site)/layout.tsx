@@ -4,12 +4,14 @@ import { SiteFooter } from "@/components/site/footer";
 import { getSettings } from "@/lib/content/repo";
 import { ctaForState, getRegistrationState } from "@/lib/registration";
 import { appEnv } from "@/lib/env";
+import { RevealOnScroll } from "@/components/site/reveal";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, reg] = await Promise.all([getSettings(), getRegistrationState()]);
   const env = appEnv();
   return (
-    <>
+    <div className="theme-noir min-h-screen">
+      <RevealOnScroll />
       {env !== "production" && (
         <div className="fixed inset-x-0 bottom-0 z-50 bg-gold px-4 py-1 text-center text-[11px] font-semibold text-ink" role="note">
           {env === "staging" ? "STAGING" : "DEVELOPMENT"} — not the live website. No real payments are taken.
@@ -25,6 +27,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <SiteHeader cta={ctaForState(reg)} offsetTop={settings.announcement.enabled && settings.announcement.text ? 36 : 0} />
       <main id="main" tabIndex={-1} className="outline-none">{children}</main>
       <SiteFooter settings={settings} />
-    </>
+    </div>
   );
 }

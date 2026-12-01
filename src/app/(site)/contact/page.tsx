@@ -17,7 +17,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const socials = Object.entries(contact.socials).filter(([, v]) => !!v) as [string, string][];
   return (
     <>
-      <PageHero eyebrow="Contact" title={<>We&apos;d love to <em className="text-gold-gradient">hear from you</em>.</>} intro="Questions about applying, partnerships, media or People's Choice? Send us a message." />
+      <PageHero eyebrow="Contact" title={<>We&apos;d love to <em className="text-foil">hear from you</em>.</>} intro="Questions about applying, partnerships, media or People's Choice? Send us a message." />
       <Section tone="ivory">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div className="space-y-5">

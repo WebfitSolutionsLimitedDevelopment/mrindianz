@@ -26,7 +26,7 @@ export default async function ThankYouPage({ searchParams }: { searchParams: Pro
   const paid = order?.status === "paid";
   return (
     <>
-    <PageHero eyebrow="People's Choice" title={<>Thank you for your <em className="text-gold-gradient">support</em>.</>} />
+    <PageHero eyebrow="People's Choice" title={<>Thank you for your <em className="text-foil">support</em>.</>} />
     <Section tone="cream">
       <div className="card mx-auto max-w-2xl p-8 sm:p-12" role="status">
         {order ? (

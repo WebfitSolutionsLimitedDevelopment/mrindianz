@@ -24,7 +24,7 @@ export default async function CompetitionPage() {
 
   return (
     <>
-      <PageHero eyebrow="The competition" title={<>Rounds, eligibility <em className="text-gold-gradient">&amp; judging</em>.</>}
+      <PageHero eyebrow="The competition" title={<>Rounds, eligibility <em className="text-foil">&amp; judging</em>.</>}
         intro={`Grand Finale: ${settings.event.finaleDisplay} at ${settings.event.venueName}, Auckland.`}>
         <nav aria-label="On this page" className="flex flex-wrap gap-2">
           {NAV.map(([h, l]) => (
@@ -36,7 +36,7 @@ export default async function CompetitionPage() {
       {rounds && (
         <Section tone="ivory" id="rounds" labelledBy="rounds-h">
           <SectionHeading eyebrow="Format" id="rounds-h" title={rounds.content.title} intro={rounds.content.body} />
-          <ol className="grid gap-6 md:grid-cols-2">
+          <ol data-reveal-stagger className="grid gap-6 md:grid-cols-2">
             {rounds.content.items?.map((r, i) => (
               <li key={r.title} className="card relative overflow-hidden p-8">
                 <span className="absolute right-6 top-3 font-display text-7xl text-gold/15" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
@@ -54,7 +54,7 @@ export default async function CompetitionPage() {
           {(!settings.registration.eligibilityApproved || !settings.registration.agePolicyApproved) && (
             <p className="-mt-4 mb-10"><PendingApproval dark label="Draft — eligibility & age policy pending organiser and legal approval" /></p>
           )}
-          <dl className="grid gap-5 md:grid-cols-2">
+          <dl data-reveal-stagger className="grid gap-5 md:grid-cols-2">
             {elig.content.items?.map((i) => (
               <div key={i.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-7">
                 <dt className="font-display text-2xl text-white">{i.title}</dt>
@@ -65,25 +65,31 @@ export default async function CompetitionPage() {
         </Section>
       )}
 
-      {textSections.map((key, idx) => {
-        const sec = s[key];
-        if (!sec) return null;
-        const cream = idx % 2 === 1;
-        return (
-          <Section key={key} tone={cream ? "cream" : "ivory"} id={key} labelledBy={`${key}-h`} className="py-16 sm:py-20">
-            <div className="grid gap-8 lg:grid-cols-[1fr_1.5fr]">
-              <div>
-                <SectionHeading id={`${key}-h`} title={sec.content.title} className="mb-4" />
-                <div className="flex flex-wrap gap-2">
-                  {sec.approvalStatus === "pending_approval" && <PendingApproval />}
-                  {key === "fee" && !settings.event.contestantFeeTermsApproved && <PendingApproval label="GST, due date & refund terms to be confirmed" />}
+      <Section tone="cream" labelledBy="details-h">
+        <SectionHeading eyebrow="The fine print, beautifully kept" id="details-h" title={<>Everything you need to <em className="text-foil">know</em>.</>} />
+        <ol data-reveal-stagger className="grid gap-5 lg:grid-cols-2">
+          {textSections.map((key, idx) => {
+            const sec = s[key];
+            if (!sec) return null;
+            return (
+              <li key={key} id={key} aria-labelledby={`${key}-h`} className="card scroll-mt-28 p-8 sm:p-10">
+                <div className="flex items-start justify-between gap-6">
+                  <h3 id={`${key}-h`} className="text-3xl text-espresso sm:text-[2.1rem]">{sec.content.title}</h3>
+                  <span aria-hidden className="font-display text-5xl italic leading-none text-outline-gold">{String(idx + 1).padStart(2, "0")}</span>
                 </div>
-              </div>
-              <Prose text={sec.content.body} className="text-stone" />
-            </div>
-          </Section>
-        );
-      })}
+                <div className="rule-gold mt-5" />
+                <Prose text={sec.content.body} className="mt-6 text-stone" />
+                {(sec.approvalStatus === "pending_approval" || (key === "fee" && !settings.event.contestantFeeTermsApproved)) && (
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {sec.approvalStatus === "pending_approval" && <PendingApproval dark label="Subject to final confirmation" />}
+                    {key === "fee" && !settings.event.contestantFeeTermsApproved && <PendingApproval dark label="GST, due date & refund terms to be confirmed" />}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </Section>
 
       <Section tone="dark" className="text-center">
         <h2 className="text-4xl text-white sm:text-5xl">Questions?</h2>

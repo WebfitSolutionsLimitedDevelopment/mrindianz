@@ -17,7 +17,7 @@ export default async function TicketsPage() {
   const { event, tickets } = await getSettings();
   return (
     <>
-      <PageHero eyebrow="Grand Finale" title={<>An evening at <em className="text-gold-gradient">The Cloud</em>.</>} intro="Join us on Queens Wharf for the crowning of the first Mr. IndiaNZ." />
+      <PageHero eyebrow="Grand Finale" title={<>An evening at <em className="text-foil">The Cloud</em>.</>} intro="Join us on Queens Wharf for the crowning of the first Mr. IndiaNZ." />
       <Section tone="ivory">
         <div className="mb-12 grid gap-5 sm:grid-cols-3">
           {[[CalendarDays, "Date", event.finaleDisplay], [MapPin, "Venue", `${event.venueName}, ${event.venueAddress}`], [Ticket, "Tickets", tickets.url ? "On sale now" : "Coming soon"]].map(([Icon, k, v]) => {

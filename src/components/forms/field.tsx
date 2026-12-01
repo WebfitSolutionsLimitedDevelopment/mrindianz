@@ -2,7 +2,7 @@ import { cn } from "@/lib/cn";
 import type { ReactNode } from "react";
 
 export const inputClasses =
-  "block w-full rounded-xl border border-espresso/15 bg-white px-4 py-3 text-base text-espresso shadow-[inset_0_1px_2px_rgba(42,33,23,.04)] placeholder:text-stone/60 transition focus:border-gold-deep focus:outline-none focus:ring-4 focus:ring-gold/15 aria-[invalid=true]:border-danger-ink";
+  "block w-full rounded-xl border border-espresso/15 bg-paper px-4 py-3 text-base text-espresso shadow-[inset_0_1px_2px_rgba(42,33,23,.04)] placeholder:text-stone/60 transition focus:border-gold-deep focus:outline-none focus:ring-4 focus:ring-gold/15 aria-[invalid=true]:border-danger-ink";
 
 export function Field({ id, label, required, hint, error, children, className }: {
   id: string; label: ReactNode; required?: boolean; hint?: ReactNode; error?: string; children: ReactNode; className?: string;

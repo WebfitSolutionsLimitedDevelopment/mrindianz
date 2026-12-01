@@ -19,7 +19,7 @@ export default async function PartnersPage() {
   const partners = await getPartners();
   return (
     <>
-      <PageHero eyebrow="Partners" title={<>Partner with <em className="text-gold-gradient">Mr. IndiaNZ</em>.</>}
+      <PageHero eyebrow="Partners" title={<>Partner with <em className="text-foil">Mr. IndiaNZ</em>.</>}
         intro="A premium platform connecting your brand with Kiwi-Indian audiences — on stage at The Cloud and across our community. Only confirmed partners are shown on this page.">
         <ButtonLink href="/contact?subject=Partnership%20enquiry">Partnership enquiries</ButtonLink>
       </PageHero>
@@ -37,7 +37,7 @@ export default async function PartnersPage() {
                 <section key={key} aria-labelledby={`p-${key}`}>
                   <p className="eyebrow">Partners</p>
                   <h2 id={`p-${key}`} className="mb-8 mt-2 text-3xl text-espresso sm:text-4xl">{label}</h2>
-                  <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  <ul data-reveal-stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {list.map((p) => (
                       <li key={p.id} className="card flex flex-col p-7">
                         <div className="flex h-24 items-center">{p.logoUrl ? <img src={p.logoUrl} alt={`${p.name} logo`} className="max-h-20 w-auto object-contain" loading="lazy" /> : <p className="font-display text-2xl text-espresso">{p.name}</p>}</div>

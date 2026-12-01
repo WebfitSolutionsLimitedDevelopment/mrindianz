@@ -136,7 +136,7 @@ export default async function ContestantPage({ params, searchParams }: Props) {
         <div className="container-x relative grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <p className="eyebrow eyebrow-dark">People&apos;s Choice</p>
-            <h2 id="vote-h" className="mt-4 text-4xl text-white sm:text-5xl">Vote &amp; support <em className="text-gold-gradient">{c.name.split(" ")[0]}</em></h2>
+            <h2 id="vote-h" className="mt-4 text-4xl text-white sm:text-5xl">Vote &amp; support <em className="text-foil">{c.name.split(" ")[0]}</em></h2>
             <div className="rule-gold mt-6" />
             <p className="mt-6 text-mist">{voting ? VOTING_STATE_LABELS[voting.state] : "People's Choice voting has not been announced yet."} The People&apos;s Choice Award is separate from the main title.</p>
             {sp.checkout === "cancelled" && <p role="status" className="mt-5 rounded-2xl border border-gold/50 p-4 text-sm text-gold">Checkout was cancelled. You have not been charged.</p>}
