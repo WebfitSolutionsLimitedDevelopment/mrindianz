@@ -80,8 +80,8 @@ export function StatementBand({ words, image }: { words: string[]; image?: strin
   return (
     <div aria-hidden className="relative overflow-hidden border-y border-gold/30 bg-ink py-12 sm:py-16">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {image && <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-45" />}
-      <div className="absolute inset-0 bg-[radial-gradient(60%_140%_at_50%_50%,rgba(10,9,8,.2),rgba(10,9,8,.85)_80%)]" />
+      {image && <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-75" />}
+      <div className="absolute inset-0 bg-[radial-gradient(70%_160%_at_50%_50%,rgba(10,9,8,.1),rgba(10,9,8,.7)_85%)]" />
       <div className="relative flex w-max animate-marquee gap-12 whitespace-nowrap font-display text-[4.5rem] italic leading-none sm:text-[8rem] lg:text-[10rem]">
         {row.map((w, i) => (
           <span key={i} className="flex items-center gap-12">

@@ -59,7 +59,7 @@ export default async function AboutPage() {
             {photos.length < 2 && (
               <div data-reveal className="grid grid-cols-2 gap-4">
                 <StagePanel image={STOCK.culture} className="aspect-[3/4]" kicker="Our heritage" title="Miss IndiaNZ · Miss India South Pacific" />
-                <StagePanel image={STOCK.spotlight} className="mt-12 aspect-[3/4]" kicker="The new stage" title="Mr. IndiaNZ 2027" />
+                <StagePanel image={STOCK.haze} className="mt-12 aspect-[3/4]" kicker="The new stage" title="Mr. IndiaNZ 2027" />
               </div>
             )}
             {photos.length >= 2 && (

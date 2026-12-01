@@ -60,7 +60,7 @@ export default async function HomePage() {
       <section aria-labelledby="hero-title" className="on-dark relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink text-ivory">
         <StageBackdrop image={media.heroImage ?? (media.heroVideo ? null : STOCK.hero)} video={media.heroVideo} />
         <KoruMark className="absolute left-1/2 top-[54%] w-[min(92vw,62rem)] -translate-x-1/2 -translate-y-1/2 opacity-[0.05]" />
-        <div className="container-x relative pb-24 pt-32 text-center sm:pt-36">
+        <div className="container-x relative pb-24 pt-32 text-center [text-shadow:0_2px_24px_rgba(0,0,0,.75)] sm:pt-36">
           <p className="eyebrow eyebrow-dark animate-rise">Culture&nbsp;·&nbsp;Style&nbsp;·&nbsp;Charisma</p>
           <h1 id="hero-title" className="mt-7 animate-rise font-display text-[3.4rem] font-semibold leading-[0.92] tracking-[-0.02em] text-white [animation-delay:100ms] sm:text-8xl lg:text-[9.5rem]">
             Mr. India<span className="text-gold-gradient">NZ</span>
@@ -163,7 +163,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ───────────── ROUNDS (programme) ───────────── */}
-      <Section tone="dark" labelledBy="rounds-title" className="overflow-hidden" backdrop={<StageBackdrop image={STOCK.runway} intensity="soft" className="opacity-80" />}>
+      <Section tone="dark" labelledBy="rounds-title" className="overflow-hidden" backdrop={<StageBackdrop image={STOCK.runway} intensity="soft" className="opacity-55" />}>
         <div className="relative grid gap-14 lg:grid-cols-[1fr_1.5fr]">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <SectionHeading dark eyebrow="Competition format" id="rounds-title" title={<>The programme of the <em className="text-foil">night</em>.</>} intro="Three rounds, one optional talent award, and a Grand Finale at The Cloud." />
@@ -195,7 +195,7 @@ export default async function HomePage() {
           <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
             <div>
               <SectionHeading eyebrow="Why enter" id="why-title" title={<>Your story deserves a <em className="text-foil">stage</em>.</>} />
-              <div data-reveal><StagePanel image={STOCK.spotlight} className="aspect-[4/3] sm:aspect-[16/10]" kicker="The Cloud · Queens Wharf" title="One night. One stage. Your moment." /></div>
+              <div data-reveal><StagePanel image={STOCK.haze} className="aspect-[4/3] sm:aspect-[16/10]" kicker="The Cloud · Queens Wharf" title="One night. One stage. Your moment." /></div>
             </div>
             <div data-reveal>
               <Prose text={sections.why_enter.content.body} className="text-stone" />
