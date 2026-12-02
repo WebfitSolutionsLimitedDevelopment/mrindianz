@@ -10,6 +10,7 @@ import { ContestantCard } from "@/components/site/contestant-card";
 import { JsonLd } from "@/components/site/json-ld";
 import { Logo } from "@/components/site/logo";
 import { FamilyLogos } from "@/components/site/family-logos";
+import { SPONSOR_MESSAGE, SponsorPhoto } from "@/components/site/sponsor-feature";
 import { StageBackdrop } from "@/components/site/stage";
 import { getFaqs, getSections, getSettings } from "@/lib/content/repo";
 import { getPublishedContestants } from "@/lib/contestants/repo";
@@ -108,18 +109,21 @@ export default async function HomePage() {
 
       {/* ───────────── SUPPORT STRIP ───────────── */}
       <section aria-labelledby="support-title" className="on-dark relative border-y border-gold/30 bg-onyx">
-        <div className="container-x flex flex-col items-center gap-6 py-9 text-center md:flex-row md:justify-between md:text-left">
-          <div>
-            <h2 id="support-title" className="text-3xl text-white">Support Mr. IndiaNZ</h2>
-            <p className="mt-2 max-w-xl text-mist">We&apos;re looking for sponsors and community supporters for Mr. IndiaNZ {year}.</p>
-          </div>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <div className="container-x grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <SponsorPhoto />
+          <div className="text-center lg:text-left">
+            <p className="eyebrow eyebrow-dark">Sponsors</p>
+            <h2 id="support-title" className="mt-3 text-3xl text-white sm:text-4xl">Support Mr. IndiaNZ</h2>
+            <p className="mt-4 text-lg leading-relaxed text-white/90">{SPONSOR_MESSAGE}</p>
+            <p className="mt-3 text-mist">We&apos;re looking for sponsors and community supporters for Mr. IndiaNZ {year}.</p>
+          <div className="mt-7 flex w-full flex-col justify-center gap-3 sm:flex-row lg:justify-start">
             <ButtonLink href="/contact?subject=Sponsorship%20enquiry" variant="secondary">Sponsorship enquiries</ButtonLink>
             {instagram && (
               <ButtonLink href={instagram} target="_blank" rel="noopener noreferrer" variant="secondary" aria-label="Follow Mr. IndiaNZ on Instagram for event and application updates (opens in a new tab)">
                 <InstagramGlyph className="h-4 w-4" /> Follow on Instagram
               </ButtonLink>
             )}
+          </div>
           </div>
         </div>
       </section>

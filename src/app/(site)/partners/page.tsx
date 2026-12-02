@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { PageHero } from "@/components/site/page-hero";
 import { getPartners } from "@/lib/content/repo";
 import { STOCK } from "@/lib/content/stock";
+import { SPONSOR_MESSAGE, SponsorPhoto } from "@/components/site/sponsor-feature";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
@@ -24,6 +25,15 @@ export default async function PartnersPage() {
         intro="A premium platform connecting your brand with Kiwi-Indian audiences — on stage at Auckland Town Hall and across our community. Only confirmed partners are shown on this page.">
         <ButtonLink href="/contact?subject=Partnership%20enquiry">Partnership enquiries</ButtonLink>
       </PageHero>
+      <Section tone="ivory" className="pb-0 sm:pb-0">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <SponsorPhoto />
+          <div>
+            <p className="eyebrow">Why sponsors matter</p>
+            <p className="mt-4 font-display text-2xl leading-snug text-espresso sm:text-3xl">{SPONSOR_MESSAGE}</p>
+          </div>
+        </div>
+      </Section>
       <Section tone="ivory">
         {partners.length === 0 ? (
           <EmptyState title="Partner announcements coming soon" action={<ButtonLink href="/contact?subject=Partnership%20enquiry" variant="outline">Become a partner</ButtonLink>}>
