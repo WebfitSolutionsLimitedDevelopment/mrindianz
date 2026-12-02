@@ -38,7 +38,7 @@ export interface RegistrationSettings {
   opensAt: string;
   closesAt: string;
   datesApproved: boolean;
-  /** Proposed: 18 on Grand Finale day. Only enforced once approved. */
+  /** Proposed: 18 on event day. Only enforced once approved. */
   minimumAge: number;
   ageReferenceDate: string;
   agePolicyApproved: boolean;
@@ -140,7 +140,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     { date: "2027-02-06", label: "Auditions / screening weekend, 6–7 February (suggested)", confirmed: false },
     { date: "2027-02-12", label: "Finalist selection and offers (suggested)", confirmed: false },
     { date: "2027-03-20", label: "Compulsory rehearsal weekend, 20–21 March", confirmed: true },
-    { date: "2027-04-24", label: "Grand Finale — Auckland Town Hall", confirmed: true },
+    { date: "2027-04-24", label: "Mr. IndiaNZ 2027 — Auckland Town Hall", confirmed: true },
   ],
   contact: { email: null, phone: null, socials: {} },
   tickets: {
@@ -189,7 +189,7 @@ export const PHOTO_GUIDANCE =
   "Natural lighting, recent images, no heavy filters. Professional photography is not required — applications are not assessed on the quality or cost of photography.";
 
 export const PAGES: { slug: string; title: string; metaDescription: string }[] = [
-  { slug: "home", title: "Mr. IndiaNZ 2027", metaDescription: "Mr. IndiaNZ 2027 — Grand Finale Saturday 24 April 2027 at Auckland Town Hall. A professional stage for Kiwi-Indian men. Free to apply." },
+  { slug: "home", title: "Mr. IndiaNZ 2027", metaDescription: "Mr. IndiaNZ 2027 — Saturday 24 April 2027 at Auckland Town Hall. A professional stage for Kiwi-Indian men. Full training provided, equal footing is given." },
   { slug: "about", title: "About Mr. IndiaNZ", metaDescription: "A national platform celebrating the confidence, character, cultural heritage and individuality of Kiwi-Indian men." },
   { slug: "competition", title: "The Competition", metaDescription: "Rounds, eligibility, auditions, judging, rehearsals, key dates and awards for Mr. IndiaNZ 2027." },
 ];
@@ -237,14 +237,14 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "pending_approval",
     content: {
       title: "Your journey",
-      body: "Apply free online. Shortlisted entrants are invited to an audition. Successful applicants receive a written contestant offer, which explains any participation costs before they accept. Finalists take part in preparation, workshops and the compulsory rehearsal weekend before the Grand Finale.",
+      body: "Apply free online. Shortlisted entrants are invited to an audition. Successful applicants receive a written contestant offer, which explains any participation costs before they accept. Finalists take part in preparation, workshops and the compulsory rehearsal weekend before the event.",
       items: [
         { title: "Apply free online", body: "Complete the four-step application. No payment is required." },
         { title: "Audition", body: "Shortlisted entrants are invited to an audition." },
         { title: "Selection offer", body: "Successful applicants receive an official contestant offer and onboarding information." },
         { title: "Accept and confirm", body: "Your written offer explains any participation costs and terms before you accept." },
         { title: "Prepare", body: "Preparation, workshops and the compulsory rehearsal weekend." },
-        { title: "Grand Finale", body: "Take the stage at Auckland Town Hall." },
+        { title: "Event night", body: "Take the stage at Auckland Town Hall." },
       ],
     },
   },
@@ -304,8 +304,8 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     sortOrder: 40,
     approvalStatus: "pending_approval",
     content: {
-      title: "The 2027 Grand Finale",
-      body: "The Mr. IndiaNZ 2027 Grand Finale takes place on Saturday 24 April 2027 at Auckland Town Hall. Selected contestants take part in preparation, workshops and a compulsory rehearsal weekend on 20–21 March 2027.",
+      title: "Mr. IndiaNZ 2027",
+      body: "Mr. IndiaNZ 2027 takes place on Saturday 24 April 2027 at Auckland Town Hall. Selected contestants take part in preparation, workshops and a compulsory rehearsal weekend on 20–21 March 2027.",
     },
   },
   {
@@ -335,9 +335,9 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
       body: "Final eligibility definitions will be confirmed before applications open.",
       items: [
         { title: "Who can apply", body: "Open to men of Indian origin or heritage living in New Zealand, including members of the wider Indian diaspora. Exact legal eligibility definitions are to be approved." },
-        { title: "Age", body: "Proposed minimum age: 18 on Grand Finale day (24 April 2027). Final age policy to be confirmed." },
+        { title: "Age", body: "Proposed minimum age: 18 on event day (24 April 2027). Final age policy to be confirmed." },
         { title: "Experience", body: "No prior pageant or modelling experience is necessary. There is no minimum height or physique requirement." },
-        { title: "Availability", body: "Available for official obligations, including the 20–21 March 2027 rehearsal weekend and the 24 April 2027 Grand Finale." },
+        { title: "Availability", body: "Available for official obligations, including the 20–21 March 2027 rehearsal weekend and the event on 24 April 2027." },
         { title: "Rules", body: "Participation is subject to acceptance of the official rules and contestant agreement." },
       ],
     },
@@ -386,7 +386,7 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "pending_approval",
     content: {
       title: "Awards",
-      body: "The Grand Finale includes special awards, runners-up and the crowning of Mr. IndiaNZ 2027. The Mr. Talent award and the People's Choice Award are separate from the main title.",
+      body: "The event includes special awards, runners-up and the crowning of Mr. IndiaNZ 2027. The Mr. Talent award and the People's Choice Award are separate from the main title.",
     },
   },
   {
@@ -396,7 +396,7 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "pending_approval",
     content: {
       title: "Application process",
-      body: "Check eligibility and key dates → complete the free application → receive an acknowledgement → shortlisted applicants are invited to audition → written selection offer, including any participation costs and terms → accept → receive onboarding information and the rehearsal schedule → participate.",
+      body: "Check eligibility and key dates → complete the application → receive an acknowledgement → shortlisted applicants are invited to audition → written selection offer, including any participation costs and terms → accept → receive onboarding information and the rehearsal schedule → participate.",
     },
   },
 ];
@@ -411,7 +411,7 @@ export interface FaqDefault {
 export const FAQ_DEFAULTS: FaqDefault[] = [
   { category: "applying", approvalStatus: "approved", question: "Does it cost anything to apply?", answer: "No. Applying is free and no payment is required to apply." },
   { category: "applying", approvalStatus: "approved", question: "Do I need modelling experience?", answer: "No. The competition welcomes first-time applicants." },
-  { category: "applying", approvalStatus: "pending_approval", question: "Who is eligible?", answer: "The proposed eligibility is men of Indian origin or heritage living in New Zealand, including members of the wider Indian diaspora, aged 18 or over on Grand Finale day. Final eligibility definitions are being confirmed and will be published before applications open." },
+  { category: "applying", approvalStatus: "pending_approval", question: "Who is eligible?", answer: "The proposed eligibility is men of Indian origin or heritage living in New Zealand, including members of the wider Indian diaspora, aged 18 or over on event day. Final eligibility definitions are being confirmed and will be published before applications open." },
   { category: "competition", approvalStatus: "approved", question: "When is rehearsal?", answer: "Saturday 20 and Sunday 21 March 2027. Attendance is compulsory for selected contestants." },
   { category: "competition", approvalStatus: "pending_approval", question: "What are the competition rounds?", answer: "Round 1: Made in India (traditional Indian menswear and a short introduction), Round 2: Kiwi Guy (modern, contemporary or Indo-Western menswear and runway), and Round 3: Desi Gentleman (formal or Indian eveningwear and on-stage Q&A)." },
   { category: "competition", approvalStatus: "approved", question: "Will I need outfits?", answer: "Contestants will receive detailed wardrobe guidance after selection. Anticipate traditional Indian, contemporary and formal menswear." },

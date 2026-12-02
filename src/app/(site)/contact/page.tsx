@@ -27,7 +27,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             </div>
             <div className="card flex gap-4 p-6">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-gold"><MapPin className="h-5 w-5" aria-hidden /></span>
-              <div><p className="eyebrow">Grand Finale</p><p className="mt-1 text-espresso">{event.venueName}, {event.venueAddress}</p></div>
+              <div><p className="eyebrow">Venue</p><p className="mt-1 text-espresso">{event.venueName}, {event.venueAddress}</p></div>
             </div>
             {socials.length > 0 && (
               <div className="card p-6"><p className="eyebrow">Follow</p><div className="mt-3 flex flex-wrap gap-3">{socials.map(([k, v]) => <a key={k} className="rounded-full border border-espresso/15 px-4 py-1.5 text-xs uppercase tracking-[0.14em] text-espresso hover:border-gold-deep" href={v} target="_blank" rel="noopener noreferrer">{k}</a>)}</div></div>

@@ -254,7 +254,7 @@ export function ApplyForm(props: ApplyFormProps) {
           <Button type="button" onClick={next}>Next</Button>
         ) : (
           <Button type="button" size="lg" onClick={submit} disabled={pending} aria-busy={pending}>
-            {pending ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Submitting…</> : "Submit Free Application"}
+            {pending ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Submitting…</> : "Submit Application"}
           </Button>
         )}
       </div>
@@ -479,7 +479,7 @@ function ConsentStep({ state, errors, update, feeDisclosure, rehearsalDisplay, f
 }) {
   const items: { key: string; label: React.ReactNode; required: boolean }[] = [
     { key: "rehearsalAvailability", required: true, label: <>I can attend the compulsory rehearsal weekend, {rehearsalDisplay}.</> },
-    { key: "finaleAvailability", required: true, label: <>I can attend the Grand Finale, {finaleDisplay}.</> },
+    { key: "finaleAvailability", required: true, label: <>I can attend the event on {finaleDisplay}.</> },
     { key: "feeUnderstanding", required: true, label: <>I understand applying is free, and that any participation costs will be explained in a written offer before I accept.</> },
     { key: "eligibility", required: true, label: <>I meet the published age, residency, identity and heritage criteria (see <Link href="/competition#eligibility" target="_blank" className="text-gold-ink underline">eligibility</Link>).</> },
     { key: "accuracy", required: true, label: <>I confirm the information and photographs supplied are mine to submit and accurate.</> },

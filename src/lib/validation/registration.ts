@@ -15,7 +15,7 @@ export const REQUIRED_PHOTO_KINDS: PhotoKind[] = ["headshot", "full_length"];
 // ---------------------------------------------------------------------------
 export interface AgePolicy {
   minimumAge: number;
-  referenceDate: string; // YYYY-MM-DD (e.g. Grand Finale day)
+  referenceDate: string; // YYYY-MM-DD (e.g. event day)
   approved: boolean;
 }
 
@@ -149,7 +149,7 @@ export const mediaSchema = z
 // ---------------------------------------------------------------------------
 export const consentSchema = z.object({
   rehearsalAvailability: mustAccept("Confirm you can attend the 20–21 March 2027 rehearsal weekend"),
-  finaleAvailability: mustAccept("Confirm you can attend the Grand Finale on 24 April 2027"),
+  finaleAvailability: mustAccept("Confirm you can attend the event on 24 April 2027"),
   feeUnderstanding: mustAccept("Confirm you understand applying is free and any participation costs are explained in a written offer"),
   eligibility: mustAccept("Confirm you meet the eligibility criteria"),
   accuracy: mustAccept("Confirm the information and photographs are yours to submit and accurate"),

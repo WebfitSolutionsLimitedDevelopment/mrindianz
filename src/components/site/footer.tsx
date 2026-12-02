@@ -14,7 +14,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <Logo variant="colour" className="h-auto w-[220px]" />
           <p className="mt-6 max-w-sm font-display text-xl italic leading-snug text-white/90">{event.tagline}</p>
           <p className="mt-6 text-sm leading-relaxed text-mist">
-            Grand Finale · {event.finaleDisplay}
+            {event.finaleDisplay}
             <br />
             {event.venueName}, {event.venueAddress}
           </p>

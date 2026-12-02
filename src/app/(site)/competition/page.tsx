@@ -28,7 +28,7 @@ export default async function CompetitionPage() {
   return (
     <>
       <PageHero image={STOCK.runway} eyebrow="The competition" title={<>Rounds, eligibility <em className="text-foil">&amp; judging</em>.</>}
-        intro={`Grand Finale: ${settings.event.finaleDisplay} at ${settings.event.venueName}.`}>
+        intro={`${settings.event.finaleDisplay} at ${settings.event.venueName}.`}>
         <nav aria-label="On this page" className="flex flex-wrap gap-2">
           {NAV.map(([h, l]) => (
             <a key={h} href={h} className="rounded-full border border-white/25 px-4 py-1.5 text-xs uppercase tracking-[0.14em] text-white/85 transition hover:border-gold hover:text-gold">{l}</a>
@@ -72,7 +72,7 @@ export default async function CompetitionPage() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <SectionHeading dark eyebrow="Key dates" id="dates-h" title={<>The road to <em className="text-foil">{settings.event.finaleDisplay.replace(/^\w+day /, "").replace(/ \d{4}$/, "")}</em>.</>} />
-            {settings.event.countdownEnabled && <Countdown date={settings.event.finaleDate} label="the Grand Finale" />}
+            {settings.event.countdownEnabled && <Countdown date={settings.event.finaleDate} label="Mr. IndiaNZ 2027" />}
           </div>
           <ol data-reveal-stagger className="space-y-3">
             {settings.milestones.map((m) => (
@@ -118,7 +118,7 @@ export default async function CompetitionPage() {
         <h2 className="text-4xl text-white sm:text-5xl">Questions?</h2>
         <p className="mt-4 text-mist">See the <Link className="text-gold underline" href="/faq">FAQ</Link> or <Link className="text-gold underline" href="/contact">contact the team</Link>.</p>
         <div className="mt-9"><ButtonLink href={ctaForState(reg).href} size="lg">{ctaForState(reg).label}</ButtonLink></div>
-        <p className="mt-3 text-sm font-semibold uppercase tracking-[0.18em] text-gold">Free to apply</p>
+        <p className="mt-3 text-sm font-semibold text-gold">Full training provided, equal footing is given.</p>
       </Section>
     </>
   );

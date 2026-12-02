@@ -80,7 +80,7 @@ export default async function HomePage() {
             </h1>
 
             <dl className="mt-8 space-y-1">
-              <dt className="eyebrow eyebrow-dark">Grand Finale</dt>
+              <dt className="eyebrow eyebrow-dark">Save the date</dt>
               <dd className="font-display text-[1.75rem] leading-tight text-white sm:text-4xl">{event.finaleDisplay}</dd>
               <dt className="sr-only">Venue</dt>
               <dd className="text-lg text-white/90 sm:text-xl">{event.venueName}</dd>
@@ -88,7 +88,7 @@ export default async function HomePage() {
 
             <div className="mt-8 flex flex-col items-center gap-3 lg:items-start">
               <ButtonLink href={cta.href} size="lg" className="w-full max-w-xs sm:w-auto">{cta.label}</ButtonLink>
-              <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-gold"><Check aria-hidden className="h-4 w-4" /> Free to apply</p>
+              <p className="flex max-w-xs items-start gap-2 text-left text-sm font-semibold text-gold sm:max-w-none"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0" /> Full training provided, equal footing is given.</p>
               {cta.open && registration.datesApproved && (
                 <p className="text-sm text-white/85">Applications close {formatNzDateTime(registration.closesAt)} (NZ time)</p>
               )}
@@ -98,7 +98,7 @@ export default async function HomePage() {
               <Link href="/competition" className="inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-gold/60 underline-offset-4 hover:text-gold-bright">
                 About the competition <ArrowRight aria-hidden className="h-4 w-4" />
               </Link>
-              {event.countdownEnabled && <Countdown date={event.finaleDate} label="the Grand Finale" />}
+              {event.countdownEnabled && <Countdown date={event.finaleDate} label={`Mr. IndiaNZ ${year}`} />}
             </div>
 
             <p className="mt-10 text-xs uppercase tracking-[0.22em] text-white/75">Produced by <span className="text-gold-bright">{event.organiser}</span></p>
@@ -145,7 +145,7 @@ export default async function HomePage() {
             <ButtonLink href={cta.href} size="lg">{cta.label}</ButtonLink>
             <ButtonLink href="/competition" variant="outline" size="lg">About the competition</ButtonLink>
           </div>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-gold">Free to apply</p>
+          <p className="mt-4 text-sm font-semibold text-gold">Full training provided, equal footing is given.</p>
         </div>
       </Section>
 
@@ -198,8 +198,15 @@ export default async function HomePage() {
             <ButtonLink href={cta.href} size="lg">{cta.label}</ButtonLink>
             <ButtonLink href="/faq" variant="secondary" size="lg">Read the FAQ</ButtonLink>
           </div>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-gold">Free to apply</p>
+          <p className="mt-4 text-sm font-semibold text-gold">Full training provided, equal footing is given.</p>
         </div>
+      </section>
+
+      {/* ───────────── PRESENTED-BY LINE (organiser wording, 2 Dec 2026) ───────────── */}
+      <section aria-label="Event presenters" className="on-dark border-t border-gold/25 bg-onyx">
+        <p className="container-x py-8 text-center font-display text-lg italic leading-relaxed text-white/90 sm:text-xl">
+          This event is proudly brought to you by <span className="not-italic text-gold-bright">Rhythm House Events and Films</span> in association with <span className="not-italic text-gold-bright">Tashi Events</span>.
+        </p>
       </section>
     </>
   );

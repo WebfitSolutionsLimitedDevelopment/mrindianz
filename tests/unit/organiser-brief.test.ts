@@ -32,6 +32,11 @@ describe("organiser brief: event details and wording", () => {
     expect(visible).not.toMatch(/inaugural|first-ever|first ever|world-first/i);
   });
 
+  it("has no 'Grand Finale' wording anywhere in public copy or emails (Hemant, 2 Dec 2026)", () => {
+    const visible = JSON.stringify({ DEFAULT_SETTINGS, FAQ_DEFAULTS, PAGES, CONTESTANT_TERMS, EMAIL_TEMPLATE_DEFAULTS, sections: SECTION_DEFAULTS.map((x) => x.content) });
+    expect(visible).not.toMatch(/grand finale/i);
+  });
+
   it("keeps the participation fee amount out of public recruitment copy, FAQs and applicant emails", () => {
     expect(publicCopy).not.toMatch(/\$\s?350|NZD 350/);
     const received = EMAIL_TEMPLATE_DEFAULTS.find((t) => t.key === "application_received");

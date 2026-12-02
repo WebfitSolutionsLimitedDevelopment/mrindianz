@@ -27,7 +27,7 @@ export default async function ApplySuccessPage({ searchParams }: { searchParams:
               <div><dt className="text-xs uppercase tracking-[0.16em] text-mist">Application reference</dt><dd className="mt-1 font-mono text-xl text-gold">{reference}</dd></div>
               <div><dt className="text-xs uppercase tracking-[0.16em] text-mist">Application fee</dt><dd className="mt-1">Free — no payment taken</dd></div>
               <div><dt className="text-xs uppercase tracking-[0.16em] text-mist">Rehearsals</dt><dd className="mt-1">{settings.event.rehearsalDisplay}</dd></div>
-              <div><dt className="text-xs uppercase tracking-[0.16em] text-mist">Grand Finale</dt><dd className="mt-1">{settings.event.finaleDisplay}</dd></div>
+              <div><dt className="text-xs uppercase tracking-[0.16em] text-mist">Event</dt><dd className="mt-1">{settings.event.finaleDisplay}</dd></div>
             </dl>
             <p className="mt-6 text-sm text-mist">{FEE_DISCLOSURE}</p>
           </div>
