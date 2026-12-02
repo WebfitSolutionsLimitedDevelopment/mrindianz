@@ -76,10 +76,10 @@ export default async function AboutPage() {
       )}
 
       {s.inaugural && (
-        <Section tone="ivory" labelledBy="about-inaugural">
+        <Section tone="ivory" labelledBy="about-finale">
           <div className="card relative overflow-hidden p-10 sm:p-14">
             <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
-              <SectionHeading eyebrow="2027" id="about-inaugural" title={s.inaugural.content.title} className="mb-0" />
+              <SectionHeading eyebrow="2027" id="about-finale" title={s.inaugural.content.title} className="mb-0" />
               <div>
                 <Prose text={s.inaugural.content.body} className="text-stone" />
                 <div className="mt-8 flex flex-wrap gap-4">
