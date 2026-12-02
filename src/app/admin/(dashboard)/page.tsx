@@ -26,7 +26,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
   };
 
   const showContact = can(session.roles, "contact:read");
-  const [total, fresh, shortlisted, confirmed, published, finance, orders, campaign, activity, newEnquiries, partnerEnquiries] = await Promise.all([
+  const [total, fresh, shortlisted, confirmed, published, finance, orders, campaign, activity, newEnquiries, partnerEnquiries, interestRegs] = await Promise.all([
     showApps ? count("applications") : null,
     showApps ? count("applications", ["status", "new"]) : null,
     showApps ? count("applications", ["status", "shortlisted"]) : null,
@@ -38,6 +38,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
     can(session.roles, "audit:read") ? db.from("audit_logs").select("action, entity_type, entity_id, created_at").order("created_at", { ascending: false }).limit(8) : null,
     showContact ? count("contact_submissions", ["status", "new"]) : null,
     showContact ? db.from("contact_submissions").select("id", { count: "exact", head: true }).like("subject", "[Sponsorship & partnership]%").neq("status", "archived").then((r) => r.count ?? 0) : null,
+    showContact ? db.from("contact_submissions").select("id", { count: "exact", head: true }).like("subject", "[Register interest]%").neq("status", "archived").then((r) => r.count ?? 0) : null,
   ]);
 
   const fin = finance?.data;
@@ -60,6 +61,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
         <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Stat label="New enquiries" value={newEnquiries} href="/admin/messages" />
           <Stat label="Sponsorship & partner enquiries" value={partnerEnquiries} href={`/admin/messages?type=${encodeURIComponent("Sponsorship & partnership")}`} />
+          <Stat label="Registered interest" value={interestRegs} href={`/admin/messages?type=${encodeURIComponent("Register interest")}`} />
         </div>
       )}
       <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

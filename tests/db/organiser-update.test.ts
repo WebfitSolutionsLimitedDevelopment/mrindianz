@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { createTestDb } from "./harness";
+
+// Proves supabase/setup/04-organiser-update-2026-12.sql moves the LIVE database (seeded with the
+// November content) to the organiser's December brief, and that running it twice is harmless.
+describe("04-organiser-update-2026-12.sql", () => {
+  it("updates date, venue, wording and fee copy in the CMS, idempotently", async () => {
+    const db = await createTestDb();
+    await db.exec(`truncate mrindianz.content_sections, mrindianz.faqs, mrindianz.email_templates, mrindianz.site_settings cascade;
+                   delete from mrindianz.content_pages;`);
+    await db.exec(readFileSync("tests/db/fixtures/content-2026-11-18.sql", "utf8"));
+    const update = readFileSync("supabase/setup/04-organiser-update-2026-12.sql", "utf8");
+    await db.exec(update);
+    await db.exec(update);
+
+    const one = async (sql: string) => ((await db.query<{ v: string }>(sql)).rows[0]?.v);
+    expect(await one(`select published->>'finaleDisplay' as v from mrindianz.site_settings where key = 'event'`)).toBe("Saturday 24 April 2027");
+    expect(await one(`select published->>'venueName' as v from mrindianz.site_settings where key = 'event'`)).toBe("Auckland Town Hall");
+    expect(await one(`select published->>'rehearsalDisplay' as v from mrindianz.site_settings where key = 'event'`)).toBe("Saturday 20 and Sunday 21 March 2027");
+    expect(await one(`select published->>'ageReferenceDate' as v from mrindianz.site_settings where key = 'registration'`)).toBe("2027-04-24");
+    expect(await one(`select count(*)::text as v from mrindianz.site_settings, jsonb_array_elements(published) m where key = 'milestones'`)).toBe("6");
+    expect(await one(`select m->>'date' as v from mrindianz.site_settings, jsonb_array_elements(published) m where key = 'milestones' and m->>'label' like 'Grand Finale%'`)).toBe("2027-04-24");
+    expect(await one(`select published->>'title' as v from mrindianz.content_sections where page_slug = 'home' and key = 'about'`)).toBe("Ready to step into the spotlight?");
+
+    const leftovers = await one(`select count(*)::text as v from (
+        select published::text t from mrindianz.content_sections
+        union all select published::text from mrindianz.site_settings
+        union all select question || answer from mrindianz.faqs
+        union all select coalesce(meta_description, '') from mrindianz.content_pages) x
+      where t ~* '3 April|The Cloud|Queens Wharf|inaugural|\\$350'`);
+    expect(leftovers).toBe("0");
+    expect(await one(`select body as v from mrindianz.email_templates where key = 'application_received'`)).not.toMatch(/350/);
+    expect(await one(`select body as v from mrindianz.email_templates where key = 'contestant_confirmation'`)).toMatch(/24 April 2027, Auckland Town Hall/);
+    expect(await one(`select count(*)::text as v from mrindianz.faqs`)).toBe("13");
+  }, 60_000);
+});

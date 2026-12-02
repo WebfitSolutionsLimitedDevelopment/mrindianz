@@ -10,6 +10,8 @@
 const u = (id: string, w = 2000) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=78`;
 
 export const STOCK = {
+  /** Suited figure silhouetted against a lit window — unsplash.com/photos/2VA7xZx_l9Q */
+  silhouette: u("photo-1513279031084-05d19a302602", 1800),
   /** Auckland harbour at night with the Sky Tower — unsplash.com/photos/euXdrn_43SI */
   hero: u("photo-1638664213515-346527a6d4e7", 2400),
   /** Auckland skyline at night with the Sky Tower — unsplash.com/photos/dNSmaSdmXmo */

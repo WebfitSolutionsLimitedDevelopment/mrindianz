@@ -1,3 +1,4 @@
+import { ENQUIRY_TYPES } from "@/lib/validation/contact";
 import { revalidatePath } from "next/cache";
 import { requirePermission, assertPermission } from "@/lib/auth/session";
 import { createUserClient } from "@/lib/supabase/server";
@@ -14,7 +15,7 @@ async function setStatus(formData: FormData) {
   revalidatePath("/admin/messages");
 }
 
-const TYPES = ["General", "Applying", "Sponsorship & partnership", "Media", "People's Choice", "Tickets", "Website support"];
+const TYPES: readonly string[] = ENQUIRY_TYPES;
 
 export default async function Messages({ searchParams }: { searchParams: Promise<{ type?: string; status?: string }> }) {
   await requirePermission("contact:read");

@@ -17,7 +17,7 @@ export const EMAIL_TEMPLATE_DEFAULTS: EmailTemplateDefault[] = [
     name: "Application received",
     description: "Sent to the applicant after a successful submission.",
     subject: "Your Mr. IndiaNZ 2027 application has been received ({{reference}})",
-    body: "Kia ora {{first_name}},\n\nThank you for applying to Mr. IndiaNZ 2027. Your application has been received.\n\nYour application reference is {{reference}}.\n\nOur team will contact shortlisted applicants regarding auditions. Please check your inbox and spam folder.\n\nApplying is free. If you are selected as an official contestant and accept the invitation, a NZD $350 contestant participation fee will apply. Full payment, withdrawal and refund terms will be provided before acceptance.\n\nNgā mihi,\nThe Mr. IndiaNZ team",
+    body: "Kia ora {{first_name}},\n\nThank you for applying to Mr. IndiaNZ 2027. Your application has been received.\n\nYour application reference is {{reference}}.\n\nOur team will contact shortlisted applicants regarding auditions. Please check your inbox and spam folder.\n\nApplying is free. If you are selected, your written offer will explain any participation costs, together with payment, withdrawal and refund terms, before you decide whether to accept.\n\nNgā mihi,\nThe Mr. IndiaNZ team",
   },
   {
     key: "application_shortlisted",
@@ -66,7 +66,7 @@ export const EMAIL_TEMPLATE_DEFAULTS: EmailTemplateDefault[] = [
     name: "Contestant confirmation",
     description: "Sent once the contestant is confirmed.",
     subject: "Welcome to Mr. IndiaNZ 2027",
-    body: "Kia ora {{first_name}},\n\nYour place in Mr. IndiaNZ 2027 is confirmed. Onboarding information and the rehearsal schedule will follow.\n\nCompulsory rehearsals: Saturday 20 and Sunday 21 March 2027.\nGrand Finale: Saturday 3 April 2027, The Cloud, Auckland.\n\nNgā mihi,\nThe Mr. IndiaNZ team",
+    body: "Kia ora {{first_name}},\n\nYour place in Mr. IndiaNZ 2027 is confirmed. Onboarding information and the rehearsal schedule will follow.\n\nCompulsory rehearsals: Saturday 20 and Sunday 21 March 2027.\nGrand Finale: Saturday 24 April 2027, Auckland Town Hall.\n\nNgā mihi,\nThe Mr. IndiaNZ team",
   },
   {
     key: "voting_receipt",

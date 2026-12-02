@@ -10,7 +10,7 @@ import { getSections, getSettings } from "@/lib/content/repo";
 export const revalidate = 60;
 export const metadata: Metadata = {
   title: "About",
-  description: "A new national platform celebrating the confidence, character, cultural heritage and individuality of Kiwi-Indian men.",
+  description: "A national platform celebrating the confidence, character, cultural heritage and individuality of Kiwi-Indian men.",
   alternates: { canonical: "/about" },
 };
 

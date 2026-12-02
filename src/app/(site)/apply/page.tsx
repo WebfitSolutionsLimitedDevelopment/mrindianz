@@ -4,7 +4,9 @@ import { PageHero } from "@/components/site/page-hero";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ButtonLink } from "@/components/ui/button";
 import { ApplyForm } from "@/components/forms/apply-form";
-import { getSettings } from "@/lib/content/repo";
+import { InterestForm } from "@/components/forms/interest-form";
+import { PendingApproval } from "@/components/ui/badge";
+import { getSections, getSettings } from "@/lib/content/repo";
 import { getRegistrationState } from "@/lib/registration";
 import { FEE_DISCLOSURE, PHOTO_GUIDANCE, STORY_GUIDANCE } from "@/lib/content/defaults";
 import { formatNzDateTime } from "@/lib/format";
@@ -18,15 +20,21 @@ export const metadata: Metadata = {
 };
 
 export default async function ApplyPage() {
-  const [settings, reg] = await Promise.all([getSettings(), getRegistrationState()]);
+  const [settings, reg, comp] = await Promise.all([getSettings(), getRegistrationState(), getSections("competition")]);
   const { event, registration } = settings;
+  const eligibility = comp.eligibility?.content.items ?? [];
+  const commitments = [
+    ["Rehearsals", `Compulsory rehearsal weekend, ${event.rehearsalDisplay}.`],
+    ["Grand Finale", `${event.finaleDisplay}, ${event.venueName}.`],
+    ["Auditions", "Shortlisted applicants are invited to an audition before finalists are selected."],
+  ];
 
   return (
     <>
-      <PageHero image={STOCK.beams} eyebrow="Free application" title={<>Apply for <em className="text-foil">Mr. IndiaNZ 2027</em>.</>}
-        intro="Applying is free. No prior modelling or pageant experience is required. The form has four short steps.">
-        {reg.state === "open" && (
-          <p className="text-sm text-mist">Applications close {formatNzDateTime(reg.closesAt)} (NZ time){!registration.datesApproved && " — proposed date, subject to confirmation"}.</p>
+      <PageHero image={STOCK.silhouette} eyebrow="Free to apply" title={<>Apply for <em className="text-foil">Mr. IndiaNZ 2027</em>.</>}
+        intro={reg.state === "open" ? "Applying is free. No modelling or pageant experience is needed. The form has four short steps." : "Applications aren't open yet. Register your interest and we'll let you know as soon as they open."}>
+        {reg.state === "open" && registration.datesApproved && (
+          <p className="text-sm text-white/85">Applications close {formatNzDateTime(reg.closesAt)} (NZ time).</p>
         )}
         {reg.state === "open" && reg.stagingOverride && (
           <p className="mt-4 max-w-2xl rounded-2xl border border-gold/50 bg-gold/10 p-4 text-sm text-gold-bright" role="note">
@@ -37,6 +45,26 @@ export default async function ApplyPage() {
       <Section tone="cream" className="pt-12 sm:pt-16">
         <div className="mx-auto max-w-4xl">
           {reg.state === "open" ? (
+            <>
+            <section aria-labelledby="before-h" className="card mb-8 p-6 sm:p-10">
+              <h2 id="before-h" className="text-3xl text-espresso">Before you apply</h2>
+              <div className="mt-6 grid gap-8 md:grid-cols-2">
+                <div>
+                  <p className="eyebrow">Eligibility</p>
+                  <ul className="mt-3 space-y-3">
+                    {eligibility.map((i) => <li key={i.title} className="text-[15px] leading-relaxed text-stone"><span className="font-semibold text-espresso">{i.title}.</span> {i.body}</li>)}
+                  </ul>
+                  {(!registration.eligibilityApproved || !registration.agePolicyApproved) && <div className="mt-4"><PendingApproval dark label="Subject to final confirmation" /></div>}
+                </div>
+                <div>
+                  <p className="eyebrow">Key commitments</p>
+                  <ul className="mt-3 space-y-3">
+                    {commitments.map(([k, v]) => <li key={k} className="text-[15px] leading-relaxed text-stone"><span className="font-semibold text-espresso">{k}.</span> {v}</li>)}
+                  </ul>
+                  <p className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-gold">Free to apply</p>
+                </div>
+              </div>
+            </section>
             <div className="card p-6 sm:p-12">
             <ApplyForm
               policy={{ minimumAge: registration.minimumAge, referenceDate: registration.ageReferenceDate, approved: registration.agePolicyApproved }}
@@ -47,17 +75,17 @@ export default async function ApplyPage() {
               finaleDisplay={event.finaleDisplay}
             />
             </div>
+            </>
           ) : reg.state === "closed" ? (
             <EmptyState title="Applications have closed" action={<ButtonLink href="/contestants" variant="secondary">Meet the contestants</ButtonLink>}>
               Thank you for your interest in Mr. IndiaNZ 2027.
             </EmptyState>
           ) : (
-            <EmptyState title="Applications open soon" action={<ButtonLink href="/competition" variant="secondary">Read about the competition</ButtonLink>}>
-              {reg.state === "not_yet_open"
-                ? <>Applications are planned to open {formatNzDateTime(reg.opensAt, { hour: undefined, minute: undefined })}.</>
-                : <>Applications will open once the official rules are confirmed. The proposed opening date is 15 December 2026.</>}
-              <span className="mt-3 block">{FEE_DISCLOSURE}</span>
-            </EmptyState>
+            <div className="card mx-auto max-w-2xl p-7 sm:p-10">
+              <h2 className="text-3xl text-espresso">Register your interest</h2>
+              <p className="mb-8 mt-2 text-stone">Leave your details and we&apos;ll tell you when applications open. Free to apply.</p>
+              <InterestForm />
+            </div>
           )}
         </div>
       </Section>

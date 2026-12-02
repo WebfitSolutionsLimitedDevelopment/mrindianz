@@ -46,7 +46,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               <li key={href}><Link className="text-white/75 transition hover:text-gold-bright" href={href}>{label}</Link></li>
             ))}
           </ul>
-          <p className="mt-8 text-xs leading-relaxed text-mist">Presented by {event.organiser} — the team behind Miss IndiaNZ and Miss India South Pacific.</p>
+          <p className="mt-8 text-xs leading-relaxed text-mist">Produced by {event.organiser} — the team behind Miss IndiaNZ and Miss India South Pacific.</p>
         </div>
       </div>
       <div className="relative border-t border-white/10">

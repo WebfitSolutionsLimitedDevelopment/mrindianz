@@ -8,7 +8,7 @@ import { KoruMark } from "./stage";
 export function PortraitPlaceholder({ name, number }: { name: string; number: number | null }) {
   const initials = name.split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
   return (
-    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[radial-gradient(90%_70%_at_50%_0%,#2a1d0c,#0a0908_70%)] text-center" role="img" aria-label={`Portrait of ${name} coming soon`}>
+    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[radial-gradient(90%_70%_at_50%_0%,#16285a,#060c20_70%)] text-center" role="img" aria-label={`Portrait of ${name} coming soon`}>
       <KoruMark className="absolute bottom-6 w-32 opacity-20" />
       <span className="font-display text-7xl text-gold-gradient">{initials}</span>
       {number !== null && <span className="mt-3 text-[10px] uppercase tracking-[0.3em] text-gold">No. {String(number).padStart(2, "0")}</span>}

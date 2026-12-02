@@ -106,14 +106,14 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   event: {
     name: "Mr. IndiaNZ 2027",
     shortDescription:
-      "The inaugural male pageant celebrating Kiwi-Indian style, culture, confidence, heritage and individuality.",
+      "A national stage celebrating Kiwi-Indian style, culture, confidence, heritage and individuality.",
     tagline: "Celebrating Kiwi-Indian Style, Culture and Charisma",
     taglineApproved: false,
-    finaleDate: "2027-04-03",
-    finaleDisplay: "Saturday 3 April 2027",
-    venueName: "The Cloud",
-    venueAddress: "Queens Wharf, 89 Quay Street, Auckland, New Zealand",
-    venueShort: "The Cloud, Auckland",
+    finaleDate: "2027-04-24",
+    finaleDisplay: "Saturday 24 April 2027",
+    venueName: "Auckland Town Hall",
+    venueAddress: "301–317 Queen Street, Auckland 1010, New Zealand",
+    venueShort: "Auckland Town Hall",
     rehearsalStart: "2027-03-20",
     rehearsalEnd: "2027-03-21",
     rehearsalDisplay: "Saturday 20 and Sunday 21 March 2027",
@@ -130,7 +130,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     closesAt: "2027-01-31T23:59:59+13:00",
     datesApproved: false,
     minimumAge: 18,
-    ageReferenceDate: "2027-04-03",
+    ageReferenceDate: "2027-04-24",
     agePolicyApproved: false,
     eligibilityApproved: false,
   },
@@ -140,7 +140,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     { date: "2027-02-06", label: "Auditions / screening weekend, 6–7 February (suggested)", confirmed: false },
     { date: "2027-02-12", label: "Finalist selection and offers (suggested)", confirmed: false },
     { date: "2027-03-20", label: "Compulsory rehearsal weekend, 20–21 March", confirmed: true },
-    { date: "2027-04-03", label: "Grand Finale — The Cloud, Auckland", confirmed: true },
+    { date: "2027-04-24", label: "Grand Finale — Auckland Town Hall", confirmed: true },
   ],
   contact: { email: null, phone: null, socials: {} },
   tickets: {
@@ -180,7 +180,7 @@ export interface SectionDefault {
 }
 
 export const FEE_DISCLOSURE =
-  "Applying for Mr. IndiaNZ 2027 is free. If you are selected as an official contestant and accept the invitation, a NZD $350 contestant participation fee will apply. No payment is required when submitting this application. Full payment, withdrawal and refund terms will be provided before acceptance.";
+  "Applying for Mr. IndiaNZ 2027 is free, and no payment is required to apply. If you are selected, your written offer will explain any participation costs, together with payment, withdrawal and refund terms, before you decide whether to accept.";
 
 export const STORY_GUIDANCE =
   "We want to hear from you in your own words. Prior modelling or stage experience is not necessary. Focus on your motivation, individuality, cultural connections and what you hope to contribute.";
@@ -189,9 +189,9 @@ export const PHOTO_GUIDANCE =
   "Natural lighting, recent images, no heavy filters. Professional photography is not required — applications are not assessed on the quality or cost of photography.";
 
 export const PAGES: { slug: string; title: string; metaDescription: string }[] = [
-  { slug: "home", title: "Mr. IndiaNZ 2027", metaDescription: "The inaugural Mr. IndiaNZ pageant — Saturday 3 April 2027 at The Cloud, Auckland. Apply free online." },
-  { slug: "about", title: "About Mr. IndiaNZ", metaDescription: "A new national platform celebrating the confidence, character, cultural heritage and individuality of Kiwi-Indian men." },
-  { slug: "competition", title: "The Competition", metaDescription: "Rounds, eligibility, auditions, judging, rehearsals, contestant fee and awards for Mr. IndiaNZ 2027." },
+  { slug: "home", title: "Mr. IndiaNZ 2027", metaDescription: "Mr. IndiaNZ 2027 — Grand Finale Saturday 24 April 2027 at Auckland Town Hall. A professional stage for Kiwi-Indian men. Free to apply." },
+  { slug: "about", title: "About Mr. IndiaNZ", metaDescription: "A national platform celebrating the confidence, character, cultural heritage and individuality of Kiwi-Indian men." },
+  { slug: "competition", title: "The Competition", metaDescription: "Rounds, eligibility, auditions, judging, rehearsals, key dates and awards for Mr. IndiaNZ 2027." },
 ];
 
 export const SECTION_DEFAULTS: SectionDefault[] = [
@@ -201,8 +201,8 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     sortOrder: 10,
     approvalStatus: "pending_approval",
     content: {
-      title: "About Mr. IndiaNZ",
-      body: "Mr. IndiaNZ is a new national platform celebrating the confidence, character, cultural heritage and individuality of Kiwi-Indian men. Building on the experience of the teams behind Miss IndiaNZ and Miss India South Pacific, the competition brings together Indian cultural expression, contemporary fashion, personality, talent and stage presentation.",
+      title: "Ready to step into the spotlight?",
+      body: "Mr. IndiaNZ 2027 gives Kiwi-Indian men a professional stage to showcase their style, build confidence and represent their community. Develop your portfolio and meet people working in events and entertainment. No modelling or pageant experience is needed.",
     },
   },
   {
@@ -237,14 +237,14 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "pending_approval",
     content: {
       title: "Your journey",
-      body: "Apply free online. Shortlisted entrants are invited to an audition. Successful applicants receive an official contestant offer and onboarding information. A NZD $350 participation fee is payable only after selection and acceptance. Finalists take part in preparation, workshops and the compulsory rehearsal weekend before the Grand Finale.",
+      body: "Apply free online. Shortlisted entrants are invited to an audition. Successful applicants receive a written contestant offer, which explains any participation costs before they accept. Finalists take part in preparation, workshops and the compulsory rehearsal weekend before the Grand Finale.",
       items: [
         { title: "Apply free online", body: "Complete the four-step application. No payment is required." },
         { title: "Audition", body: "Shortlisted entrants are invited to an audition." },
         { title: "Selection offer", body: "Successful applicants receive an official contestant offer and onboarding information." },
-        { title: "Accept and confirm", body: "A NZD $350 participation fee is payable only after selection and acceptance." },
+        { title: "Accept and confirm", body: "Your written offer explains any participation costs and terms before you accept." },
         { title: "Prepare", body: "Preparation, workshops and the compulsory rehearsal weekend." },
-        { title: "Grand Finale", body: "Take the stage at The Cloud, Auckland." },
+        { title: "Grand Finale", body: "Take the stage at Auckland Town Hall." },
       ],
     },
   },
@@ -264,8 +264,8 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     sortOrder: 60,
     approvalStatus: "pending_approval",
     content: {
-      title: "Presented by Rhythm House Events & Films",
-      body: "Mr. IndiaNZ is produced by Rhythm House Events & Films, building on the experience of the teams behind Miss IndiaNZ and Miss India South Pacific.",
+      title: "Produced by Rhythm House Events & Films",
+      body: "Rhythm House Events & Films celebrates 25 years in New Zealand event and film production in 2027. The team has produced Miss IndiaNZ since 2002 and created Miss India South Pacific in 2026. Mr. IndiaNZ brings that production experience and industry network to a national stage for Kiwi-Indian men.",
     },
   },
   {
@@ -275,7 +275,7 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "pending_approval",
     content: {
       title: "Our purpose",
-      body: "Mr. IndiaNZ is a new national platform celebrating the confidence, character, cultural heritage and individuality of Kiwi-Indian men. Building on the experience of the teams behind Miss IndiaNZ and Miss India South Pacific, the competition brings together Indian cultural expression, contemporary fashion, personality, talent and stage presentation.",
+      body: "Mr. IndiaNZ is a national platform celebrating the confidence, character, cultural heritage and individuality of Kiwi-Indian men. Produced by Rhythm House Events & Films, the team behind Miss IndiaNZ and Miss India South Pacific, the competition brings together Indian cultural expression, contemporary fashion, personality, talent and stage presentation.",
     },
   },
   {
@@ -304,8 +304,8 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     sortOrder: 40,
     approvalStatus: "pending_approval",
     content: {
-      title: "The inaugural competition",
-      body: "The first Mr. IndiaNZ Grand Finale takes place on Saturday 3 April 2027 at The Cloud, Queens Wharf, Auckland. Selected contestants take part in preparation, workshops and a compulsory rehearsal weekend on 20–21 March 2027.",
+      title: "The 2027 Grand Finale",
+      body: "The Mr. IndiaNZ 2027 Grand Finale takes place on Saturday 24 April 2027 at Auckland Town Hall. Selected contestants take part in preparation, workshops and a compulsory rehearsal weekend on 20–21 March 2027.",
     },
   },
   {
@@ -335,9 +335,9 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
       body: "Final eligibility definitions will be confirmed before applications open.",
       items: [
         { title: "Who can apply", body: "Open to men of Indian origin or heritage living in New Zealand, including members of the wider Indian diaspora. Exact legal eligibility definitions are to be approved." },
-        { title: "Age", body: "Proposed minimum age: 18 on Grand Finale day (3 April 2027). Final age policy to be confirmed." },
+        { title: "Age", body: "Proposed minimum age: 18 on Grand Finale day (24 April 2027). Final age policy to be confirmed." },
         { title: "Experience", body: "No prior pageant or modelling experience is necessary. There is no minimum height or physique requirement." },
-        { title: "Availability", body: "Available for official obligations, including the 20–21 March 2027 rehearsal weekend and the 3 April 2027 Grand Finale." },
+        { title: "Availability", body: "Available for official obligations, including the 20–21 March 2027 rehearsal weekend and the 24 April 2027 Grand Finale." },
         { title: "Rules", body: "Participation is subject to acceptance of the official rules and contestant agreement." },
       ],
     },
@@ -377,7 +377,7 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     key: "fee",
     sortOrder: 60,
     approvalStatus: "approved",
-    content: { title: "Contestant fee", body: FEE_DISCLOSURE },
+    content: { title: "Costs", body: FEE_DISCLOSURE },
   },
   {
     page: "competition",
@@ -396,7 +396,7 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "pending_approval",
     content: {
       title: "Application process",
-      body: "Check eligibility and key dates → complete the free application → receive an acknowledgement → shortlisted applicants are invited to audition → selection offer → accept conditions → pay the NZD $350 fee by secure link → receive onboarding information and the rehearsal schedule → participate.",
+      body: "Check eligibility and key dates → complete the free application → receive an acknowledgement → shortlisted applicants are invited to audition → written selection offer, including any participation costs and terms → accept → receive onboarding information and the rehearsal schedule → participate.",
     },
   },
 ];
@@ -409,14 +409,14 @@ export interface FaqDefault {
 }
 
 export const FAQ_DEFAULTS: FaqDefault[] = [
-  { category: "applying", approvalStatus: "approved", question: "Does it cost anything to apply?", answer: "No. Online applications are free. The $350 contestant fee is charged only if you are selected and accept an official place." },
+  { category: "applying", approvalStatus: "approved", question: "Does it cost anything to apply?", answer: "No. Applying is free and no payment is required to apply." },
   { category: "applying", approvalStatus: "approved", question: "Do I need modelling experience?", answer: "No. The competition welcomes first-time applicants." },
   { category: "applying", approvalStatus: "pending_approval", question: "Who is eligible?", answer: "The proposed eligibility is men of Indian origin or heritage living in New Zealand, including members of the wider Indian diaspora, aged 18 or over on Grand Finale day. Final eligibility definitions are being confirmed and will be published before applications open." },
   { category: "competition", approvalStatus: "approved", question: "When is rehearsal?", answer: "Saturday 20 and Sunday 21 March 2027. Attendance is compulsory for selected contestants." },
   { category: "competition", approvalStatus: "pending_approval", question: "What are the competition rounds?", answer: "Round 1: Made in India (traditional Indian menswear and a short introduction), Round 2: Kiwi Guy (modern, contemporary or Indo-Western menswear and runway), and Round 3: Desi Gentleman (formal or Indian eveningwear and on-stage Q&A)." },
   { category: "competition", approvalStatus: "approved", question: "Will I need outfits?", answer: "Contestants will receive detailed wardrobe guidance after selection. Anticipate traditional Indian, contemporary and formal menswear." },
   { category: "competition", approvalStatus: "approved", question: "Is the talent round mandatory?", answer: "No. The optional Mr. Talent award is assessed separately from the main title." },
-  { category: "fees", approvalStatus: "approved", question: "When do I pay $350?", answer: "After official selection and acceptance, according to the published contestant agreement. Payment methods and refund terms will be supplied before acceptance." },
+  { category: "fees", approvalStatus: "approved", question: "Are there any costs if I am selected?", answer: "If you are selected, your written offer will explain any participation costs, together with payment, withdrawal and refund terms, before you decide whether to accept." },
   { category: "applying", approvalStatus: "pending_approval", question: "How are contestants selected?", answer: "Applications are reviewed and shortlisted applicants are invited to an audition. Successful applicants then receive an official contestant offer. Suggested dates: auditions 6–7 February 2027 and finalist offers by 12 February 2027." },
   { category: "voting", approvalStatus: "pending_approval", question: "What is the People's Choice Award?", answer: "Supporters can back their favourite finalist by purchasing votes once People's Choice voting opens. The People's Choice Award is separate from the main Mr. IndiaNZ title." },
   { category: "voting", approvalStatus: "pending_approval", question: "How do voting packages work?", answer: "Each package provides a fixed number of votes for a fixed price, shown before you pay. Votes are credited only after your payment is verified. Final package prices are yet to be approved." },

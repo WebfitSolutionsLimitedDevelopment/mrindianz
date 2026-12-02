@@ -12,11 +12,9 @@ export async function getRegistrationState() {
   });
 }
 
+/** One clear path for applicants: "Register your interest" until applications open, then "Apply now". */
 export function ctaForState(s: Awaited<ReturnType<typeof getRegistrationState>>) {
-  switch (s.state) {
-    case "open": return { open: true, label: "Apply Now" };
-    case "closed": return { open: false, label: "Applications closed" };
-    case "not_yet_open": return { open: false, label: "Applications open soon" };
-    default: return { open: false, label: "Applications opening soon" };
-  }
+  return s.state === "open"
+    ? { open: true, label: "Apply now", href: "/apply" }
+    : { open: false, label: "Register your interest", href: "/register-interest" };
 }

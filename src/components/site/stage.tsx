@@ -17,7 +17,7 @@ export function StageBackdrop({ image, video, className, intensity = "full" }: {
       {(image || video) && (
         <>
           {/* colour grade: plum stage wash + gold floor */}
-          <div className="absolute inset-0 bg-[linear-gradient(160deg,rgba(76,29,120,.35)_0%,transparent_45%,rgba(227,173,60,.18)_100%)] mix-blend-soft-light" />
+          <div className="absolute inset-0 bg-[linear-gradient(160deg,rgba(30,58,138,.40)_0%,transparent_45%,rgba(212,175,55,.16)_100%)] mix-blend-soft-light" />
           <div className="absolute -top-24 left-[18%] h-[130%] w-[22rem] origin-top animate-beam bg-[linear-gradient(180deg,rgba(245,196,90,.22),rgba(245,196,90,0)_75%)] blur-2xl [clip-path:polygon(42%_0,58%_0,100%_100%,0_100%)]" />
         </>
       )}
@@ -25,7 +25,7 @@ export function StageBackdrop({ image, video, className, intensity = "full" }: {
       {!image && !video && (
         <>
           {/* back curtain warmth */}
-          <div className="absolute inset-0 bg-[radial-gradient(120%_70%_at_50%_0%,#2a1d0c_0%,#0a0908_60%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(120%_70%_at_50%_0%,#16285a_0%,#060c20_60%)]" />
           {/* spotlight beams */}
           <div className="absolute -top-24 left-[18%] h-[130%] w-[22rem] origin-top animate-beam bg-[linear-gradient(180deg,rgba(245,196,90,.32),rgba(245,196,90,0)_75%)] blur-2xl [clip-path:polygon(42%_0,58%_0,100%_100%,0_100%)]" />
           <div className="absolute -top-24 right-[16%] h-[130%] w-[22rem] origin-top animate-beam bg-[linear-gradient(180deg,rgba(255,240,210,.22),rgba(255,240,210,0)_75%)] blur-2xl [animation-delay:-4s] [clip-path:polygon(42%_0,58%_0,100%_100%,0_100%)]" />
@@ -39,7 +39,7 @@ export function StageBackdrop({ image, video, className, intensity = "full" }: {
         </>
       )}
       {/* cinematic grade + vignette */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,9,8,.6)_0%,rgba(10,9,8,.2)_35%,rgba(10,9,8,.55)_75%,#0a0908_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,12,32,.6)_0%,rgba(6,12,32,.2)_35%,rgba(6,12,32,.55)_75%,#060c20_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,transparent_55%,rgba(0,0,0,.65)_100%)]" />
       <div className="grain absolute inset-0" />
     </div>
@@ -62,7 +62,7 @@ export function StagePanel({ image, alt = "", kicker, title, className }: { imag
           <KoruMark className="absolute left-1/2 top-[42%] w-[62%] -translate-x-1/2 -translate-y-1/2 opacity-90 drop-shadow-[0_0_40px_rgba(245,196,90,.35)] transition duration-1000 group-hover:scale-105" />
         </>
       )}
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(10,9,8,.92)_100%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(6,12,32,.92)_100%)]" />
       <div aria-hidden className="absolute inset-3 rounded-[1.35rem] border border-gold/15" />
       {(kicker || title) && (
         <figcaption className="absolute inset-x-0 bottom-0 p-7 sm:p-9">
@@ -81,7 +81,7 @@ export function StatementBand({ words, image }: { words: string[]; image?: strin
     <div aria-hidden className="relative overflow-hidden border-y border-gold/30 bg-ink py-12 sm:py-16">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {image && <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-75" />}
-      <div className="absolute inset-0 bg-[radial-gradient(70%_160%_at_50%_50%,rgba(10,9,8,.1),rgba(10,9,8,.7)_85%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(70%_160%_at_50%_50%,rgba(6,12,32,.1),rgba(6,12,32,.7)_85%)]" />
       <div className="relative flex w-max animate-marquee gap-12 whitespace-nowrap font-display text-[4.5rem] italic leading-none sm:text-[8rem] lg:text-[10rem]">
         {row.map((w, i) => (
           <span key={i} className="flex items-center gap-12">

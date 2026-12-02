@@ -21,13 +21,13 @@ export default async function PartnersPage() {
   return (
     <>
       <PageHero image={STOCK.embroidery} eyebrow="Partners" title={<>Partner with <em className="text-foil">Mr. IndiaNZ</em>.</>}
-        intro="A premium platform connecting your brand with Kiwi-Indian audiences — on stage at The Cloud and across our community. Only confirmed partners are shown on this page.">
+        intro="A premium platform connecting your brand with Kiwi-Indian audiences — on stage at Auckland Town Hall and across our community. Only confirmed partners are shown on this page.">
         <ButtonLink href="/contact?subject=Partnership%20enquiry">Partnership enquiries</ButtonLink>
       </PageHero>
       <Section tone="ivory">
         {partners.length === 0 ? (
           <EmptyState title="Partner announcements coming soon" action={<ButtonLink href="/contact?subject=Partnership%20enquiry" variant="outline">Become a partner</ButtonLink>}>
-            Presenting, major, supporting, media and community partnerships are available for the inaugural competition.
+            Presenting, major, supporting, media and community partnerships are available for Mr. IndiaNZ 2027.
           </EmptyState>
         ) : (
           <div className="space-y-16">

@@ -5,17 +5,19 @@ import { PendingApproval } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHero } from "@/components/site/page-hero";
 import { getSections, getSettings } from "@/lib/content/repo";
-import { getRegistrationState } from "@/lib/registration";
+import { ctaForState, getRegistrationState } from "@/lib/registration";
 import { STOCK } from "@/lib/content/stock";
+import { Countdown } from "@/components/site/countdown";
+import { formatNzDate } from "@/lib/format";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
   title: "The Competition",
-  description: "Rounds, eligibility, auditions, judging principles, rehearsals, contestant fee and awards for Mr. IndiaNZ 2027.",
+  description: "Rounds, eligibility, auditions, judging principles, rehearsals, key dates and awards for Mr. IndiaNZ 2027.",
   alternates: { canonical: "/competition" },
 };
 
-const NAV = [["#rounds", "Rounds"], ["#eligibility", "Eligibility"], ["#auditions", "Auditions"], ["#judging", "Judging"], ["#rehearsals", "Rehearsals"], ["#fee", "Contestant fee"], ["#awards", "Awards"], ["#process", "Process"]];
+const NAV = [["#rounds", "Rounds"], ["#eligibility", "Eligibility"], ["#dates", "Key dates"], ["#auditions", "Auditions"], ["#judging", "Judging"], ["#rehearsals", "Rehearsals"], ["#fee", "Costs"], ["#awards", "Awards"], ["#process", "Process"]];
 
 export default async function CompetitionPage() {
   const [s, settings, reg] = await Promise.all([getSections("competition"), getSettings(), getRegistrationState()]);
@@ -26,7 +28,7 @@ export default async function CompetitionPage() {
   return (
     <>
       <PageHero image={STOCK.runway} eyebrow="The competition" title={<>Rounds, eligibility <em className="text-foil">&amp; judging</em>.</>}
-        intro={`Grand Finale: ${settings.event.finaleDisplay} at ${settings.event.venueName}, Auckland.`}>
+        intro={`Grand Finale: ${settings.event.finaleDisplay} at ${settings.event.venueName}.`}>
         <nav aria-label="On this page" className="flex flex-wrap gap-2">
           {NAV.map(([h, l]) => (
             <a key={h} href={h} className="rounded-full border border-white/25 px-4 py-1.5 text-xs uppercase tracking-[0.14em] text-white/85 transition hover:border-gold hover:text-gold">{l}</a>
@@ -66,6 +68,29 @@ export default async function CompetitionPage() {
         </Section>
       )}
 
+      <Section tone="dark" id="dates" labelledBy="dates-h" className="scroll-mt-20">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+          <div>
+            <SectionHeading dark eyebrow="Key dates" id="dates-h" title={<>The road to <em className="text-foil">{settings.event.finaleDisplay.replace(/^\w+day /, "").replace(/ \d{4}$/, "")}</em>.</>} />
+            {settings.event.countdownEnabled && <Countdown date={settings.event.finaleDate} label="the Grand Finale" />}
+          </div>
+          <ol data-reveal-stagger className="space-y-3">
+            {settings.milestones.map((m) => (
+              <li key={m.date + m.label} className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                <div className="w-24 shrink-0 text-center">
+                  <p className="font-display text-3xl leading-none text-gold">{formatNzDate(m.date).split(" ")[1]}</p>
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-mist">{formatNzDate(m.date).split(" ").slice(2).join(" ")}</p>
+                </div>
+                <div className="flex-1 border-l border-white/10 pl-5">
+                  <p className="font-display text-xl text-white">{m.label}</p>
+                  {!m.confirmed && <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-mist">Proposed · subject to confirmation</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
       <Section tone="cream" labelledBy="details-h">
         <SectionHeading eyebrow="The fine print, beautifully kept" id="details-h" title={<>Everything you need to <em className="text-foil">know</em>.</>} />
         <ol data-reveal-stagger className="grid gap-5 lg:grid-cols-2">
@@ -80,11 +105,8 @@ export default async function CompetitionPage() {
                 </div>
                 <div className="rule-gold mt-5" />
                 <Prose text={sec.content.body} className="mt-6 text-stone" />
-                {(sec.approvalStatus === "pending_approval" || (key === "fee" && !settings.event.contestantFeeTermsApproved)) && (
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {sec.approvalStatus === "pending_approval" && <PendingApproval dark label="Subject to final confirmation" />}
-                    {key === "fee" && !settings.event.contestantFeeTermsApproved && <PendingApproval dark label="GST, due date & refund terms to be confirmed" />}
-                  </div>
+                {sec.approvalStatus === "pending_approval" && (
+                  <div className="mt-6"><PendingApproval dark label="Subject to final confirmation" /></div>
                 )}
               </li>
             );
@@ -95,7 +117,8 @@ export default async function CompetitionPage() {
       <Section tone="dark" className="text-center">
         <h2 className="text-4xl text-white sm:text-5xl">Questions?</h2>
         <p className="mt-4 text-mist">See the <Link className="text-gold underline" href="/faq">FAQ</Link> or <Link className="text-gold underline" href="/contact">contact the team</Link>.</p>
-        {reg.state === "open" && <div className="mt-9"><ButtonLink href="/apply" size="lg">Apply now — it&apos;s free</ButtonLink></div>}
+        <div className="mt-9"><ButtonLink href={ctaForState(reg).href} size="lg">{ctaForState(reg).label}</ButtonLink></div>
+        <p className="mt-3 text-sm font-semibold uppercase tracking-[0.18em] text-gold">Free to apply</p>
       </Section>
     </>
   );

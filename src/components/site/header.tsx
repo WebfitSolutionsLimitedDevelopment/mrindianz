@@ -8,19 +8,15 @@ import { Logo } from "./logo";
 import { cn } from "@/lib/cn";
 import { buttonClasses } from "@/components/ui/button";
 
+/** Focused main menu (organiser brief): everything else lives in the footer. */
 export const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
   { href: "/competition", label: "Competition" },
-  { href: "/contestants", label: "Contestants" },
-  { href: "/peoples-choice", label: "People's Choice" },
-  { href: "/partners", label: "Partners" },
-  { href: "/tickets", label: "Tickets" },
+  { href: "/apply", label: "Apply" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
 
-export interface HeaderCta { open: boolean; label: string }
+export interface HeaderCta { open: boolean; label: string; href: string }
 
 export function SiteHeader({ cta, offsetTop = 0 }: { cta: HeaderCta; offsetTop?: number }) {
   const pathname = usePathname();
@@ -70,20 +66,20 @@ export function SiteHeader({ cta, offsetTop = 0 }: { cta: HeaderCta; offsetTop?:
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">
         Skip to content
       </a>
-      <div className={cn("container-x flex items-center justify-between gap-6 transition-[height] duration-500", solid ? "h-16 lg:h-[72px]" : "h-20 lg:h-24")}>
+      <div className={cn("container-x flex items-center justify-between gap-3 transition-[height] duration-500", solid ? "h-16 lg:h-[72px]" : "h-20 lg:h-24")}>
         <Link href="/" className="shrink-0" aria-label="Mr. IndiaNZ home">
-          <Logo priority className={cn("h-auto transition-[width] duration-500", solid ? "w-[136px] sm:w-[160px]" : "w-[150px] sm:w-[190px]")} />
+          <Logo priority className={cn("h-auto transition-[width] duration-500", solid ? "w-[104px] sm:w-[160px]" : "w-[108px] sm:w-[190px]")} />
         </Link>
 
-        <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-5 2xl:gap-7">
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-8">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "relative whitespace-nowrap py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-white/85 transition-colors hover:text-gold-bright",
+                    "relative whitespace-nowrap py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/90 transition-colors hover:text-gold-bright",
                     "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:after:scale-x-100",
                     isActive(item.href) && "text-gold-bright after:scale-x-100",
                   )}
@@ -95,16 +91,12 @@ export function SiteHeader({ cta, offsetTop = 0 }: { cta: HeaderCta; offsetTop?:
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
-          {cta.open ? (
-            <Link href="/apply" className={buttonClasses("primary", "sm", "hidden whitespace-nowrap sm:inline-flex")}>Apply Now</Link>
-          ) : (
-            <Link href="/competition" className={buttonClasses("secondary", "sm", "hidden whitespace-nowrap sm:inline-flex")}>{cta.label.replace(/^Applications /, "")}</Link>
-          )}
+        <div className="flex items-center gap-1.5 sm:gap-3">
+          <Link href={cta.href} className={buttonClasses("primary", "sm", "whitespace-nowrap px-3 text-[10.5px] tracking-[0.06em] sm:px-6 sm:text-xs sm:tracking-[0.16em]")}>{cta.label}</Link>
           <button
             ref={buttonRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10 xl:hidden"
+            className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -115,7 +107,7 @@ export function SiteHeader({ cta, offsetTop = 0 }: { cta: HeaderCta; offsetTop?:
         </div>
       </div>
 
-      <div id="mobile-nav" hidden={!open} className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-ink xl:hidden">
+      <div id="mobile-nav" hidden={!open} className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-ink lg:hidden">
         <nav aria-label="Mobile" className="container-x py-8">
           <ul>
             {NAV.map((item, i) => (
@@ -132,11 +124,8 @@ export function SiteHeader({ cta, offsetTop = 0 }: { cta: HeaderCta; offsetTop?:
             ))}
           </ul>
           <div className="mt-10">
-            {cta.open ? (
-              <Link href="/apply" className={buttonClasses("primary", "lg", "w-full")}>Apply Now — It&apos;s Free</Link>
-            ) : (
-              <p className="text-center text-xs uppercase tracking-[0.2em] text-mist">{cta.label}</p>
-            )}
+            <Link href={cta.href} className={buttonClasses("primary", "lg", "w-full")}>{cta.label}</Link>
+            <p className="mt-3 text-center text-xs font-semibold uppercase tracking-[0.2em] text-gold">Free to apply</p>
           </div>
         </nav>
       </div>

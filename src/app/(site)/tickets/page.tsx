@@ -10,7 +10,7 @@ import { STOCK } from "@/lib/content/stock";
 export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Tickets",
-  description: "Tickets for the Mr. IndiaNZ 2027 Grand Finale at The Cloud, Auckland.",
+  description: "Tickets for the Mr. IndiaNZ 2027 Grand Finale, Saturday 24 April 2027 at Auckland Town Hall.",
   alternates: { canonical: "/tickets" },
 };
 
@@ -18,7 +18,7 @@ export default async function TicketsPage() {
   const { event, tickets } = await getSettings();
   return (
     <>
-      <PageHero image={STOCK.audience} eyebrow="Grand Finale" title={<>An evening at <em className="text-foil">The Cloud</em>.</>} intro="Join us on Queens Wharf for the crowning of the first Mr. IndiaNZ." />
+      <PageHero image={STOCK.audience} eyebrow="Grand Finale" title={<>An evening at <em className="text-foil">Auckland Town Hall</em>.</>} intro="Join us on Queen Street for the crowning of Mr. IndiaNZ 2027." />
       <Section tone="ivory">
         <div className="mb-12 grid gap-5 sm:grid-cols-3">
           {[[CalendarDays, "Date", event.finaleDisplay], [MapPin, "Venue", `${event.venueName}, ${event.venueAddress}`], [Ticket, "Tickets", tickets.url ? "On sale now" : "Coming soon"]].map(([Icon, k, v]) => {

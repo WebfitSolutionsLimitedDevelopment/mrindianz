@@ -480,7 +480,7 @@ function ConsentStep({ state, errors, update, feeDisclosure, rehearsalDisplay, f
   const items: { key: string; label: React.ReactNode; required: boolean }[] = [
     { key: "rehearsalAvailability", required: true, label: <>I can attend the compulsory rehearsal weekend, {rehearsalDisplay}.</> },
     { key: "finaleAvailability", required: true, label: <>I can attend the Grand Finale, {finaleDisplay}.</> },
-    { key: "feeUnderstanding", required: true, label: <>I understand applying is free and NZD $350 is payable only if selected and accepted.</> },
+    { key: "feeUnderstanding", required: true, label: <>I understand applying is free, and that any participation costs will be explained in a written offer before I accept.</> },
     { key: "eligibility", required: true, label: <>I meet the published age, residency, identity and heritage criteria (see <Link href="/competition#eligibility" target="_blank" className="text-gold-ink underline">eligibility</Link>).</> },
     { key: "accuracy", required: true, label: <>I confirm the information and photographs supplied are mine to submit and accurate.</> },
     { key: "terms", required: true, label: <>I have read the contestant eligibility, <Link href="/contestant-terms" target="_blank" className="text-gold-ink underline">terms and selection information</Link>.</> },

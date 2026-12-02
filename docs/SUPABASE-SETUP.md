@@ -42,3 +42,13 @@ drop policy if exists "mrindianz: editors upload public media" on storage.object
 drop policy if exists "mrindianz: editors update public media" on storage.objects;
 drop policy if exists "mrindianz: editors delete public media" on storage.objects;
 ```
+
+## Content update — organiser brief, 2 December 2026
+
+Run `supabase/setup/04-organiser-update-2026-12.sql` once in the Supabase SQL editor (project
+`cregrerrzywgvbkyjlmg`). It only touches the `mrindianz` schema, runs in one transaction and is safe to
+re-run. It moves the Grand Finale to Saturday 24 April 2027 at Auckland Town Hall (rehearsal dates are
+unchanged), removes "inaugural" wording and the participation-fee amount from public copy, FAQs and
+the applicant acknowledgement email, and installs the new homepage introduction and producer copy.
+The final query lists the new values; the three "left" counts should all be 0.
+Regenerate it with `npx tsx scripts/build-update-2026-12-sql.ts`.
