@@ -18,10 +18,10 @@ export default async function TicketsPage() {
   const { event, tickets } = await getSettings();
   return (
     <>
-      <PageHero image={STOCK.audience} eyebrow="Tickets" title={<>An evening at <em className="text-foil">Auckland Town Hall</em>.</>} intro="Join us on Queen Street for the crowning of Mr. IndiaNZ 2027." />
+      <PageHero image={STOCK.audience} eyebrow="Tickets" title={<>An evening at <em className="text-foil">Auckland Town Hall</em>.</>} intro="Join us at Auckland Town Hall for the crowning of Mr. IndiaNZ 2027." />
       <Section tone="ivory">
         <div className="mb-12 grid gap-5 sm:grid-cols-3">
-          {[[CalendarDays, "Date", event.finaleDisplay], [MapPin, "Venue", `${event.venueName}, ${event.venueAddress}`], [Ticket, "Tickets", tickets.url ? "On sale now" : "Coming soon"]].map(([Icon, k, v]) => {
+          {[[CalendarDays, "Date", event.finaleDisplay], [MapPin, "Venue", event.venueName], [Ticket, "Tickets", tickets.url ? "On sale now" : "Coming soon"]].map(([Icon, k, v]) => {
             const I = Icon as typeof Ticket;
             return (
               <div key={k as string} className="card flex gap-4 p-6">

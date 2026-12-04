@@ -44,6 +44,13 @@ describe("organiser brief: event details and wording", () => {
     expect(FEE_DISCLOSURE).toMatch(/free/i);
   });
 
+  it("applies Dharmesh's 4 Dec changes", () => {
+    expect(FAQ_DEFAULTS.map((f) => f.question)).not.toContain("Does it cost anything to apply?");
+    expect(FAQ_DEFAULTS.map((f) => f.question)).not.toContain("What are the competition rounds?");
+    expect(JSON.stringify(SECTION_DEFAULTS)).not.toMatch(/No modelling or pageant experience is needed/);
+    expect(DEFAULT_SETTINGS.event.venueAddress).not.toMatch(/Queen Street/);
+  });
+
   it("uses the organiser's homepage and producer copy", () => {
     const about = SECTION_DEFAULTS.find((s) => s.page === "home" && s.key === "about");
     expect(about?.content.title).toBe("Ready to step into the spotlight?");

@@ -3,7 +3,7 @@ import { Logo } from "./logo";
 import { KoruMark } from "./stage";
 import type { SiteSettings } from "@/lib/content/defaults";
 
-export function SiteFooter({ settings }: { settings: SiteSettings }) {
+export function SiteFooter({ settings, showPeoplesChoice = false }: { settings: SiteSettings; showPeoplesChoice?: boolean }) {
   const { event, contact } = settings;
   const socials = Object.entries(contact.socials).filter(([, v]) => !!v) as [string, string][];
   return (
@@ -16,7 +16,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <p className="mt-6 text-sm leading-relaxed text-mist">
             {event.finaleDisplay}
             <br />
-            {event.venueName}, {event.venueAddress}
+            {event.venueName}
           </p>
           {(contact.email || socials.length > 0) && (
             <div className="mt-6 space-y-3 text-sm">
@@ -34,7 +34,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         <nav aria-label="Footer">
           <h2 className="eyebrow eyebrow-dark mb-5 font-sans">Explore</h2>
           <ul className="space-y-3 text-sm">
-            {[["/about", "About"], ["/competition", "Competition"], ["/apply", "Apply"], ["/contestants", "Contestants"], ["/peoples-choice", "People's Choice"], ["/tickets", "Tickets"], ["/partners", "Partners"], ["/faq", "FAQ"], ["/contact", "Contact"]].map(([href, label]) => (
+            {[["/about", "About"], ["/competition", "Competition"], ["/apply", "Apply"], ["/contestants", "Contestants"], ...(showPeoplesChoice ? [["/peoples-choice", "People's Choice"]] : []), ["/tickets", "Tickets"], ["/partners", "Sponsorship"], ["/faq", "FAQ"], ["/contact", "Contact"]].map(([href, label]) => (
               <li key={href}><Link className="text-white/75 transition hover:text-gold-bright" href={href}>{label}</Link></li>
             ))}
           </ul>
@@ -42,11 +42,11 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         <div>
           <h2 className="eyebrow eyebrow-dark mb-5 font-sans">Information</h2>
           <ul className="space-y-3 text-sm">
-            {[["/privacy", "Privacy statement"], ["/terms", "Website terms"], ["/contestant-terms", "Contestant terms"], ["/voting-rules", "Voting rules"]].map(([href, label]) => (
+            {[["/privacy", "Privacy statement"], ["/terms", "Website terms"], ["/contestant-terms", "Contestant terms"], ...(showPeoplesChoice ? [["/voting-rules", "Voting rules"]] : [])].map(([href, label]) => (
               <li key={href}><Link className="text-white/75 transition hover:text-gold-bright" href={href}>{label}</Link></li>
             ))}
           </ul>
-          <p className="mt-8 text-xs leading-relaxed text-mist">Produced by {event.organiser} — the team behind Miss IndiaNZ and Miss India South Pacific.</p>
+          <p className="mt-8 text-xs leading-relaxed text-mist">Produced by Rhythm House Events & Films in association with Tashi Events.</p>
         </div>
       </div>
       <div className="relative border-t border-white/10">

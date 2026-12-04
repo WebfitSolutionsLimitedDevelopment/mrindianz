@@ -112,7 +112,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     finaleDate: "2027-04-24",
     finaleDisplay: "Saturday 24 April 2027",
     venueName: "Auckland Town Hall",
-    venueAddress: "301–317 Queen Street, Auckland 1010, New Zealand",
+    venueAddress: "Auckland, New Zealand",
     venueShort: "Auckland Town Hall",
     rehearsalStart: "2027-03-20",
     rehearsalEnd: "2027-03-21",
@@ -202,7 +202,7 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "pending_approval",
     content: {
       title: "Ready to step into the spotlight?",
-      body: "Mr. IndiaNZ 2027 gives Kiwi-Indian men a professional stage to showcase their style, build confidence and represent their community. Develop your portfolio and meet people working in events and entertainment. No modelling or pageant experience is needed.",
+      body: "Mr. IndiaNZ 2027 gives Kiwi-Indian men a professional stage to showcase their style, build confidence and represent their community. Develop your portfolio and meet people working in events and entertainment.",
     },
   },
   {
@@ -386,7 +386,7 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "pending_approval",
     content: {
       title: "Awards",
-      body: "The event includes special awards, runners-up and the crowning of Mr. IndiaNZ 2027. The Mr. Talent award and the People's Choice Award are separate from the main title.",
+      body: "The event includes special awards, runners-up and the crowning of Mr. IndiaNZ 2027. The Mr. Talent award is separate from the main title.",
     },
   },
   {
@@ -409,11 +409,9 @@ export interface FaqDefault {
 }
 
 export const FAQ_DEFAULTS: FaqDefault[] = [
-  { category: "applying", approvalStatus: "approved", question: "Does it cost anything to apply?", answer: "No. Applying is free and no payment is required to apply." },
   { category: "applying", approvalStatus: "approved", question: "Do I need modelling experience?", answer: "No. The competition welcomes first-time applicants." },
   { category: "applying", approvalStatus: "pending_approval", question: "Who is eligible?", answer: "The proposed eligibility is men of Indian origin or heritage living in New Zealand, including members of the wider Indian diaspora, aged 18 or over on event day. Final eligibility definitions are being confirmed and will be published before applications open." },
   { category: "competition", approvalStatus: "approved", question: "When is rehearsal?", answer: "Saturday 20 and Sunday 21 March 2027. Attendance is compulsory for selected contestants." },
-  { category: "competition", approvalStatus: "pending_approval", question: "What are the competition rounds?", answer: "Round 1: Made in India (traditional Indian menswear and a short introduction), Round 2: Kiwi Guy (modern, contemporary or Indo-Western menswear and runway), and Round 3: Desi Gentleman (formal or Indian eveningwear and on-stage Q&A)." },
   { category: "competition", approvalStatus: "approved", question: "Will I need outfits?", answer: "Contestants will receive detailed wardrobe guidance after selection. Anticipate traditional Indian, contemporary and formal menswear." },
   { category: "competition", approvalStatus: "approved", question: "Is the talent round mandatory?", answer: "No. The optional Mr. Talent award is assessed separately from the main title." },
   { category: "fees", approvalStatus: "approved", question: "Are there any costs if I am selected?", answer: "If you are selected, your written offer will explain any participation costs, together with payment, withdrawal and refund terms, before you decide whether to accept." },

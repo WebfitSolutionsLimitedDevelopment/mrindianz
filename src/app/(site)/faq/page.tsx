@@ -4,19 +4,21 @@ import { FaqList } from "@/components/site/faq-list";
 import { JsonLd } from "@/components/site/json-ld";
 import { PageHero } from "@/components/site/page-hero";
 import { getFaqs } from "@/lib/content/repo";
+import { isPeoplesChoicePublic } from "@/lib/voting/visibility";
 import { STOCK } from "@/lib/content/stock";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Frequently asked questions about applying, the competition, fees and People's Choice voting.",
+  description: "Frequently asked questions about applying for and taking part in Mr. IndiaNZ 2027.",
   alternates: { canonical: "/faq" },
 };
 
 const CATEGORY_LABELS: Record<string, string> = { applying: "Applying", competition: "The competition", fees: "Fees", voting: "People's Choice" };
 
 export default async function FaqPage() {
-  const faqs = await getFaqs();
+  const [allFaqs, pcPublic] = await Promise.all([getFaqs(), isPeoplesChoicePublic()]);
+  const faqs = pcPublic ? allFaqs : allFaqs.filter((f) => f.category !== "voting");
   const categories = [...new Set(faqs.map((f) => f.category))];
   const approved = faqs.filter((f) => f.approvalStatus === "approved");
   return (

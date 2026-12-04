@@ -3,6 +3,7 @@ import { Mail, MapPin } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { PageHero } from "@/components/site/page-hero";
 import { ContactForm } from "@/components/forms/contact-form";
+import { isPeoplesChoicePublic } from "@/lib/voting/visibility";
 import { getSettings } from "@/lib/content/repo";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const socials = Object.entries(contact.socials).filter(([, v]) => !!v) as [string, string][];
   return (
     <>
-      <PageHero eyebrow="Contact" title={<>We&apos;d love to <em className="text-foil">hear from you</em>.</>} intro="Questions about applying, partnerships, media or People's Choice? Send us a message." />
+      <PageHero eyebrow="Contact" title={<>We&apos;d love to <em className="text-foil">hear from you</em>.</>} intro="Questions about applying, sponsorship or media? Send us a message." />
       <Section tone="ivory">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div className="space-y-5">
@@ -27,13 +28,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             </div>
             <div className="card flex gap-4 p-6">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-gold"><MapPin className="h-5 w-5" aria-hidden /></span>
-              <div><p className="eyebrow">Venue</p><p className="mt-1 text-espresso">{event.venueName}, {event.venueAddress}</p></div>
+              <div><p className="eyebrow">Venue</p><p className="mt-1 text-espresso">{event.venueName}</p></div>
             </div>
             {socials.length > 0 && (
               <div className="card p-6"><p className="eyebrow">Follow</p><div className="mt-3 flex flex-wrap gap-3">{socials.map(([k, v]) => <a key={k} className="rounded-full border border-espresso/15 px-4 py-1.5 text-xs uppercase tracking-[0.14em] text-espresso hover:border-gold-deep" href={v} target="_blank" rel="noopener noreferrer">{k}</a>)}</div></div>
             )}
           </div>
-          <div className="card relative p-7 sm:p-10"><ContactForm defaultSubject={subject} /></div>
+          <div className="card relative p-7 sm:p-10"><ContactForm defaultSubject={subject} showPeoplesChoice={await isPeoplesChoicePublic()} /></div>
         </div>
       </Section>
     </>

@@ -10,12 +10,12 @@ import { ContestantCard } from "@/components/site/contestant-card";
 import { JsonLd } from "@/components/site/json-ld";
 import { Logo } from "@/components/site/logo";
 import { FamilyLogos } from "@/components/site/family-logos";
-import { SPONSOR_MESSAGE, SponsorPhoto } from "@/components/site/sponsor-feature";
 import { StageBackdrop } from "@/components/site/stage";
 import { getFaqs, getSections, getSettings } from "@/lib/content/repo";
 import { getPublishedContestants } from "@/lib/contestants/repo";
 import { getActiveCampaign } from "@/lib/voting/repo";
 import { effectiveVotingState } from "@/lib/voting/state";
+import { isPeoplesChoicePublic } from "@/lib/voting/visibility";
 import { ctaForState, getRegistrationState } from "@/lib/registration";
 import { formatNzDateTime } from "@/lib/format";
 import { absoluteUrl } from "@/lib/site";
@@ -24,26 +24,17 @@ import { STOCK } from "@/lib/content/stock";
 export const revalidate = 60;
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-function InstagramGlyph({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className={className}>
-      <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
 export default async function HomePage() {
-  const [settings, sections, faqs, contestants, campaign, reg] = await Promise.all([
-    getSettings(), getSections("home"), getFaqs(), getPublishedContestants(), getActiveCampaign(), getRegistrationState(),
+  const [settings, sections, allFaqs, contestants, campaign, reg, pcPublic] = await Promise.all([
+    getSettings(), getSections("home"), getFaqs(), getPublishedContestants(), getActiveCampaign(), getRegistrationState(), isPeoplesChoicePublic(),
   ]);
-  const { event, media, contact, registration } = settings;
+  const { event, media, registration } = settings;
   const votingState = campaign ? effectiveVotingState(campaign) : "draft";
+  const faqs = pcPublic ? allFaqs : allFaqs.filter((f) => f.category !== "voting");
   const cta = ctaForState(reg);
   const [year] = event.name.match(/\d{4}/) ?? ["2027"];
-  const instagram = contact.socials.instagram;
   const intro = sections.about;
   const producer = sections.organiser;
-  const [street, ...rest] = event.venueAddress.split(",");
 
   const eventJsonLd = {
     "@context": "https://schema.org",
@@ -53,7 +44,7 @@ export default async function HomePage() {
     startDate: event.finaleDate,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: { "@type": "Place", name: event.venueName, address: { "@type": "PostalAddress", streetAddress: street.trim(), addressLocality: rest[0]?.replace(/\d+/g, "").trim() || "Auckland", addressCountry: "NZ" } },
+    location: { "@type": "Place", name: event.venueName, address: { "@type": "PostalAddress", addressLocality: "Auckland", addressCountry: "NZ" } },
     organizer: { "@type": "Organization", name: event.organiser, url: "https://rhythmhouse.co.nz/" },
     image: [absoluteUrl("/brand/og-default.jpg")],
     url: absoluteUrl("/"),
@@ -102,28 +93,7 @@ export default async function HomePage() {
               {event.countdownEnabled && <Countdown date={event.finaleDate} label={`Mr. IndiaNZ ${year}`} />}
             </div>
 
-            <p className="mt-10 text-xs uppercase tracking-[0.22em] text-white/75">Produced by <span className="text-gold-bright">{event.organiser}</span></p>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────── SUPPORT STRIP ───────────── */}
-      <section aria-labelledby="support-title" className="on-dark relative border-y border-gold/30 bg-onyx">
-        <div className="container-x grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-          <SponsorPhoto />
-          <div className="text-center lg:text-left">
-            <p className="eyebrow eyebrow-dark">Sponsors</p>
-            <h2 id="support-title" className="mt-3 text-3xl text-white sm:text-4xl">Support Mr. IndiaNZ</h2>
-            <p className="mt-4 text-lg leading-relaxed text-white/90">{SPONSOR_MESSAGE}</p>
-            <p className="mt-3 text-mist">We&apos;re looking for sponsors and community supporters for Mr. IndiaNZ {year}.</p>
-          <div className="mt-7 flex w-full flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-            <ButtonLink href="/contact?subject=Sponsorship%20enquiry" variant="secondary">Sponsorship enquiries</ButtonLink>
-            {instagram && (
-              <ButtonLink href={instagram} target="_blank" rel="noopener noreferrer" variant="secondary" aria-label="Follow Mr. IndiaNZ on Instagram for event and application updates (opens in a new tab)">
-                <InstagramGlyph className="h-4 w-4" /> Follow on Instagram
-              </ButtonLink>
-            )}
-          </div>
+            <p className="mt-10 text-xs uppercase leading-relaxed tracking-[0.2em] text-white/75">Produced by <span className="text-gold-bright">Rhythm House Events &amp; Films</span> in association with <span className="text-gold-bright">Tashi Events</span></p>
           </div>
         </div>
       </section>
@@ -197,7 +167,6 @@ export default async function HomePage() {
         <div className="container-x relative">
           <p className="eyebrow eyebrow-dark">{event.finaleDisplay} · {event.venueName}</p>
           <h2 id="cta-title" className="mx-auto mt-6 max-w-3xl text-[2.6rem] leading-[1.05] text-white sm:text-6xl">Ready to step into the <em className="text-foil">spotlight</em>?</h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-white/85">No modelling or pageant experience is needed.</p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <ButtonLink href={cta.href} size="lg">{cta.label}</ButtonLink>
             <ButtonLink href="/faq" variant="secondary" size="lg">Read the FAQ</ButtonLink>
@@ -209,7 +178,7 @@ export default async function HomePage() {
       {/* ───────────── PRESENTED-BY LINE (organiser wording, 2 Dec 2026) ───────────── */}
       <section aria-label="Event presenters" className="on-dark border-t border-gold/25 bg-onyx">
         <p className="container-x py-8 text-center font-display text-lg italic leading-relaxed text-white/90 sm:text-xl">
-          This event is proudly brought to you by <span className="not-italic text-gold-bright">Rhythm House Events and Films</span> in association with <span className="not-italic text-gold-bright">Tashi Events</span>.
+          Produced by <span className="not-italic text-gold-bright">Rhythm House Events &amp; Films</span> in association with <span className="not-italic text-gold-bright">Tashi Events</span>.
         </p>
       </section>
     </>

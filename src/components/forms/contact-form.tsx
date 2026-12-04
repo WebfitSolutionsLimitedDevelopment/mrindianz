@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Field, describedBy, inputClasses } from "./field";
 import { ENQUIRY_TYPES } from "@/lib/validation/contact";
 
-export function ContactForm({ defaultSubject }: { defaultSubject?: string }) {
+export function ContactForm({ defaultSubject, showPeoplesChoice = false }: { defaultSubject?: string; showPeoplesChoice?: boolean }) {
   const [state, action, pending] = useActionState<ContactState, FormData>(submitContact, { status: "idle" });
   const [startedAt] = useState(() => Date.now());
   const fe = state.status === "error" ? state.fieldErrors ?? {} : {};
@@ -37,7 +37,7 @@ export function ContactForm({ defaultSubject }: { defaultSubject?: string }) {
       </div>
       <Field id="c-type" label="Enquiry type" required error={fe.enquiryType}>
         <select id="c-type" name="enquiryType" defaultValue={/partner|sponsor/i.test(defaultSubject ?? "") ? "Sponsorship & partnership" : /interest|apply/i.test(defaultSubject ?? "") ? "Applying" : "General"} className={inputClasses}>
-          {ENQUIRY_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+          {ENQUIRY_TYPES.filter((t) => showPeoplesChoice || t !== "People's Choice").map((t) => <option key={t} value={t}>{t}</option>)}
         </select>
       </Field>
       <Field id="c-subject" label="Subject" required error={fe.subject}>

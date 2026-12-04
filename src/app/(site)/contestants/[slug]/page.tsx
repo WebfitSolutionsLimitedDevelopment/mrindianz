@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isPeoplesChoicePublic } from "@/lib/voting/visibility";
 import { Section } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { StageBackdrop } from "@/components/site/stage";
@@ -36,6 +37,7 @@ export default async function ContestantPage({ params, searchParams }: Props) {
   const [{ slug }, sp] = await Promise.all([params, searchParams]);
   const c = await getContestantBySlug(slug);
   if (!c) notFound();
+  const pcPublic = await isPeoplesChoicePublic();
   const [gallery, voting, all] = await Promise.all([getContestantGallery(c.id), getVotingPageData(), getPublishedContestants()]);
   const url = absoluteUrl(contestantPath(c.slug));
   const row = voting?.leaderboard.find((r) => r.contestantId === c.id);
@@ -131,7 +133,7 @@ export default async function ContestantPage({ params, searchParams }: Props) {
         </Section>
       )}
 
-      <section id="vote" aria-labelledby="vote-h" className="on-dark relative isolate scroll-mt-20 overflow-hidden bg-ink py-20 text-ivory sm:py-28">
+      {pcPublic && <section id="vote" aria-labelledby="vote-h" className="on-dark relative isolate scroll-mt-20 overflow-hidden bg-ink py-20 text-ivory sm:py-28">
         <StageBackdrop intensity="soft" />
         <div className="container-x relative grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div>
@@ -158,7 +160,7 @@ export default async function ContestantPage({ params, searchParams }: Props) {
             )}
           </div>
         </div>
-      </section>
+      </section>}
     </>
   );
 }

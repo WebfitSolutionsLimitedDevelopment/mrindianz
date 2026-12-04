@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { isPeoplesChoicePublic } from "@/lib/voting/visibility";
 import { Section } from "@/components/ui/section";
 import { PageHero } from "@/components/site/page-hero";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PeoplesChoicePage() {
+  if (!(await isPeoplesChoicePublic())) notFound();
   const [data, contestants, settings] = await Promise.all([getVotingPageData(), getPublishedContestants(), getSettings()]);
 
   if (!data) {

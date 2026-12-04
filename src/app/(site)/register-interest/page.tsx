@@ -30,7 +30,7 @@ export default async function RegisterInterestPage() {
             {[
               [CalendarDays, "Date", event.finaleDisplay],
               [MapPin, "Venue", event.venueName],
-              [Sparkles, "Training", "Full training provided, equal footing is given. No modelling or pageant experience needed."],
+              [Sparkles, "Training", "Full training provided, equal footing is given."],
             ].map(([Icon, k, v]) => {
               const I = Icon as typeof Sparkles;
               return (

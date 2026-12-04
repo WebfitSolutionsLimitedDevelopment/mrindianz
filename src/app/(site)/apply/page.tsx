@@ -32,7 +32,7 @@ export default async function ApplyPage() {
   return (
     <>
       <PageHero image={STOCK.silhouette} eyebrow="Mr. IndiaNZ 2027" title={<>Apply for <em className="text-foil">Mr. IndiaNZ 2027</em>.</>}
-        intro={reg.state === "open" ? "Full training provided, equal footing is given. No modelling or pageant experience is needed. The form has four short steps." : "Applications aren't open yet. Register your interest and we'll let you know as soon as they open."}>
+        intro={reg.state === "open" ? "Full training provided, equal footing is given. The form has four short steps." : "Applications aren't open yet. Register your interest and we'll let you know as soon as they open."}>
         {reg.state === "open" && registration.datesApproved && (
           <p className="text-sm text-white/85">Applications close {formatNzDateTime(reg.closesAt)} (NZ time).</p>
         )}
