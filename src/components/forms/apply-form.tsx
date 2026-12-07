@@ -286,19 +286,15 @@ function DetailsStep({ state, errors, update }: { state: FormState; errors: Reco
   return (
     <>
       <div className="grid gap-6 sm:grid-cols-2">
-        <TextInput {...p} name="legalName" label="Full legal name" required autoComplete="name" maxLength={120} />
-        <TextInput {...p} name="stageName" label="Preferred public / stage name" autoComplete="nickname" maxLength={80} />
-      </div>
-      <div className="grid gap-6 sm:grid-cols-2">
+        <TextInput {...p} name="legalName" label="Full name" required autoComplete="name" maxLength={120} />
         <TextInput {...p} name="dateOfBirth" label="Date of birth" required type="date" autoComplete="bday" />
-        <TextInput {...p} name="occupation" label="Occupation / current field of study" maxLength={120} />
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <TextInput {...p} name="email" label="Email address" required type="email" autoComplete="email" inputMode="email" hint="We'll send your confirmation here." maxLength={254} />
-        <TextInput {...p} name="mobile" label="Mobile number" required type="tel" autoComplete="tel" inputMode="tel" hint="e.g. 021 123 4567 or +64 21 123 4567" maxLength={20} />
+        <TextInput {...p} name="mobile" label="Mobile or WhatsApp number" required type="tel" autoComplete="tel" inputMode="tel" hint="e.g. 021 123 4567 or +64 21 123 4567" maxLength={20} />
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
-        <TextInput {...p} name="city" label="City or town of residence" required autoComplete="address-level2" maxLength={80} />
+        <TextInput {...p} name="city" label="Current city" required autoComplete="address-level2" maxLength={80} />
         <Field id="details-region" label="Region" required error={errors["details.region"]}>
           <select
             id="details-region" value={state.details.region ?? ""} onChange={(e) => update("details", "region", e.target.value)} required
@@ -309,7 +305,10 @@ function DetailsStep({ state, errors, update }: { state: FormState; errors: Reco
           </select>
         </Field>
       </div>
-      <TextInput {...p} name="instagram" label="Instagram profile URL / handle" hint="e.g. @yourname" maxLength={200} />
+      <div className="grid gap-6 sm:grid-cols-2">
+        <TextInput {...p} name="instagram" label="Social media handle or profile link" required hint="Instagram @handle, or a TikTok, Facebook or LinkedIn profile link" maxLength={200} />
+        <TextInput {...p} name="occupation" label="Occupation or field of study" maxLength={120} />
+      </div>
     </>
   );
 }
@@ -355,8 +354,8 @@ function StoryStep({ state, errors, update, guidance }: { state: FormState; erro
   return (
     <>
       <p className="border-l-2 border-gold-deep pl-4 text-espresso/90">{guidance}</p>
-      <TextArea {...p} name="whyEnter" label="Why do you want to enter Mr. IndiaNZ 2027?" required />
-      <TextArea {...p} name="kiwiIndianMeaning" label="What does being Kiwi-Indian mean to you?" required />
+      <TextArea {...p} name="whyEnter" label="Why would you like to participate in Mr. IndiaNZ 2027?" required />
+      <TextArea {...p} name="kiwiIndianMeaning" label="Your connection to Indian heritage and the Kiwi-Indian community" required hint="Your family background, culture, or what being Kiwi-Indian means to you." />
       <TextArea {...p} name="interests" label="Tell us about your interests, achievements or community work" />
       <YesNo {...p} name="hasExperience" legend="Do you have previous stage, fashion or public speaking experience? (Experience is not required.)" />
       {state.story.hasExperience === "yes" && <TextArea {...p} name="experienceDetails" label="Tell us about your experience" />}
@@ -376,9 +375,9 @@ function MediaStep({ state, errors, guidance, setPhoto, setVideo }: {
       <p className="border-l-2 border-gold-deep pl-4 text-espresso/90">{guidance}</p>
       {errors["media.photos"] && <p className="text-sm text-danger-ink" role="alert">{errors["media.photos"]}</p>}
       <div className="grid gap-6 md:grid-cols-3">
-        <PhotoUpload kind="headshot" label="Recent clear headshot" required state={state} error={errors["media.headshot"]} onChange={setPhoto} />
-        <PhotoUpload kind="full_length" label="Recent full-length photograph" required state={state} error={errors["media.full_length"]} onChange={setPhoto} />
-        <PhotoUpload kind="traditional" label="Traditional / Indian outfit photograph" state={state} error={errors["media.traditional"]} onChange={setPhoto} />
+        <PhotoUpload kind="headshot" label="Photo 1: clear headshot" required state={state} error={errors["media.headshot"]} onChange={setPhoto} />
+        <PhotoUpload kind="full_length" label="Photo 2: full-length" required state={state} error={errors["media.full_length"]} onChange={setPhoto} />
+        <PhotoUpload kind="traditional" label="Photo 3: in traditional / Indian outfit" required state={state} error={errors["media.traditional"]} onChange={setPhoto} />
       </div>
       <Field id="media-video" label="Introduction video link (up to 90 seconds)" hint="YouTube (unlisted), Vimeo or a cloud link starting with https://" error={videoErr}>
         <input id="media-video" type="url" inputMode="url" value={state.videoUrl} onChange={(e) => setVideo(e.target.value)} maxLength={500}
@@ -474,14 +473,13 @@ function PhotoUpload({ kind, label, required, state, error, onChange }: {
   );
 }
 
-function ConsentStep({ state, errors, update, feeDisclosure, rehearsalDisplay, finaleDisplay }: {
-  state: FormState; errors: Record<string, string>; update: UpdateFn; feeDisclosure: string; rehearsalDisplay: string; finaleDisplay: string;
+function ConsentStep({ state, errors, update, rehearsalDisplay, finaleDisplay }: {
+  state: FormState; errors: Record<string, string>; update: UpdateFn; rehearsalDisplay: string; finaleDisplay: string;
 }) {
   const items: { key: string; label: React.ReactNode; required: boolean }[] = [
+    { key: "eligibility", required: true, label: <>I confirm I am male, of Indian origin and over 20 years old.</> },
     { key: "rehearsalAvailability", required: true, label: <>I can attend the compulsory rehearsal weekend, {rehearsalDisplay}.</> },
-    { key: "finaleAvailability", required: true, label: <>I can attend the event on {finaleDisplay}.</> },
-    { key: "feeUnderstanding", required: true, label: <>I understand applying is free, and that any participation costs will be explained in a written offer before I accept.</> },
-    { key: "eligibility", required: true, label: <>I meet the published age, residency, identity and heritage criteria (see <Link href="/competition#eligibility" target="_blank" className="text-gold-ink underline">eligibility</Link>).</> },
+    { key: "finaleAvailability", required: true, label: <>I can attend the show on {finaleDisplay} at Auckland Town Hall.</> },
     { key: "accuracy", required: true, label: <>I confirm the information and photographs supplied are mine to submit and accurate.</> },
     { key: "terms", required: true, label: <>I have read the contestant eligibility, <Link href="/contestant-terms" target="_blank" className="text-gold-ink underline">terms and selection information</Link>.</> },
     { key: "privacy", required: true, label: <>I acknowledge the <Link href="/privacy" target="_blank" className="text-gold-ink underline">privacy notice</Link> and understand how application data is used.</> },
@@ -489,7 +487,6 @@ function ConsentStep({ state, errors, update, feeDisclosure, rehearsalDisplay, f
   ];
   return (
     <>
-      <p className="border border-gold-deep/50 bg-ivory-2 p-5 text-sm leading-relaxed text-espresso/90">{feeDisclosure}</p>
       <fieldset className="space-y-3">
         <legend className="sr-only">Availability, eligibility and consent</legend>
         {items.map((it) => {

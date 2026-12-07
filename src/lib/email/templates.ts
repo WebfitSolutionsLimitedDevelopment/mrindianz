@@ -16,8 +16,8 @@ export const EMAIL_TEMPLATE_DEFAULTS: EmailTemplateDefault[] = [
     key: "application_received",
     name: "Application received",
     description: "Sent to the applicant after a successful submission.",
-    subject: "Your Mr. IndiaNZ 2027 application has been received ({{reference}})",
-    body: "Kia ora {{first_name}},\n\nThank you for applying to Mr. IndiaNZ 2027. Your application has been received.\n\nYour application reference is {{reference}}.\n\nOur team will contact shortlisted applicants regarding auditions. Please check your inbox and spam folder.\n\nApplying is free. If you are selected, your written offer will explain any participation costs, together with payment, withdrawal and refund terms, before you decide whether to accept.\n\nNgā mihi,\nThe Mr. IndiaNZ team",
+    subject: "Thank you for your Mr. IndiaNZ application ({{reference}})",
+    body: "Kia ora {{first_name}},\n\nThank you so much for your application for Mr. IndiaNZ. Our team will be in touch within one working day. If you haven't heard from us by then, please feel free to call us on 0212 727 454.\n\nYour application reference is {{reference}}.\n\nNgā mihi,\nThe Mr. IndiaNZ team",
   },
   {
     key: "application_shortlisted",
@@ -102,6 +102,13 @@ export const EMAIL_TEMPLATE_DEFAULTS: EmailTemplateDefault[] = [
     description: "Sent to the organiser inbox for every contact form enquiry. Reply directly to answer the sender.",
     subject: "[Mr. IndiaNZ enquiry] {{enquiry_type}}: {{subject}}",
     body: "New enquiry from the Mr. IndiaNZ website.\n\nType: {{enquiry_type}}\nName: {{name}}\nEmail: {{email}}\nSubject: {{subject}}\n\nMessage:\n{{message}}\n\nReply to this email to respond directly to {{name}}. All enquiries are also listed at {{site_url}}/admin/messages",
+  },
+  {
+    key: "admin_new_application",
+    name: "New application (to organiser)",
+    description: "Sent to the organiser inbox for every new application so the team can call back within one working day. Photos, date of birth and story answers stay in the admin area.",
+    subject: "[Mr. IndiaNZ application] {{name}} ({{reference}})",
+    body: "New Mr. IndiaNZ application received.\n\nReference: {{reference}}\nName: {{name}}\nEmail: {{email}}\nPhone: {{mobile}}\nCity / region: {{city}}, {{region}}\nSocial media: {{social}}\nMr. Talent audition: {{talent}}\n\nThe applicant has been told the team will be in touch within one working day. Reply to this email to respond directly to {{name}}. Photos and full answers: {{site_url}}/admin/applications",
   },
   {
     key: "admin_notification",

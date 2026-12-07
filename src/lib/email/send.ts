@@ -79,7 +79,7 @@ export async function sendTemplatedEmail(opts: {
 
 /** Organiser inbox alerts. Application alerts carry no personal details beyond a reference. */
 export async function notifyAdmins(opts: {
-  templateKey?: "admin_notification" | "admin_contact_enquiry";
+  templateKey?: "admin_notification" | "admin_contact_enquiry" | "admin_new_application";
   vars: Record<string, string | number | null | undefined>;
   dedupeKey: string;
   replyTo?: string;

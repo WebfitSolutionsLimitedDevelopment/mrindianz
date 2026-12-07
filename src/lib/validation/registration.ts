@@ -1,14 +1,15 @@
 import { z } from "zod";
 import { CANONICAL_REGIONS } from "@/lib/content/defaults";
 import {
-  checkbox, emailSchema, httpsUrl, mustAccept, normaliseInstagram, nzPhoneSchema, optionalTrimmed, trimmed, uuidSchema,
+  checkbox, emailSchema, httpsUrl, mustAccept, normaliseSocial, nzPhoneSchema, optionalTrimmed, trimmed, uuidSchema,
 } from "./common";
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 export const PHOTO_KINDS = ["headshot", "full_length", "traditional"] as const;
 export type PhotoKind = (typeof PHOTO_KINDS)[number];
-export const REQUIRED_PHOTO_KINDS: PhotoKind[] = ["headshot", "full_length"];
+/** Organiser brief (6 Dec 2026): at least three recent photos are required. */
+export const REQUIRED_PHOTO_KINDS: PhotoKind[] = ["headshot", "full_length", "traditional"];
 
 // ---------------------------------------------------------------------------
 // Date of birth / eligibility
@@ -62,7 +63,6 @@ function formatIsoDate(iso: string) {
 export const applicantDetailsSchema = (policy: AgePolicy) =>
   z.object({
     legalName: trimmed(2, 120, "Full legal name"),
-    stageName: optionalTrimmed(80, "Preferred public / stage name"),
     dateOfBirth: dateOfBirthSchema(policy),
     email: emailSchema,
     mobile: nzPhoneSchema,
@@ -70,15 +70,14 @@ export const applicantDetailsSchema = (policy: AgePolicy) =>
     region: z.enum(CANONICAL_REGIONS, { error: "Select your region" }),
     occupation: optionalTrimmed(120, "Occupation / field of study"),
     instagram: z
-      .string()
+      .string({ error: "Social media handle or profile link is required" })
       .trim()
+      .min(1, { error: "Social media handle or profile link is required" })
       .max(200)
-      .optional()
       .transform((v, ctx) => {
-        if (!v) return undefined;
-        const n = normaliseInstagram(v);
+        const n = normaliseSocial(v);
         if (!n) {
-          ctx.addIssue({ code: "custom", message: "Enter an Instagram handle (e.g. @yourname) or profile link" });
+          ctx.addIssue({ code: "custom", message: "Enter a handle (e.g. @yourname) or a full profile link" });
           return z.NEVER;
         }
         return n;
@@ -137,7 +136,7 @@ export const mediaSchema = z
   })
   .refine((v) => REQUIRED_PHOTO_KINDS.every((k) => v.photos.some((p) => p.kind === k)), {
     path: ["photos"],
-    error: "A recent headshot and a full-length photograph are required",
+    error: "Please upload all three recent photos",
   })
   .refine((v) => new Set(v.photos.map((p) => p.kind)).size === v.photos.length, {
     path: ["photos"],
@@ -149,9 +148,8 @@ export const mediaSchema = z
 // ---------------------------------------------------------------------------
 export const consentSchema = z.object({
   rehearsalAvailability: mustAccept("Confirm you can attend the 20–21 March 2027 rehearsal weekend"),
-  finaleAvailability: mustAccept("Confirm you can attend the event on 24 April 2027"),
-  feeUnderstanding: mustAccept("Confirm you understand applying is free and any participation costs are explained in a written offer"),
-  eligibility: mustAccept("Confirm you meet the eligibility criteria"),
+  finaleAvailability: mustAccept("Confirm you can attend the show on Saturday 24 April 2027 at Auckland Town Hall"),
+  eligibility: mustAccept("Confirm you are male, of Indian origin and over 20 years old"),
   accuracy: mustAccept("Confirm the information and photographs are yours to submit and accurate"),
   terms: mustAccept("Confirm you have read the contestant terms"),
   privacy: mustAccept("Acknowledge the privacy notice"),

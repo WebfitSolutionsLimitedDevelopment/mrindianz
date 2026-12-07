@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normaliseInstagram, normaliseNzPhone } from "@/lib/validation/common";
+import { normaliseInstagram, normaliseNzPhone, normaliseSocial } from "@/lib/validation/common";
 import {
   ageOn, applicantDetailsSchema, consentSchema, mediaSchema, personalStorySchema, photoMetadataSchema, sniffImageType,
 } from "@/lib/validation/registration";
@@ -7,7 +7,7 @@ import { contactSchema } from "@/lib/validation/contact";
 import { voteCheckoutSchema } from "@/lib/validation/voting";
 
 const policy = { minimumAge: 18, referenceDate: "2027-04-03", approved: true };
-const validDetails = { legalName: "Arjun Sharma", dateOfBirth: "2000-05-10", email: "Arjun@Example.com", mobile: "021 123 4567", city: "Auckland", region: "Auckland" };
+const validDetails = { legalName: "Arjun Sharma", dateOfBirth: "2000-05-10", email: "Arjun@Example.com", mobile: "021 123 4567", city: "Auckland", region: "Auckland", instagram: "@arjun.s" };
 
 describe("NZ phone numbers", () => {
   it.each([
@@ -47,7 +47,7 @@ describe("step 1 — applicant details", () => {
     const r = applicantDetailsSchema(policy).safeParse({});
     expect(r.success).toBe(false);
     const paths = r.error!.issues.map((i) => i.path[0]);
-    for (const f of ["legalName", "dateOfBirth", "email", "mobile", "city", "region"]) expect(paths).toContain(f);
+    for (const f of ["legalName", "dateOfBirth", "email", "mobile", "city", "region", "instagram"]) expect(paths).toContain(f);
   });
   it("validates email and region", () => {
     expect(applicantDetailsSchema(policy).safeParse({ ...validDetails, email: "not-an-email" }).success).toBe(false);
@@ -80,12 +80,13 @@ describe("step 3 — photos", () => {
     expect(photoMetadataSchema.safeParse({ kind: "headshot", contentType: "image/png", size: 5 * 1024 * 1024 + 1, uploadSessionId: sid }).success).toBe(false);
     expect(photoMetadataSchema.safeParse({ kind: "headshot", contentType: "application/pdf", size: 10, uploadSessionId: sid }).success).toBe(false);
   });
-  it("requires headshot and full-length photos with valid upload paths", () => {
+  it("requires all three photos with valid upload paths", () => {
     const p = (kind: string) => ({ kind, path: `drafts/${sid}/${kind}-22222222-2222-4222-8222-222222222222.jpg` });
     expect(mediaSchema.safeParse({ photos: [p("headshot")] }).success).toBe(false);
-    expect(mediaSchema.safeParse({ photos: [p("headshot"), p("full_length")] }).success).toBe(true);
-    expect(mediaSchema.safeParse({ photos: [p("headshot"), p("full_length")], videoUrl: "http://insecure.example.com" }).success).toBe(false);
-    expect(mediaSchema.safeParse({ photos: [p("headshot"), { kind: "full_length", path: "applications/other/../../x.jpg" }] }).success).toBe(false);
+    expect(mediaSchema.safeParse({ photos: [p("headshot"), p("full_length")] }).success).toBe(false);
+    expect(mediaSchema.safeParse({ photos: [p("headshot"), p("full_length"), p("traditional")] }).success).toBe(true);
+    expect(mediaSchema.safeParse({ photos: [p("headshot"), p("full_length"), p("traditional")], videoUrl: "http://insecure.example.com" }).success).toBe(false);
+    expect(mediaSchema.safeParse({ photos: [p("headshot"), p("traditional"), { kind: "full_length", path: "applications/other/../../x.jpg" }] }).success).toBe(false);
   });
   it("detects real image types from bytes", () => {
     expect(sniffImageType(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]))).toBe("image/jpeg");
@@ -97,7 +98,7 @@ describe("step 3 — photos", () => {
 });
 
 describe("step 4 — consent", () => {
-  const all = { rehearsalAvailability: true, finaleAvailability: true, feeUnderstanding: true, eligibility: true, accuracy: true, terms: true, privacy: true };
+  const all = { rehearsalAvailability: true, finaleAvailability: true, eligibility: true, accuracy: true, terms: true, privacy: true };
   it("requires every mandatory declaration and defaults marketing to false", () => {
     const ok = consentSchema.parse(all);
     expect(ok.marketing).toBe(false);
@@ -137,5 +138,13 @@ describe("instagram", () => {
     expect(normaliseInstagram("@my.handle")).toBe("@my.handle");
     expect(normaliseInstagram("instagram.com/abc")).toBe("@abc");
     expect(normaliseInstagram("https://evil.com/abc")).toBeNull();
+  });
+  it("accepts any social profile link or handle for the required social field", () => {
+    expect(normaliseSocial("instagram.com/abc")).toBe("@abc");
+    expect(normaliseSocial("https://www.tiktok.com/@arjun")).toBe("https://www.tiktok.com/@arjun");
+    expect(normaliseSocial("facebook.com/arjun.s")).toBe("https://facebook.com/arjun.s");
+    expect(normaliseSocial("javascript:alert(1)")).toBeNull();
+    expect(normaliseSocial("   ")).toBeNull();
+    expect(applicantDetailsSchema(policy).safeParse({ ...validDetails, instagram: "" }).success).toBe(false);
   });
 });

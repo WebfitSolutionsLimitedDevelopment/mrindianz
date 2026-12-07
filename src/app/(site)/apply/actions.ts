@@ -70,7 +70,6 @@ export async function submitApplication(payload: unknown): Promise<SubmitResult>
     .insert({
       client_submission_id: input.clientSubmissionId,
       legal_name: d.legalName,
-      stage_name: d.stageName ?? null,
       date_of_birth: d.dateOfBirth,
       email: d.email,
       mobile: d.mobile,
@@ -123,11 +122,16 @@ export async function submitApplication(payload: unknown): Promise<SubmitResult>
     templateKey: "application_received",
     to: d.email,
     dedupeKey: `application_received:${app.id}`,
-    vars: { first_name: (d.stageName ?? d.legalName).split(" ")[0], reference: app.reference },
+    vars: { first_name: d.legalName.split(" ")[0], reference: app.reference },
   });
   await notifyAdmins({
+    templateKey: "admin_new_application",
     dedupeKey: `admin_new_application:${app.id}`,
-    vars: { event: "New Mr. IndiaNZ application received", reference: app.reference, details: `Mr. Talent audition: ${s.talentAudition === "yes" ? "Yes" : "No"}` },
+    replyTo: d.email,
+    vars: {
+      reference: app.reference, name: d.legalName, email: d.email, mobile: d.mobile, city: d.city, region: d.region,
+      social: d.instagram, talent: s.talentAudition === "yes" ? "Yes" : "No",
+    },
   });
 
   return { ok: true, reference: app.reference, emailStatus: email.status === "failed" ? "failed" : email.status };

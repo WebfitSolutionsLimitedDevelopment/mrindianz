@@ -78,6 +78,23 @@ export function normaliseInstagram(input: string): string | null {
   return m ? `@${m[1]}` : null;
 }
 
+/**
+ * Social media handle or profile link. Instagram handles/links become "@handle"; any other
+ * https:// profile link (TikTok, Facebook, LinkedIn, YouTube…) is kept as the URL.
+ */
+export function normaliseSocial(input: string): string | null {
+  const v = input.trim();
+  if (!v) return null;
+  const ig = normaliseInstagram(v);
+  if (ig) return ig;
+  const withScheme = /^[a-z0-9.-]+\.[a-z]{2,}\//i.test(v) ? `https://${v}` : v;
+  try {
+    const u = new URL(withScheme);
+    if ((u.protocol === "https:" || u.protocol === "http:") && u.hostname.includes(".") && withScheme.length <= 200) return u.toString();
+  } catch { /* not a URL */ }
+  return null;
+}
+
 export const uuidSchema = z.uuid({ error: "Invalid identifier" });
 
 /** Accepts checkbox values from forms and JSON. */

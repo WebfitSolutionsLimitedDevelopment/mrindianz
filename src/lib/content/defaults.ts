@@ -38,7 +38,7 @@ export interface RegistrationSettings {
   opensAt: string;
   closesAt: string;
   datesApproved: boolean;
-  /** Proposed: 18 on event day. Only enforced once approved. */
+  /** Organiser brief (6 Dec 2026): applicants must be over 20. Enforced only when agePolicyApproved. */
   minimumAge: number;
   ageReferenceDate: string;
   agePolicyApproved: boolean;
@@ -129,9 +129,9 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     opensAt: "2026-12-15T00:00:00+13:00",
     closesAt: "2027-01-31T23:59:59+13:00",
     datesApproved: false,
-    minimumAge: 18,
+    minimumAge: 20,
     ageReferenceDate: "2027-04-24",
-    agePolicyApproved: false,
+    agePolicyApproved: true,
     eligibilityApproved: false,
   },
   milestones: [
@@ -329,15 +329,15 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     page: "competition",
     key: "eligibility",
     sortOrder: 20,
-    approvalStatus: "pending_approval",
+    approvalStatus: "approved",
     content: {
-      title: "Eligibility (draft — pending organiser and legal approval)",
-      body: "Final eligibility definitions will be confirmed before applications open.",
+      title: "Eligibility",
+      body: "To apply you must be male, of Indian origin and over 20 years old, and able to attend both the rehearsal weekend and the show.",
       items: [
-        { title: "Who can apply", body: "Open to men of Indian origin or heritage living in New Zealand, including members of the wider Indian diaspora. Exact legal eligibility definitions are to be approved." },
-        { title: "Age", body: "Proposed minimum age: 18 on event day (24 April 2027). Final age policy to be confirmed." },
-        { title: "Experience", body: "No prior pageant or modelling experience is necessary. There is no minimum height or physique requirement." },
-        { title: "Availability", body: "Available for official obligations, including the 20–21 March 2027 rehearsal weekend and the event on 24 April 2027." },
+        { title: "Who can apply", body: "Men of Indian origin." },
+        { title: "Age", body: "Over 20 years old." },
+        { title: "Availability", body: "Available for the 20–21 March 2027 rehearsal weekend and the show on Saturday 24 April 2027 at Auckland Town Hall." },
+        { title: "Photos and social media", body: "Your application needs at least three recent photos and a social media handle or profile link." },
         { title: "Rules", body: "Participation is subject to acceptance of the official rules and contestant agreement." },
       ],
     },
@@ -410,7 +410,7 @@ export interface FaqDefault {
 
 export const FAQ_DEFAULTS: FaqDefault[] = [
   { category: "applying", approvalStatus: "approved", question: "Do I need modelling experience?", answer: "No. The competition welcomes first-time applicants." },
-  { category: "applying", approvalStatus: "pending_approval", question: "Who is eligible?", answer: "The proposed eligibility is men of Indian origin or heritage living in New Zealand, including members of the wider Indian diaspora, aged 18 or over on event day. Final eligibility definitions are being confirmed and will be published before applications open." },
+  { category: "applying", approvalStatus: "approved", question: "Who is eligible?", answer: "You can apply if you are male, of Indian origin and over 20 years old, and can attend both the rehearsal weekend (20–21 March 2027) and the show on Saturday 24 April 2027 at Auckland Town Hall." },
   { category: "competition", approvalStatus: "approved", question: "When is rehearsal?", answer: "Saturday 20 and Sunday 21 March 2027. Attendance is compulsory for selected contestants." },
   { category: "competition", approvalStatus: "approved", question: "Will I need outfits?", answer: "Contestants will receive detailed wardrobe guidance after selection. Anticipate traditional Indian, contemporary and formal menswear." },
   { category: "competition", approvalStatus: "approved", question: "Is the talent round mandatory?", answer: "No. The optional Mr. Talent award is assessed separately from the main title." },
