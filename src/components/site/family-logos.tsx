@@ -35,7 +35,7 @@ export function FamilyLogos() {
       <div className="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
         <ul
           aria-label="The organisations behind Mr. IndiaNZ"
-          className={`flex w-max animate-[marquee_26s_linear_infinite] group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] ${paused ? "[animation-play-state:paused]" : ""}`}
+          className={`flex w-max animate-[marquee_16s_linear_infinite] group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] ${paused ? "[animation-play-state:paused]" : ""}`}
         >
           {[0, 1].map((copy) =>
             LOGOS.map((l) => (

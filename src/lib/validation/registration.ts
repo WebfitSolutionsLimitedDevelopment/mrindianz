@@ -151,7 +151,6 @@ export const consentSchema = z.object({
   finaleAvailability: mustAccept("Confirm you can attend the show on Saturday 24 April 2027 at Auckland Town Hall"),
   eligibility: mustAccept("Confirm you are male, of Indian origin and over 20 years old"),
   accuracy: mustAccept("Confirm the information and photographs are yours to submit and accurate"),
-  terms: mustAccept("Confirm you have read the contestant terms"),
   privacy: mustAccept("Acknowledge the privacy notice"),
   marketing: checkbox.default(false),
 });

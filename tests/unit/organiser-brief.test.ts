@@ -7,7 +7,7 @@ import { ENQUIRY_TYPES } from "@/lib/validation/contact";
 
 // Organiser brief, 2 Dec 2026: confirmed finale date and venue, no "inaugural" wording,
 // and no participation fee amount in public recruitment copy or FAQs.
-const publicCopy = JSON.stringify({ DEFAULT_SETTINGS, FAQ_DEFAULTS, FEE_DISCLOSURE, PAGES, SECTION_DEFAULTS, CONTESTANT_TERMS });
+const publicCopy = JSON.stringify({ DEFAULT_SETTINGS, FAQ_DEFAULTS, PAGES, SECTION_DEFAULTS, CONTESTANT_TERMS });
 
 describe("organiser brief: event details and wording", () => {
   it("uses the confirmed Grand Finale date and venue", () => {
@@ -37,11 +37,18 @@ describe("organiser brief: event details and wording", () => {
     expect(visible).not.toMatch(/grand finale/i);
   });
 
-  it("keeps the participation fee amount out of public recruitment copy, FAQs and applicant emails", () => {
-    expect(publicCopy).not.toMatch(/\$\s?350|NZD 350/);
+  it("keeps costs off public pages; the $300 fee line appears on the application form only (8 Dec brief)", () => {
+    expect(publicCopy).not.toMatch(/\$\s?3[05]0|NZD 3[05]0|participation costs|apply free/i);
     const received = EMAIL_TEMPLATE_DEFAULTS.find((t) => t.key === "application_received");
-    expect(received?.body).not.toMatch(/350/);
-    expect(FEE_DISCLOSURE).toMatch(/free/i);
+    expect(received?.body).not.toMatch(/\$|\bfee\b|\bcosts?\b/i);
+    expect(FEE_DISCLOSURE).toBe("A $300 entry fee applies only to contestants who are selected to participate.");
+    expect(SECTION_DEFAULTS.find((s) => s.key === "fee")).toBeUndefined();
+    expect(FAQ_DEFAULTS.some((f) => /cost|fee/i.test(f.question + f.answer))).toBe(false);
+  });
+
+  it("shows the organiser's entry criteria before the form", () => {
+    const el = SECTION_DEFAULTS.find((s) => s.page === "competition" && s.key === "eligibility");
+    expect(el?.content.body).toBe("Mr. IndiaNZ is open to males of Indian origin who live in New Zealand and are over 20 years of age. Applicants must be New Zealand permanent residents, New Zealand citizens, or have been born in New Zealand.");
   });
 
   it("applies Dharmesh's 4 Dec changes", () => {

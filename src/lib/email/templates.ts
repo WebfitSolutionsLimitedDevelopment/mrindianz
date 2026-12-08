@@ -38,7 +38,7 @@ export const EMAIL_TEMPLATE_DEFAULTS: EmailTemplateDefault[] = [
     name: "Selection offer",
     description: "Official contestant offer. Must link to the approved contestant agreement.",
     subject: "Mr. IndiaNZ 2027 — official contestant offer",
-    body: "Kia ora {{first_name}},\n\nCongratulations! We are pleased to offer you an official place as a contestant in Mr. IndiaNZ 2027.\n\nPlease review the contestant agreement, including payment, withdrawal and refund terms, before accepting: {{site_url}}/contestant-terms\n\nThe NZD $350 contestant participation fee is payable only after you accept this offer.\n\n{{offer_details}}\n\nNgā mihi,\nThe Mr. IndiaNZ team",
+    body: "Kia ora {{first_name}},\n\nCongratulations! We are pleased to offer you an official place as a contestant in Mr. IndiaNZ 2027.\n\nPlease review the contestant agreement, including payment, withdrawal and refund terms, before accepting: {{site_url}}/contestant-terms\n\nThe NZD $300 contestant participation fee is payable only after you accept this offer.\n\n{{offer_details}}\n\nNgā mihi,\nThe Mr. IndiaNZ team",
   },
   {
     key: "application_unsuccessful",
@@ -57,9 +57,9 @@ export const EMAIL_TEMPLATE_DEFAULTS: EmailTemplateDefault[] = [
   {
     key: "contestant_fee_instructions",
     name: "Contestant fee instructions",
-    description: "Secure payment link for the NZD $350 fee. Disabled until fee/GST/refund terms are approved.",
+    description: "Secure payment link for the NZD $300 fee. Disabled until fee/GST/refund terms are approved.",
     subject: "Mr. IndiaNZ 2027 — contestant fee",
-    body: "Kia ora {{first_name}},\n\nPlease pay your NZD $350 contestant participation fee using this secure link: {{payment_link}}\n\nPayment due: {{due_date}}\n\nNgā mihi,\nThe Mr. IndiaNZ team",
+    body: "Kia ora {{first_name}},\n\nPlease pay your NZD $300 contestant participation fee using this secure link: {{payment_link}}\n\nPayment due: {{due_date}}\n\nNgā mihi,\nThe Mr. IndiaNZ team",
   },
   {
     key: "contestant_confirmation",

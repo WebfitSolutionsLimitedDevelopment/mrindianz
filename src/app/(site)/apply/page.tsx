@@ -15,7 +15,7 @@ import { STOCK } from "@/lib/content/stock";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Apply",
-  description: "Apply free online for Mr. IndiaNZ 2027. Four short steps: your details, your story, photos and consent.",
+  description: "Apply online for Mr. IndiaNZ 2027. Four short steps: your details, your story, photos and consent.",
   alternates: { canonical: "/apply" },
 };
 
@@ -23,6 +23,7 @@ export default async function ApplyPage() {
   const [settings, reg, comp] = await Promise.all([getSettings(), getRegistrationState(), getSections("competition")]);
   const { event, registration } = settings;
   const eligibility = comp.eligibility?.content.items ?? [];
+  const entryCriteria = comp.eligibility?.content.body;
   const commitments = [
     ["Rehearsals", `Compulsory rehearsal weekend, ${event.rehearsalDisplay}.`],
     ["Event night", `${event.finaleDisplay}, ${event.venueName}.`],
@@ -48,6 +49,7 @@ export default async function ApplyPage() {
             <>
             <section aria-labelledby="before-h" className="card mb-8 p-6 sm:p-10">
               <h2 id="before-h" className="text-3xl text-espresso">Before you apply</h2>
+              {entryCriteria && <p className="mt-5 border-l-2 border-gold pl-4 text-base font-semibold leading-relaxed text-espresso sm:text-lg">{entryCriteria}</p>}
               <div className="mt-6 grid gap-8 md:grid-cols-2">
                 <div>
                   <p className="eyebrow">Eligibility</p>

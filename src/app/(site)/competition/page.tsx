@@ -17,13 +17,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/competition" },
 };
 
-const NAV = [["#rounds", "Rounds"], ["#eligibility", "Eligibility"], ["#dates", "Key dates"], ["#auditions", "Auditions"], ["#judging", "Judging"], ["#rehearsals", "Rehearsals"], ["#fee", "Costs"], ["#awards", "Awards"], ["#process", "Process"]];
+const NAV = [["#rounds", "Rounds"], ["#eligibility", "Eligibility"], ["#dates", "Key dates"], ["#auditions", "Auditions"], ["#judging", "Judging"], ["#rehearsals", "Rehearsals"], ["#awards", "Awards"], ["#process", "Process"]];
 
 export default async function CompetitionPage() {
   const [s, settings, reg] = await Promise.all([getSections("competition"), getSettings(), getRegistrationState()]);
   const rounds = s.rounds;
   const elig = s.eligibility;
-  const textSections = ["auditions", "judging", "rehearsals", "fee", "awards", "process"] as const;
+  const textSections = ["auditions", "judging", "rehearsals", "awards", "process"] as const;
 
   return (
     <>

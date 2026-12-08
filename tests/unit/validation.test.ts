@@ -98,7 +98,7 @@ describe("step 3 — photos", () => {
 });
 
 describe("step 4 — consent", () => {
-  const all = { rehearsalAvailability: true, finaleAvailability: true, eligibility: true, accuracy: true, terms: true, privacy: true };
+  const all = { rehearsalAvailability: true, finaleAvailability: true, eligibility: true, accuracy: true, privacy: true };
   it("requires every mandatory declaration and defaults marketing to false", () => {
     const ok = consentSchema.parse(all);
     expect(ok.marketing).toBe(false);

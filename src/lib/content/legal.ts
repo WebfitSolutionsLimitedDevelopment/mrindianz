@@ -39,15 +39,14 @@ export const WEBSITE_TERMS: LegalDoc = {
 
 export const CONTESTANT_TERMS: LegalDoc = {
   title: "Contestant terms",
-  intro: "This page summarises the key conditions of applying to and participating in Mr. IndiaNZ 2027. The full contestant agreement, including payment, withdrawal and refund terms, will be provided before any offer is accepted.",
+  intro: "This page summarises the key conditions of applying to and participating in Mr. IndiaNZ 2027. The full contestant agreement will be provided before any offer is accepted.",
   sections: [
-    { heading: "Applying", body: "Applying is free. Submitting an application does not guarantee an audition or selection." },
-    { heading: "Eligibility", body: "Proposed: open to men of Indian origin or heritage living in New Zealand, including members of the wider Indian diaspora, aged 18 or over on event day (24 April 2027). Final eligibility definitions are subject to organiser and legal approval and will be published before applications open." },
+    { heading: "Applying", body: "Submitting an application does not guarantee an audition or selection." },
+    { heading: "Eligibility", body: "Mr. IndiaNZ is open to males of Indian origin who live in New Zealand and are over 20 years of age. Applicants must be New Zealand permanent residents, New Zealand citizens, or have been born in New Zealand." },
     { heading: "Selection", body: "Shortlisted applicants are invited to an audition. Selection decisions are made by the organiser. Applications are not assessed on the quality or cost of professional photography." },
-    { heading: "Costs", body: "No payment is required to apply. If you are selected, your written offer will set out any participation costs, together with payment, withdrawal and refund terms, before you decide whether to accept." },
     { heading: "Commitments", body: "Selected contestants must attend the compulsory rehearsal weekend on Saturday 20 and Sunday 21 March 2027 and the main event on Saturday 24 April 2027 at Auckland Town Hall, along with other official obligations set out in the contestant agreement." },
     { heading: "Information and photographs", body: "You confirm that the information and photographs you submit are accurate and yours to submit. Application photographs are kept private. Public profile content is only published with your approval after selection." },
-    { heading: "Conduct", body: "[Code of conduct to be confirmed in the contestant agreement.]" },
+    { heading: "Conduct", body: "The code of conduct is explained and included in the contestant agreement when a place is offered." },
   ],
 };
 

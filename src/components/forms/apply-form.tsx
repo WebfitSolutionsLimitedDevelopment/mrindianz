@@ -473,20 +473,20 @@ function PhotoUpload({ kind, label, required, state, error, onChange }: {
   );
 }
 
-function ConsentStep({ state, errors, update, rehearsalDisplay, finaleDisplay }: {
-  state: FormState; errors: Record<string, string>; update: UpdateFn; rehearsalDisplay: string; finaleDisplay: string;
+function ConsentStep({ state, errors, update, rehearsalDisplay, finaleDisplay, feeDisclosure }: {
+  state: FormState; errors: Record<string, string>; update: UpdateFn; rehearsalDisplay: string; finaleDisplay: string; feeDisclosure: string;
 }) {
   const items: { key: string; label: React.ReactNode; required: boolean }[] = [
     { key: "eligibility", required: true, label: <>I confirm I am male, of Indian origin and over 20 years old.</> },
     { key: "rehearsalAvailability", required: true, label: <>I can attend the compulsory rehearsal weekend, {rehearsalDisplay}.</> },
     { key: "finaleAvailability", required: true, label: <>I can attend the show on {finaleDisplay} at Auckland Town Hall.</> },
     { key: "accuracy", required: true, label: <>I confirm the information and photographs supplied are mine to submit and accurate.</> },
-    { key: "terms", required: true, label: <>I have read the contestant eligibility, <Link href="/contestant-terms" target="_blank" className="text-gold-ink underline">terms and selection information</Link>.</> },
     { key: "privacy", required: true, label: <>I acknowledge the <Link href="/privacy" target="_blank" className="text-gold-ink underline">privacy notice</Link> and understand how application data is used.</> },
     { key: "marketing", required: false, label: <>Send me unrelated marketing, event news and announcements.</> },
   ];
   return (
     <>
+      <p className="mb-6 border border-gold-deep/50 bg-ivory-2 p-5 text-sm font-semibold leading-relaxed text-espresso">{feeDisclosure}</p>
       <fieldset className="space-y-3">
         <legend className="sr-only">Availability, eligibility and consent</legend>
         {items.map((it) => {
