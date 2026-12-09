@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SETTINGS, FAQ_DEFAULTS, FEE_DISCLOSURE, PAGES, SECTION_DEFAULTS } from "@/lib/content/defaults";
+import { DEFAULT_SETTINGS, FAQ_DEFAULTS, FEE_DISCLOSURE, TRAINING_LINE, PAGES, SECTION_DEFAULTS } from "@/lib/content/defaults";
 import { CONTESTANT_TERMS } from "@/lib/content/legal";
 import { EMAIL_TEMPLATE_DEFAULTS } from "@/lib/email/templates";
 import { interestSchema } from "@/lib/validation/interest";
@@ -41,14 +41,25 @@ describe("organiser brief: event details and wording", () => {
     expect(publicCopy).not.toMatch(/\$\s?3[05]0|NZD 3[05]0|participation costs|apply free/i);
     const received = EMAIL_TEMPLATE_DEFAULTS.find((t) => t.key === "application_received");
     expect(received?.body).not.toMatch(/\$|\bfee\b|\bcosts?\b/i);
-    expect(FEE_DISCLOSURE).toBe("A $300 entry fee applies only to contestants who are selected to participate.");
+    expect(FEE_DISCLOSURE).toBe("A $300 participation fee applies to selected contestants.");
     expect(SECTION_DEFAULTS.find((s) => s.key === "fee")).toBeUndefined();
     expect(FAQ_DEFAULTS.some((f) => /cost|fee/i.test(f.question + f.answer))).toBe(false);
   });
 
   it("shows the organiser's entry criteria before the form", () => {
     const el = SECTION_DEFAULTS.find((s) => s.page === "competition" && s.key === "eligibility");
-    expect(el?.content.body).toBe("Mr. IndiaNZ is open to males of Indian origin who live in New Zealand and are over 20 years of age. Applicants must be New Zealand permanent residents, New Zealand citizens, or have been born in New Zealand.");
+    expect(el?.content.body).toBe("Mr. IndiaNZ is open to men of Indian origin who are over 20 years of age and live in New Zealand. Applicants must be New Zealand citizens, New Zealand permanent residents, or have been born in New Zealand, and must be available for the compulsory rehearsal weekend and the show on Saturday 24 April 2027 at Auckland Town Hall.");
+    // Same wording on the Competition page (section), FAQ and contestant terms (9 Dec brief)
+    expect(FAQ_DEFAULTS.find((f) => f.question === "Who is eligible?")?.answer).toBe(el?.content.body);
+    expect(JSON.stringify(CONTESTANT_TERMS)).toContain(el!.content.body as string);
+  });
+
+  it("hides unconfirmed dates and uses the single training line (9 Dec brief)", () => {
+    // Unconfirmed milestones keep their labels but are not shown publicly (the Competition page lists confirmed ones only).
+    const shown = JSON.stringify({ ...JSON.parse(publicCopy), DEFAULT_SETTINGS: { ...DEFAULT_SETTINGS, milestones: DEFAULT_SETTINGS.milestones.filter((m) => m.confirmed) } });
+    expect(shown).not.toMatch(/20–21 March 2027|20 and Sunday 21|6–7 February|12 February|equal footing/);
+    expect(DEFAULT_SETTINGS.milestones.filter((m) => m.confirmed).map((m) => m.date)).toEqual(["2027-04-24"]);
+    expect(TRAINING_LINE).toBe("Full training provided. No experience required.");
   });
 
   it("applies Dharmesh's 4 Dec changes", () => {

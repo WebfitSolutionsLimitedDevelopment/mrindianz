@@ -116,7 +116,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     venueShort: "Auckland Town Hall",
     rehearsalStart: "2027-03-20",
     rehearsalEnd: "2027-03-21",
-    rehearsalDisplay: "Saturday 20 and Sunday 21 March 2027",
+    rehearsalDisplay: "dates to be confirmed",
     organiser: "Rhythm House Events & Films",
     applicationFeeDisplay: "Free",
     contestantFeeCents: 30000,
@@ -139,7 +139,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     { date: "2027-01-31", label: "Applications close (suggested)", confirmed: false },
     { date: "2027-02-06", label: "Auditions / screening weekend, 6–7 February (suggested)", confirmed: false },
     { date: "2027-02-12", label: "Finalist selection and offers (suggested)", confirmed: false },
-    { date: "2027-03-20", label: "Compulsory rehearsal weekend, 20–21 March", confirmed: true },
+    { date: "2027-03-20", label: "Compulsory rehearsal weekend, 20–21 March (to be confirmed)", confirmed: false },
     { date: "2027-04-24", label: "Mr. IndiaNZ 2027 — Auckland Town Hall", confirmed: true },
   ],
   contact: { email: null, phone: null, socials: {} },
@@ -180,8 +180,11 @@ export interface SectionDefault {
 }
 
 /** Organiser brief (8 Dec 2026): shown on the application form only. */
+/** Public training line (organiser brief, 9 Dec 2026): one line near the main Apply button. */
+export const TRAINING_LINE = "Full training provided. No experience required.";
+
 export const FEE_DISCLOSURE =
-  "A $300 entry fee applies only to contestants who are selected to participate.";
+  "A $300 participation fee applies to selected contestants.";
 
 export const STORY_GUIDANCE =
   "We want to hear from you in your own words. Prior modelling or stage experience is not necessary. Focus on your motivation, individuality, cultural connections and what you hope to contribute.";
@@ -190,7 +193,7 @@ export const PHOTO_GUIDANCE =
   "Natural lighting, recent images, no heavy filters. Professional photography is not required — applications are not assessed on the quality or cost of photography.";
 
 export const PAGES: { slug: string; title: string; metaDescription: string }[] = [
-  { slug: "home", title: "Mr. IndiaNZ 2027", metaDescription: "Mr. IndiaNZ 2027 — Saturday 24 April 2027 at Auckland Town Hall. A professional stage for Kiwi-Indian men. Full training provided, equal footing is given." },
+  { slug: "home", title: "Mr. IndiaNZ 2027", metaDescription: "Mr. IndiaNZ 2027 — Saturday 24 April 2027 at Auckland Town Hall. A professional stage for Kiwi-Indian men. Full training provided. No experience required." },
   { slug: "about", title: "About Mr. IndiaNZ", metaDescription: "A national platform celebrating the confidence, character, cultural heritage and individuality of Kiwi-Indian men." },
   { slug: "competition", title: "The Competition", metaDescription: "Rounds, eligibility, auditions, judging, rehearsals, key dates and awards for Mr. IndiaNZ 2027." },
 ];
@@ -306,7 +309,7 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "pending_approval",
     content: {
       title: "Mr. IndiaNZ 2027",
-      body: "Mr. IndiaNZ 2027 takes place on Saturday 24 April 2027 at Auckland Town Hall. Selected contestants take part in preparation, workshops and a compulsory rehearsal weekend on 20–21 March 2027.",
+      body: "Mr. IndiaNZ 2027 takes place on Saturday 24 April 2027 at Auckland Town Hall. Selected contestants take part in preparation, workshops and a compulsory rehearsal weekend. Rehearsal dates will be confirmed.",
     },
   },
   {
@@ -333,12 +336,12 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "approved",
     content: {
       title: "Eligibility",
-      body: "Mr. IndiaNZ is open to males of Indian origin who live in New Zealand and are over 20 years of age. Applicants must be New Zealand permanent residents, New Zealand citizens, or have been born in New Zealand.",
+      body: "Mr. IndiaNZ is open to men of Indian origin who are over 20 years of age and live in New Zealand. Applicants must be New Zealand citizens, New Zealand permanent residents, or have been born in New Zealand, and must be available for the compulsory rehearsal weekend and the show on Saturday 24 April 2027 at Auckland Town Hall.",
       items: [
-        { title: "Who can apply", body: "Males of Indian origin who live in New Zealand." },
+        { title: "Who can apply", body: "Men of Indian origin who live in New Zealand." },
         { title: "Age", body: "Over 20 years of age." },
         { title: "Residency", body: "New Zealand permanent residents, New Zealand citizens, or born in New Zealand." },
-        { title: "Availability", body: "Available for the 20–21 March 2027 rehearsal weekend and the show on Saturday 24 April 2027 at Auckland Town Hall." },
+        { title: "Availability", body: "Available for the compulsory rehearsal weekend (dates to be confirmed) and the show on Saturday 24 April 2027 at Auckland Town Hall." },
         { title: "Photos and social media", body: "Your application needs at least three recent photos and a social media handle or profile link." },
         { title: "Rules", body: "Participation is subject to acceptance of the official rules and contestant agreement." },
       ],
@@ -351,7 +354,7 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "pending_approval",
     content: {
       title: "Auditions",
-      body: "Shortlisted applicants are invited to an audition. The suggested audition and screening weekend is 6–7 February 2027, with finalist selection and offers targeted for 12 February 2027. Mr. Talent is assessed through audition.",
+      body: "Shortlisted applicants are invited to an audition. Audition and finalist selection dates will be confirmed. Mr. Talent is assessed through audition.",
     },
   },
   {
@@ -371,7 +374,7 @@ export const SECTION_DEFAULTS: SectionDefault[] = [
     approvalStatus: "approved",
     content: {
       title: "Compulsory rehearsals",
-      body: "The rehearsal weekend is Saturday 20 and Sunday 21 March 2027 (the weekend before Easter). Attendance is compulsory for selected contestants. No compulsory rehearsal is planned over Easter weekend.",
+      body: "Selected contestants attend a compulsory rehearsal weekend before the show. Rehearsal dates will be confirmed.",
     },
   },
   {
@@ -405,11 +408,11 @@ export interface FaqDefault {
 
 export const FAQ_DEFAULTS: FaqDefault[] = [
   { category: "applying", approvalStatus: "approved", question: "Do I need modelling experience?", answer: "No. The competition welcomes first-time applicants." },
-  { category: "applying", approvalStatus: "approved", question: "Who is eligible?", answer: "Mr. IndiaNZ is open to males of Indian origin who live in New Zealand and are over 20 years of age. Applicants must be New Zealand permanent residents, New Zealand citizens, or have been born in New Zealand. Applicants must also be able to attend both the rehearsal weekend (20–21 March 2027) and the show on Saturday 24 April 2027 at Auckland Town Hall." },
-  { category: "competition", approvalStatus: "approved", question: "When is rehearsal?", answer: "Saturday 20 and Sunday 21 March 2027. Attendance is compulsory for selected contestants." },
+  { category: "applying", approvalStatus: "approved", question: "Who is eligible?", answer: "Mr. IndiaNZ is open to men of Indian origin who are over 20 years of age and live in New Zealand. Applicants must be New Zealand citizens, New Zealand permanent residents, or have been born in New Zealand, and must be available for the compulsory rehearsal weekend and the show on Saturday 24 April 2027 at Auckland Town Hall." },
+  { category: "competition", approvalStatus: "approved", question: "When is rehearsal?", answer: "Selected contestants attend a compulsory rehearsal weekend before the show. Rehearsal dates will be confirmed." },
   { category: "competition", approvalStatus: "approved", question: "Will I need outfits?", answer: "Contestants will receive detailed wardrobe guidance after selection. Anticipate traditional Indian, contemporary and formal menswear." },
   { category: "competition", approvalStatus: "approved", question: "Is the talent round mandatory?", answer: "No. The optional Mr. Talent award is assessed separately from the main title." },
-  { category: "applying", approvalStatus: "pending_approval", question: "How are contestants selected?", answer: "Applications are reviewed and shortlisted applicants are invited to an audition. Successful applicants then receive an official contestant offer. Suggested dates: auditions 6–7 February 2027 and finalist offers by 12 February 2027." },
+  { category: "applying", approvalStatus: "pending_approval", question: "How are contestants selected?", answer: "Applications are reviewed and shortlisted applicants are invited to an audition. Successful applicants then receive an official contestant offer." },
   { category: "voting", approvalStatus: "pending_approval", question: "What is the People's Choice Award?", answer: "Supporters can back their favourite finalist by purchasing votes once People's Choice voting opens. The People's Choice Award is separate from the main Mr. IndiaNZ title." },
   { category: "voting", approvalStatus: "pending_approval", question: "How do voting packages work?", answer: "Each package provides a fixed number of votes for a fixed price, shown before you pay. Votes are credited only after your payment is verified. Final package prices are yet to be approved." },
   { category: "voting", approvalStatus: "pending_approval", question: "Is payment secure?", answer: "Payments will be processed by Stripe on a secure hosted checkout page. Card details are never entered on or stored by this website." },

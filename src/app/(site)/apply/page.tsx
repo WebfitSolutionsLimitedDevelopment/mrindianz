@@ -33,7 +33,7 @@ export default async function ApplyPage() {
   return (
     <>
       <PageHero image={STOCK.silhouette} eyebrow="Mr. IndiaNZ 2027" title={<>Apply for <em className="text-foil">Mr. IndiaNZ 2027</em>.</>}
-        intro={reg.state === "open" ? "Full training provided, equal footing is given. The form has four short steps." : "Applications aren't open yet. Register your interest and we'll let you know as soon as they open."}>
+        intro={reg.state === "open" ? "Full training provided. No experience required. The form has four short steps." : "Applications aren't open yet. Register your interest and we'll let you know as soon as they open."}>
         {reg.state === "open" && registration.datesApproved && (
           <p className="text-sm text-white/85">Applications close {formatNzDateTime(reg.closesAt)} (NZ time).</p>
         )}
@@ -63,7 +63,6 @@ export default async function ApplyPage() {
                   <ul className="mt-3 space-y-3">
                     {commitments.map(([k, v]) => <li key={k} className="text-[15px] leading-relaxed text-stone"><span className="font-semibold text-espresso">{k}.</span> {v}</li>)}
                   </ul>
-                  <p className="mt-5 text-sm font-semibold text-gold">Full training provided, equal footing is given.</p>
                 </div>
               </div>
             </section>
@@ -85,7 +84,7 @@ export default async function ApplyPage() {
           ) : (
             <div className="card mx-auto max-w-2xl p-7 sm:p-10">
               <h2 className="text-3xl text-espresso">Register your interest</h2>
-              <p className="mb-8 mt-2 text-stone">Leave your details and we&apos;ll tell you when applications open. Full training provided, equal footing is given.</p>
+              <p className="mb-8 mt-2 text-stone">Leave your details and we&apos;ll tell you when applications open. Full training provided. No experience required.</p>
               <InterestForm />
             </div>
           )}

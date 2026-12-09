@@ -26,7 +26,7 @@ export default async function FaqPage() {
       {approved.length > 0 && (
         <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: approved.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }} />
       )}
-      <PageHero image={STOCK.hero} eyebrow="FAQ" title={<>Frequently asked <em className="text-foil">questions</em>.</>} intro="Answers marked as draft are pending organiser approval and may change." />
+      <PageHero image={STOCK.hero} eyebrow="FAQ" title={<>Frequently asked <em className="text-foil">questions</em>.</>} intro="Answers to common questions about applying and the competition." />
       <Section tone="ivory">
         <div className="grid gap-12 lg:grid-cols-[14rem_1fr]">
           <nav aria-label="FAQ categories" className="lg:sticky lg:top-28 lg:self-start">

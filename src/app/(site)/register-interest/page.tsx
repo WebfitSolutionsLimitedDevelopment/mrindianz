@@ -11,7 +11,7 @@ import { STOCK } from "@/lib/content/stock";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Register your interest",
-  description: "Register your interest in Mr. IndiaNZ 2027 and we'll let you know as soon as applications open. Full training provided, equal footing is given.",
+  description: "Register your interest in Mr. IndiaNZ 2027 and we'll let you know as soon as applications open. Full training provided. No experience required.",
   alternates: { canonical: "/register-interest" },
 };
 
@@ -30,7 +30,7 @@ export default async function RegisterInterestPage() {
             {[
               [CalendarDays, "Date", event.finaleDisplay],
               [MapPin, "Venue", event.venueName],
-              [Sparkles, "Training", "Full training provided, equal footing is given."],
+              [Sparkles, "Training", "Full training provided. No experience required."],
             ].map(([Icon, k, v]) => {
               const I = Icon as typeof Sparkles;
               return (

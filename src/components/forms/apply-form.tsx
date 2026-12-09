@@ -477,7 +477,7 @@ function ConsentStep({ state, errors, update, rehearsalDisplay, finaleDisplay, f
   state: FormState; errors: Record<string, string>; update: UpdateFn; rehearsalDisplay: string; finaleDisplay: string; feeDisclosure: string;
 }) {
   const items: { key: string; label: React.ReactNode; required: boolean }[] = [
-    { key: "eligibility", required: true, label: <>I confirm I am male, of Indian origin and over 20 years old.</> },
+    { key: "eligibility", required: true, label: <>I confirm I am a man of Indian origin, over 20 years of age and living in New Zealand, and that I am a New Zealand citizen, a New Zealand permanent resident, or was born in New Zealand.</> },
     { key: "rehearsalAvailability", required: true, label: <>I can attend the compulsory rehearsal weekend, {rehearsalDisplay}.</> },
     { key: "finaleAvailability", required: true, label: <>I can attend the show on {finaleDisplay} at Auckland Town Hall.</> },
     { key: "accuracy", required: true, label: <>I confirm the information and photographs supplied are mine to submit and accurate.</> },

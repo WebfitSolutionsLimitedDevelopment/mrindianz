@@ -5,7 +5,7 @@ import { siteUrl, SITE_NAME } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: `${SITE_NAME} | Celebrating Kiwi-Indian Style, Culture and Charisma`, template: `%s | ${SITE_NAME}` },
-  description: "Mr. IndiaNZ 2027 — a professional stage for Kiwi-Indian men. Saturday 24 April 2027 at Auckland Town Hall. Full training provided, equal footing is given.",
+  description: "Mr. IndiaNZ 2027 — a professional stage for Kiwi-Indian men. Saturday 24 April 2027 at Auckland Town Hall. Full training provided. No experience required.",
   applicationName: SITE_NAME,
   openGraph: {
     type: "website",

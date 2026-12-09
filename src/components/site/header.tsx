@@ -125,7 +125,7 @@ export function SiteHeader({ cta, offsetTop = 0 }: { cta: HeaderCta; offsetTop?:
           </ul>
           <div className="mt-10">
             <Link href={cta.href} className={buttonClasses("primary", "lg", "w-full")}>{cta.label}</Link>
-            <p className="mt-3 text-center text-sm font-semibold text-gold">Full training provided, equal footing is given.</p>
+            <p className="mt-3 text-center text-sm font-semibold text-gold">Full training provided. No experience required.</p>
           </div>
         </nav>
       </div>

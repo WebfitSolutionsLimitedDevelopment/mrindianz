@@ -34,7 +34,7 @@ export function SiteFooter({ settings, showPeoplesChoice = false }: { settings: 
         <nav aria-label="Footer">
           <h2 className="eyebrow eyebrow-dark mb-5 font-sans">Explore</h2>
           <ul className="space-y-3 text-sm">
-            {[["/about", "About"], ["/competition", "Competition"], ["/apply", "Apply"], ["/contestants", "Contestants"], ...(showPeoplesChoice ? [["/peoples-choice", "People's Choice"]] : []), ["/tickets", "Tickets"], ["/partners", "Sponsorship"], ["/faq", "FAQ"], ["/contact", "Contact"]].map(([href, label]) => (
+            {[["/about", "About"], ["/competition", "Competition"], ["/apply", "Apply"], ...(showPeoplesChoice ? [["/peoples-choice", "People's Choice"]] : []), ["/partners", "Sponsorship"], ["/faq", "FAQ"], ["/contact", "Contact"]].map(([href, label]) => (
               <li key={href}><Link className="text-white/75 transition hover:text-gold-bright" href={href}>{label}</Link></li>
             ))}
           </ul>

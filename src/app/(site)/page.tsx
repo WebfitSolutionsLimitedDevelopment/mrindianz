@@ -80,7 +80,7 @@ export default async function HomePage() {
 
             <div className="mt-8 flex flex-col items-center gap-3 lg:items-start">
               <ButtonLink href={cta.href} size="lg" className="w-full max-w-xs sm:w-auto">{cta.label}</ButtonLink>
-              <p className="flex max-w-xs items-start gap-2 text-left text-sm font-semibold text-gold sm:max-w-none"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0" /> Full training provided, equal footing is given.</p>
+              <p className="flex max-w-xs items-start gap-2 text-left text-sm font-semibold text-gold sm:max-w-none"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0" /> Full training provided. No experience required.</p>
               {cta.open && registration.datesApproved && (
                 <p className="text-sm text-white/85">Applications close {formatNzDateTime(registration.closesAt)} (NZ time)</p>
               )}
@@ -93,17 +93,15 @@ export default async function HomePage() {
               {event.countdownEnabled && <Countdown date={event.finaleDate} label={`Mr. IndiaNZ ${year}`} />}
             </div>
 
-            <p className="mt-10 text-xs uppercase leading-relaxed tracking-[0.2em] text-white/75">Produced by <span className="text-gold-bright">Rhythm House Events &amp; Films</span> in association with <span className="text-gold-bright">Tashi Events</span></p>
           </div>
         </div>
       </section>
 
-      {/* ───────────── PRODUCER CREDIT + LOGOS ───────────── */}
+      {/* ───────────── THE TEAM BEHIND IT + LOGOS (no separate credit line: the footer carries it) ───────────── */}
       <Section tone="ivory" labelledBy="producer-title" className="py-14 sm:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.35fr]">
           <div>
-            <p className="eyebrow">The team behind it</p>
-            <h2 id="producer-title" className="mt-3 text-[2rem] leading-tight text-espresso sm:text-[2.6rem]">{producer?.content.title ?? `Produced by ${event.organiser}`}</h2>
+            <h2 id="producer-title" className="text-[2rem] leading-tight text-espresso sm:text-[2.6rem]">The team behind it</h2>
             {producer?.content.body && <Prose text={producer.content.body} className="mt-5 text-stone" />}
           </div>
           <FamilyLogos />
@@ -119,7 +117,6 @@ export default async function HomePage() {
             <ButtonLink href={cta.href} size="lg">{cta.label}</ButtonLink>
             <ButtonLink href="/competition" variant="outline" size="lg">About the competition</ButtonLink>
           </div>
-          <p className="mt-4 text-sm font-semibold text-gold">Full training provided, equal footing is given.</p>
         </div>
       </Section>
 
@@ -165,22 +162,14 @@ export default async function HomePage() {
       <section aria-labelledby="cta-title" className="on-dark relative isolate overflow-hidden bg-ink py-24 text-center text-ivory sm:py-32">
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_0%,rgba(212,175,55,.18),transparent_70%)]" />
         <div className="container-x relative">
-          <p className="eyebrow eyebrow-dark">{event.finaleDisplay} · {event.venueName}</p>
-          <h2 id="cta-title" className="mx-auto mt-6 max-w-3xl text-[2.6rem] leading-[1.05] text-white sm:text-6xl">Ready to step into the <em className="text-foil">spotlight</em>?</h2>
+          <h2 id="cta-title" className="mx-auto max-w-3xl text-[2.6rem] leading-[1.05] text-white sm:text-6xl">Ready to step into the <em className="text-foil">spotlight</em>?</h2>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <ButtonLink href={cta.href} size="lg">{cta.label}</ButtonLink>
             <ButtonLink href="/faq" variant="secondary" size="lg">Read the FAQ</ButtonLink>
           </div>
-          <p className="mt-4 text-sm font-semibold text-gold">Full training provided, equal footing is given.</p>
         </div>
       </section>
 
-      {/* ───────────── PRESENTED-BY LINE (organiser wording, 2 Dec 2026) ───────────── */}
-      <section aria-label="Event presenters" className="on-dark border-t border-gold/25 bg-onyx">
-        <p className="container-x py-8 text-center font-display text-lg italic leading-relaxed text-white/90 sm:text-xl">
-          Produced by <span className="not-italic text-gold-bright">Rhythm House Events &amp; Films</span> in association with <span className="not-italic text-gold-bright">Tashi Events</span>.
-        </p>
-      </section>
     </>
   );
 }

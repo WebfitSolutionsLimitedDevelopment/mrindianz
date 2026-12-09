@@ -75,7 +75,7 @@ export default async function CompetitionPage() {
             {settings.event.countdownEnabled && <Countdown date={settings.event.finaleDate} label="Mr. IndiaNZ 2027" />}
           </div>
           <ol data-reveal-stagger className="space-y-3">
-            {settings.milestones.map((m) => (
+            {settings.milestones.filter((m) => m.confirmed).map((m) => (
               <li key={m.date + m.label} className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
                 <div className="w-24 shrink-0 text-center">
                   <p className="font-display text-3xl leading-none text-gold">{formatNzDate(m.date).split(" ")[1]}</p>
@@ -118,7 +118,7 @@ export default async function CompetitionPage() {
         <h2 className="text-4xl text-white sm:text-5xl">Questions?</h2>
         <p className="mt-4 text-mist">See the <Link className="text-gold underline" href="/faq">FAQ</Link> or <Link className="text-gold underline" href="/contact">contact the team</Link>.</p>
         <div className="mt-9"><ButtonLink href={ctaForState(reg).href} size="lg">{ctaForState(reg).label}</ButtonLink></div>
-        <p className="mt-3 text-sm font-semibold text-gold">Full training provided, equal footing is given.</p>
+        <p className="mt-3 text-sm font-semibold text-gold">Full training provided. No experience required.</p>
       </Section>
     </>
   );

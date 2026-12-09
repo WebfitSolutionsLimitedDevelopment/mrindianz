@@ -73,8 +73,11 @@ export interface Faq {
   approvalStatus: ApprovalStatus;
 }
 
+/** Public FAQs: approved answers only (drafts stay hidden until approved), and no cost questions (organiser brief, 9 Dec 2026). */
+const isPublicFaq = (f: Faq) => f.approvalStatus === "approved" && f.category !== "fees";
+
 export const getFaqs = cache(async (): Promise<Faq[]> => {
-  const fallback = FAQ_DEFAULTS.map((f, i) => ({ id: `default-${i}`, ...f }));
+  const fallback = FAQ_DEFAULTS.map((f, i) => ({ id: `default-${i}`, ...f })).filter(isPublicFaq);
   const db = createPublicClient();
   if (!db) return fallback;
   const { data, error } = await db
@@ -86,7 +89,7 @@ export const getFaqs = cache(async (): Promise<Faq[]> => {
     warn("faqs", error);
     return fallback;
   }
-  return (data ?? []).map((f) => ({ id: f.id, question: f.question, answer: f.answer, category: f.category, approvalStatus: f.approval_status }));
+  return (data ?? []).map((f) => ({ id: f.id, question: f.question, answer: f.answer, category: f.category, approvalStatus: f.approval_status })).filter(isPublicFaq);
 });
 
 export interface Partner {

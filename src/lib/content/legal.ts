@@ -42,9 +42,9 @@ export const CONTESTANT_TERMS: LegalDoc = {
   intro: "This page summarises the key conditions of applying to and participating in Mr. IndiaNZ 2027. The full contestant agreement will be provided before any offer is accepted.",
   sections: [
     { heading: "Applying", body: "Submitting an application does not guarantee an audition or selection." },
-    { heading: "Eligibility", body: "Mr. IndiaNZ is open to males of Indian origin who live in New Zealand and are over 20 years of age. Applicants must be New Zealand permanent residents, New Zealand citizens, or have been born in New Zealand." },
+    { heading: "Eligibility", body: "Mr. IndiaNZ is open to men of Indian origin who are over 20 years of age and live in New Zealand. Applicants must be New Zealand citizens, New Zealand permanent residents, or have been born in New Zealand, and must be available for the compulsory rehearsal weekend and the show on Saturday 24 April 2027 at Auckland Town Hall." },
     { heading: "Selection", body: "Shortlisted applicants are invited to an audition. Selection decisions are made by the organiser. Applications are not assessed on the quality or cost of professional photography." },
-    { heading: "Commitments", body: "Selected contestants must attend the compulsory rehearsal weekend on Saturday 20 and Sunday 21 March 2027 and the main event on Saturday 24 April 2027 at Auckland Town Hall, along with other official obligations set out in the contestant agreement." },
+    { heading: "Commitments", body: "Selected contestants must attend the compulsory rehearsal weekend (dates to be confirmed) and the main event on Saturday 24 April 2027 at Auckland Town Hall, along with other official obligations set out in the contestant agreement." },
     { heading: "Information and photographs", body: "You confirm that the information and photographs you submit are accurate and yours to submit. Application photographs are kept private. Public profile content is only published with your approval after selection." },
     { heading: "Conduct", body: "The code of conduct is explained and included in the contestant agreement when a place is offered." },
   ],

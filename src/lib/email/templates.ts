@@ -66,7 +66,7 @@ export const EMAIL_TEMPLATE_DEFAULTS: EmailTemplateDefault[] = [
     name: "Contestant confirmation",
     description: "Sent once the contestant is confirmed.",
     subject: "Welcome to Mr. IndiaNZ 2027",
-    body: "Kia ora {{first_name}},\n\nYour place in Mr. IndiaNZ 2027 is confirmed. Onboarding information and the rehearsal schedule will follow.\n\nCompulsory rehearsals: Saturday 20 and Sunday 21 March 2027.\nEvent: Saturday 24 April 2027, Auckland Town Hall.\n\nNgā mihi,\nThe Mr. IndiaNZ team",
+    body: "Kia ora {{first_name}},\n\nYour place in Mr. IndiaNZ 2027 is confirmed. Onboarding information and the rehearsal schedule will follow.\n\nEvent: Saturday 24 April 2027, Auckland Town Hall.\n\nNgā mihi,\nThe Mr. IndiaNZ team",
   },
   {
     key: "voting_receipt",

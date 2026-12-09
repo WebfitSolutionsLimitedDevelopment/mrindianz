@@ -149,7 +149,7 @@ export const mediaSchema = z
 export const consentSchema = z.object({
   rehearsalAvailability: mustAccept("Confirm you can attend the 20–21 March 2027 rehearsal weekend"),
   finaleAvailability: mustAccept("Confirm you can attend the show on Saturday 24 April 2027 at Auckland Town Hall"),
-  eligibility: mustAccept("Confirm you are male, of Indian origin and over 20 years old"),
+  eligibility: mustAccept("Confirm you meet the eligibility criteria"),
   accuracy: mustAccept("Confirm the information and photographs are yours to submit and accurate"),
   privacy: mustAccept("Acknowledge the privacy notice"),
   marketing: checkbox.default(false),

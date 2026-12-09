@@ -24,7 +24,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <div className="space-y-5">
             <div className="card flex gap-4 p-6">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-gold"><Mail className="h-5 w-5" aria-hidden /></span>
-              <div><p className="eyebrow">Email</p><p className="mt-1 text-espresso">{contact.email ? <a className="underline decoration-gold-deep underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a> : <span className="text-stone">Official address to be confirmed — please use the form.</span>}</p></div>
+              <div><p className="eyebrow">Email</p><p className="mt-1 text-espresso">{contact.email ? <a className="underline decoration-gold-deep underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a> : <span className="text-stone">Send us a message using the form and we&apos;ll reply by email.</span>}</p></div>
             </div>
             <div className="card flex gap-4 p-6">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-gold"><MapPin className="h-5 w-5" aria-hidden /></span>

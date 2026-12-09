@@ -65,7 +65,7 @@ export function InterestForm() {
       </fieldset>
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
         <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">{pending ? "Sending…" : "Register your interest"}</Button>
-        <p className="text-sm font-semibold text-gold">Full training provided, equal footing is given.</p>
+        <p className="text-sm font-semibold text-gold">Full training provided. No experience required.</p>
       </div>
     </form>
   );
