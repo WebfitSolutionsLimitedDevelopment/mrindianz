@@ -6,7 +6,7 @@ import { Pause, Play } from "lucide-react";
 /**
  * The organisations behind the event, as an auto-scrolling row (organiser brief, 6 Dec 2026):
  * Rhythm House Events & Films (producer), Tashi Events (associate event producer), Miss IndiaNZ and
- * Miss India South Pacific. Each heading stays with its logo as one tile. Each logo keeps its
+ * Miss India South Pacific, plus Webfit Solutions Limited (technology partner). Each heading stays with its logo as one tile. Each logo keeps its
  * official colours on the plate it was designed for (Miss IndiaNZ has white lettering, so it sits on navy).
  * The row pauses on hover/focus and has a pause button (WCAG 2.2.2); with reduced motion it stays still.
  */
@@ -15,6 +15,7 @@ const LOGOS = [
   { src: "/brand/family/tashi-events.webp", alt: "Tashi Events", w: 200, h: 206, plate: "bg-white border-gold/60", label: "Associate Event Producer", lead: true },
   { src: "/brand/family/miss-indianz.webp", alt: "Miss IndiaNZ", w: 320, h: 172, plate: "bg-[#0b1430] border-white/20", label: "Same team", lead: false },
   { src: "/brand/family/miss-india-south-pacific.webp", alt: "Miss India South Pacific", w: 160, h: 231, plate: "bg-white border-white/20", label: "Same team", lead: false },
+  { src: "/brand/family/webfit-solutions.webp", alt: "Webfit Solutions Limited", w: 240, h: 240, plate: "bg-[#0b1430] border-white/20", label: "Technology Partner", lead: false },
 ];
 
 function Tile({ l }: { l: (typeof LOGOS)[number] }) {
@@ -35,7 +36,7 @@ export function FamilyLogos() {
       <div className="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
         <ul
           aria-label="The organisations behind Mr. IndiaNZ"
-          className={`flex w-max animate-[marquee_16s_linear_infinite] group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] ${paused ? "[animation-play-state:paused]" : ""}`}
+          className={`flex w-max animate-[marquee_20s_linear_infinite] group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] ${paused ? "[animation-play-state:paused]" : ""}`}
         >
           {[0, 1].map((copy) =>
             LOGOS.map((l) => (
