@@ -74,7 +74,7 @@ export interface Faq {
 }
 
 /** Public FAQs: approved answers only (drafts stay hidden until approved), and no cost questions (organiser brief, 9 Dec 2026). */
-const isPublicFaq = (f: Faq) => f.approvalStatus === "approved" && f.category !== "fees";
+const isPublicFaq = (f: Faq) => f.approvalStatus === "approved" && f.category !== "fees" && !/\b(cost|fee)s?\b/i.test(f.question);
 
 export const getFaqs = cache(async (): Promise<Faq[]> => {
   const fallback = FAQ_DEFAULTS.map((f, i) => ({ id: `default-${i}`, ...f })).filter(isPublicFaq);
