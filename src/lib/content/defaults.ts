@@ -127,7 +127,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
   registration: {
     opensAt: "2026-12-15T00:00:00+13:00",
-    closesAt: "2027-01-31T23:59:59+13:00",
+    closesAt: "2027-02-28T23:59:59+13:00", // Sunday 28 Feb 2027, 11:59:59 pm NZDT (organiser, 11 Dec 2026). Not shown publicly while datesApproved is false.
     datesApproved: false,
     minimumAge: 20,
     ageReferenceDate: "2027-04-24",
