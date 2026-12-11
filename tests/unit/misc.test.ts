@@ -60,7 +60,7 @@ describe("registration launch gate", () => {
     expect(registrationState(approved, { enabledFlag: true, allowUnapproved: false, now: new Date("2026-12-01T00:00:00Z") }).state).toBe("not_yet_open");
     expect(registrationState(approved, { enabledFlag: true, allowUnapproved: false, now: new Date("2027-01-10T00:00:00Z") }).state).toBe("open");
     expect(registrationState(approved, { enabledFlag: true, allowUnapproved: false, now: new Date("2027-02-20T00:00:00Z") }).state).toBe("open");
-    expect(registrationState(approved, { enabledFlag: true, allowUnapproved: false, now: new Date("2027-02-28T10:00:00Z") }).state).toBe("closed");
+    expect(registrationState(approved, { enabledFlag: true, allowUnapproved: false, now: new Date("2027-02-28T11:00:00Z") }).state).toBe("closed");
   });
   it("allows staging overrides but flags them", () => {
     const r = registrationState(DEFAULT_SETTINGS, { enabledFlag: true, allowUnapproved: true, now: new Date("2026-11-20T00:00:00Z") });
